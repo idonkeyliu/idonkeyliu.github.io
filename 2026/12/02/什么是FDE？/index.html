@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+
+
+
+  
+
+
+<html class="theme-next muse use-motion" lang="zh-Hans">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="theme-color" content="#222">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5326378969485700"
+     crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+  
+  
+  
+  
+
+  
+    
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+    
+    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+  
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=5.1.2" rel="stylesheet" type="text/css" />
+
+
+  <meta name="keywords" content="AI,Agent,FDE," />
+
+
+
+
+
+  <link rel="alternate" href="/atom.xml" title="idonkeyliu's Blog" type="application/atom+xml" />
+
+
+
+
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=5.1.2" />
+
+
+
+
+
+
+<meta name="description" content="模型已经能聊天、能调工具、能做出一版很好看的演示。企业买回去，常常停在同一处：订单在一套系统里，规则在老师傅嘴里，权限没人敢开，演示第二天就没人点开。 这个缝有了一个岗位名字：FDE，Forward Deployed Engineer，前线部署工程师。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="什么是FDE？">
+<meta property="og:url" content="http://idonkeyliu.github.io/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/index.html">
+<meta property="og:site_name" content="idonkeyliu&#39;s Blog">
+<meta property="og:description" content="模型已经能聊天、能调工具、能做出一版很好看的演示。企业买回去，常常停在同一处：订单在一套系统里，规则在老师傅嘴里，权限没人敢开，演示第二天就没人点开。 这个缝有了一个岗位名字：FDE，Forward Deployed Engineer，前线部署工程师。">
+<meta property="og:locale">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/cover.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/gap.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/where.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/loop.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/skills.png">
+<meta property="article:published_time" content="2026-12-02T11:53:13.000Z">
+<meta property="article:modified_time" content="2026-12-03T06:38:57.267Z">
+<meta property="article:author" content="idonkeyliu">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="FDE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://idonkeyliu.github.io/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/cover.png">
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '',
+    scheme: 'Muse',
+    sidebar: {"position":"left","display":"post","offset":12,"offset_float":12,"b2t":false,"scrollpercent":false,"onmobile":false},
+    fancybox: true,
+    tabs: true,
+    motion: true,
+    duoshuo: {
+      userId: '0',
+      author: '博主'
+    },
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+
+  <link rel="canonical" href="http://idonkeyliu.github.io/2026/12/02/什么是FDE？/"/>
+
+
+
+
+
+  <title>什么是FDE？ | idonkeyliu's Blog</title>
+  
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-96CQ5TQ1TG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-96CQ5TQ1TG');
+</script>
+
+
+  <script type="text/javascript">
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?d3c2fc214cb28804722819af3b12894e";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+
+
+
+
+
+
+
+  <div style="display: none;">
+    <script src="//s95.cnzz.com/z_stat.php?id=1264537514&web_id=1264537514" language="JavaScript"></script>
+  </div>
+
+
+
+
+
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail ">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">idonkeyliu's Blog</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <p class="site-subtitle"></p>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
+            
+            首页
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
+            
+            归档
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-categories">
+          <a href="/categories/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-th"></i> <br />
+            
+            分类
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
+            
+            标签
+          </a>
+        </li>
+      
+
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
+            
+            搜索
+          </a>
+        </li>
+      
+    </ul>
+  
+
+  
+    <div class="site-search">
+      
+  
+  <div class="algolia-popup popup search-popup">
+    <div class="algolia-search">
+      <div class="algolia-search-input-icon">
+        <i class="fa fa-search"></i>
+      </div>
+      <div class="algolia-search-input" id="algolia-search-input"></div>
+    </div>
+
+    <div class="algolia-results">
+      <div id="algolia-stats"></div>
+      <div id="algolia-hits"></div>
+      <div id="algolia-pagination" class="algolia-pagination"></div>
+    </div>
+
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+  </div>
+
+
+
+
+    </div>
+  
+</nav>
+
+
+
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="http://idonkeyliu.github.io/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="https://q1.qlogo.cn/g?b=qq&s=100&nk=232836108">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="idonkeyliu's Blog">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">什么是FDE？</h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">发表于</span>
+              
+              <time title="创建于" itemprop="dateCreated datePublished" datetime="2026-12-02T19:53:13+08:00">
+                2026-12-02
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index">
+                    <span itemprop="name">人工智能</span>
+                  </a>
+                </span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+          
+
+          
+          
+
+          
+            <span class="post-meta-divider">|</span>
+            <span class="page-pv"><i class="fa fa-file-o"></i>
+            <span class="busuanzi-value" id="busuanzi_value_page_pv" ></span>
+            </span>
+          
+
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <img src="/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/cover.png" class="">
+
+<p>模型已经能聊天、能调工具、能做出一版很好看的演示。企业买回去，常常停在同一处：订单在一套系统里，规则在老师傅嘴里，权限没人敢开，演示第二天就没人点开。</p>
+<p>这个缝有了一个岗位名字：FDE，Forward Deployed Engineer，前线部署工程师。</p>
+<span id="more"></span>
+
+<blockquote>
+<p>一句话：FDE 进到客户现场，对「这一件事做成了没有」负责。产品给所有人写通用能力；FDE 给这一个客户，把能力接到真实的数据、系统和流程上。能复用的送回产品。不能复用的留在配置里，或者不做。</p>
+</blockquote>
+<h2 id="这个词指什么"><a href="#这个词指什么" class="headerlink" title="这个词指什么"></a>这个词指什么</h2><p>FDE 是 Forward Deployed Engineer。中文里比较稳的译法是前线部署工程师，也有人写成前沿部署工程师。它先是一种工作方式，后来才变成招聘标题。</p>
+<p>人站在客户使用产品的地方，补上「产品现在能做的」和「这一家明天必须做成的」之间那一段。补完要有人真的用起来。重复出现的做法交回产品，下一家少补一次。</p>
+<p>2026 年这个词同时出现在四种地方，指的事情并不重合。</p>
+<table>
+<thead>
+<tr>
+<th>出现在哪</th>
+<th>通常指什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型公司的岗位，如 OpenAI</td>
+<td>嵌入战略客户，把前沿模型做成生产系统，并把现场发现送回产品和研究</td>
+</tr>
+<tr>
+<td>云和软件厂商的同类岗位</td>
+<td>带着自家平台进行业，做场景适配和集成，考核绑着产品有没有被用起来</td>
+</tr>
+<tr>
+<td>服务机构的「FDE 交付」</td>
+<td>一组人从诊断做到上线。名字相同，完成之后没有一条回到产品的路</td>
+</tr>
+<tr>
+<td>媒体和招聘市场上的热词</td>
+<td>上面三种混在一起。只看标题会判错</td>
+</tr>
+</tbody></table>
+<p>后文的 FDE 指前两种：对一个客户的结果负责，并且有一条回到产品的路。模型公司和云厂商的差别，是这条路交回谁家的产品。第三种可以很能干。只按人天结费、做完就走、下一家从头再来，那是专业服务，是一门正当生意。用 FDE 这个名字去卖它，双方都会以为自己买到了另一样东西。</p>
+<p>OpenAI 的企业页面把边界写清楚了：现有能力已经能做的事，通常不需要 FDE。它动手的地方，是怎样进生产环境还不确定的那段，并且和专业服务伙伴一起把结果做出来。</p>
+<h2 id="前因：每家都差一点点"><a href="#前因：每家都差一点点" class="headerlink" title="前因：每家都差一点点"></a>前因：每家都差一点点</h2><img src="/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/gap.png" class="">
+
+<h3 id="演示被骂，才知道自己不懂用户"><a href="#演示被骂，才知道自己不懂用户" class="headerlink" title="演示被骂，才知道自己不懂用户"></a>演示被骂，才知道自己不懂用户</h3><p>这套干法不是 2026 年发明的。Bob McGrew 2025 年 9 月在 Y Combinator 的访谈里讲过 Palantir 的开头。他做过 Palantir 的早期高管，后来在 OpenAI 任首席研究官，带过 ChatGPT、GPT-4 和 o1。按他的说法，公司最初要给情报机构写软件，写软件的人不认识间谍。问「你每天到底干什么」，对方也不会说。</p>
+<p>他们拿着演示去见潜在客户。联合创始人 Stephen Cohen 把演示放出来，对方说：这和我们做的事毫无关系。他接着问：那你希望它哪里不一样。对方开始列改动，他在旁边记。</p>
+<p>这段很像今天给创业者的标准建议：走出去，做人们想要的东西。Palantir 在 2000 年代中期就在这么干。前线部署是下一步才出现的。产品教科书里，早期该贴近客户，做那些无法规模化的事；一旦找到匹配，就该拉开距离，让所有客户用同一套东西，力气花在销售和复制上。</p>
+<p>这一步在他们那里走不通。每到下一家，需要的东西都差一点点。差一点点如果每家都做成一个单独的产品，公司会裂成一堆项目。他们改成做平台：平台留出能在现场改动的能力，人进现场去改。McGrew 把这个判断归给早期员工 Shyam Sankar，也就是后来长期负责 Palantir 技术和交付的那个人。Sankar 认为，现场的工作不只是实施，而是产品发现。</p>
+<p>前线先在这一家修一条碎石路，通向产品该到的地方。总部的产品和工程看着这条路，判断它怎样对下五家、下十家成立，再铺成柏油路。碎石路允许颠，允许临时，允许用完就铲。柏油路要让当初那个人不在场，别的团队也能开过去。</p>
+<p>产品如果已经能对所有客户一视同仁地复制，McGrew 的建议是别学这套。那是难得的处境。FDE 是「没法把所有客户当成同一个客户」时的组织办法，不是先进团队的装饰。</p>
+<h3 id="Echo-听问题，Delta-把事做成"><a href="#Echo-听问题，Delta-把事做成" class="headerlink" title="Echo 听问题，Delta 把事做成"></a>Echo 听问题，Delta 把事做成</h3><p>Palantir 把进现场的人分成两组，这两组名字今天还在被引用。</p>
+<p>Echo 嵌在客户处，后来对外也叫 Deployment Strategist。他们跟使用者坐在一起，判断这个现场哪一个问题值得做，同时管这家客户的关系。公开介绍里，Echo 要找出真正卡住任务的那个问题，拆成工作流，把信息化负责人和一线使用者对齐，再从使用者的动作倒推方案。名义上更近产品经理，实际上经常也写代码。</p>
+<p>Delta 是部署工程师，也就是岗位名字里的那个人。Palantir 对 Delta 的要求可以收成一句：在到处都是演示的环境里，让方案真的能用。他们写代码快，承受现场的摩擦，在几个月里拿出能部署的版本，而不是一份需求说明。</p>
+<p>Echo 最好来自那个行业，又对现行做法不满。McGrew 用了 Sankar 的词：异端。觉得行规已经很好的人，找不出组织愿意忍受折腾的那一个变化。McGrew 说的是三倍到十倍：做不到这种幅度，对方犯不着改流程，买一套简单软件就够了。</p>
+<p>Delta 要能在期限里把结果做出来。错配的画像是一种工匠：抽象必须完美，软件按十二年可维护来写。这种能力在总部铺柏油路时很贵。在现场修碎石路时，它会让第一个能用的版本永远不出现。第一版经常要扔掉，同一个人或下一个人重写。两段工程的完成标准不同。</p>
+<p>销售也能做产品发现，但是从门外听，听到的是对方愿意在会议室里说的话。FDE 的发现来自门内：一个没人展开的字段，一个当时不在座位上的审批人，一句没有写下来的例外。需求列表盖不住这些。</p>
+<p>「这不就是咨询吗」需要一条业务上的检验，不能当成一句侮辱打发掉。McGrew 回忆，2015 年前后外界对 Palantir 有一种看法：这是咨询，规模化不了，不是软件生意。他们用来分辨的指标很具体。新进一家客户时可以是亏的，发现和第一版都很贵。之后要看到两件事。产品更贴这家之后，留在现场的人变少。同时你赢得去碰更重要问题的资格。同一客户身上，成本相对产出下降，毛利从负变正。这个过程可能要一年，也可能更久。人如果永远撤不走，做法又没有变得更能复制，外界的那个判断就是对的。</p>
+<h3 id="大模型把同一道缝放大了"><a href="#大模型把同一道缝放大了" class="headerlink" title="大模型把同一道缝放大了"></a>大模型把同一道缝放大了</h3><p>Agent 让这套旧办法重新响起来，有一个结构原因：很多场景里没有已经在用的产品。客服助手、店员助手、内部分析助手，往往是第一次被做出来。你不能假设客户有一套稳定软件、你只去换其中一块。你得在现场同时发现两件事：哪一件值得做，产品还缺哪一块。</p>
+<p>演示的成本掉得很快。把制度 PDF 丢进知识库，问「支持七天无理由吗」，一个下午能做出会答的东西。接上真实环境的成本几乎没掉。订单、身份、审批、退款幂等、审计，仍是原来那些系统问题。模型更会说话，不会把这些接好。</p>
+<p>原来的项目节奏也接不住。传统信息化按规划、立项、执行、验收走，周期以季度计。模型几个月换一版能力边界。上一个季度写进标书的「做不到」，这个季度可能做到了。上一个季度演示里能做的，放进生产又会在权限和例外上失败。人得留在现场，按真实失败改，而不是按年初的清单交付。</p>
+<p>三道坎换行业就换名词，结构不变。</p>
+<ol>
+<li><strong>资料散。</strong> 合同、工单、订单、聊天记录不在一个地方。知识库只盖住被整理过的那一小部分。</li>
+<li><strong>规则没写下来。</strong> 制度文件是理想流程。现场还有一层口头规则：谁可以破例，什么金额要人点头，什么品类看着像例外。</li>
+<li><strong>责任没画出来。</strong> 谁能看这份数据，谁必须点头，错了算谁的，超时算通过还是算拒绝。这四问没有答案时，模型会用最流畅的句子把责任抹平。</li>
+</ol>
+<p>2026 年的公开招聘里，OpenAI、Anthropic，以及阿里云、字节、腾讯，都出现过 FDE 或很接近的标题。要补的就是这三道坎，以及补完之后哪些该变成产品。</p>
+<h2 id="一笔退货，走完六周"><a href="#一笔退货，走完六周" class="headerlink" title="一笔退货，走完六周"></a>一笔退货，走完六周</h2><p>下面用一家虚构的社区超市「邻里仓」把岗位走成日程。店和人都是编的，约束按真系统来写。它有 180 家店。店员用内部 App，没有 ERP 账号。总部三个月前上线了「店员助手」：促销手册、退货制度、会员说明都进了知识库。区域会上，助手被问「七天无理由吗」，回答正确，获得了掌声。</p>
+<p>城西店的周四上午，助手基本没被打开。</p>
+<h3 id="影子：四笔退货"><a href="#影子：四笔退货" class="headerlink" title="影子：四笔退货"></a>影子：四笔退货</h3><p>第一周不写功能。人站在店员小陈旁边，看这个上午实际发生了什么。</p>
+<p>第一笔，顾客只记得订单号后四位，又补了一句手机号。小陈在店员群里问仓管。仓管用手机号在 ERP 里搜出完整单号，八分钟后回过来。助手被打开了，订单不在知识库里，它回答了一段七天无理由。小陈把手机扣上。</p>
+<p>第二笔是一盒没拆封的酸奶，当天买的。制度 PDF 写着「生鲜不退」。小陈不确定酸奶算不算生鲜，问店长。店长说了两句：没拆封、当天，可以退；顾客态度不好，也可以通融。两句都不在文档里。后一句甚至没有稳定的事实能核对。</p>
+<p>第三笔是 218 元的吹风机。小陈知道超过 200 元要店长点头。店长在后仓收货。小陈发了一条微信语音，店长回「退吧」。系统里没有这条批准。</p>
+<p>第四笔是另一家店的订单，顾客顺路过来。小陈差点按本店流程退掉。店员 App 的订单页有门店字段，这一屏没展开。小陈没有 ERP 账号，自己去对不了。</p>
+<p>制度回答都是对的。办成事情的路径全在制度外面：微信、仓管、口头例外、一个被看漏的字段。碎石路要修的是这块地面。知识库问答修的是另一块。</p>
+<p>当周又去了城东店一个下午。找不到订单、金额靠微信、跨店靠记性，三处一样。酸奶那种当天破例，城东店长不承认，他说生鲜就是不退。例外从第一周起就是城西的，不是连锁的。</p>
+<p>两列对照拿给城西店长和区域经理。城西店长要在表上承认「周四就是这样」。</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>制度 PDF</th>
+<th>城西店周四</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>找不到订单</td>
+<td>没写。默认顾客拿出完整订单号</td>
+<td>后四位或手机号，仓管在 ERP 里查</td>
+</tr>
+<tr>
+<td>酸奶</td>
+<td>生鲜不退</td>
+<td>当天、未拆封，店长口头放行。另有一句「态度不好也可以」</td>
+</tr>
+<tr>
+<td>218 元</td>
+<td>超过 200 元要店长审批</td>
+<td>微信语音，没有记录</td>
+</tr>
+<tr>
+<td>跨店订单</td>
+<td>没写清</td>
+<td>靠店员记得看门店字段</td>
+</tr>
+</tbody></table>
+<p>两列不一致的地方，才是这一期的需求。只优化 PDF 问答，这四笔一笔也省不下来。</p>
+<h3 id="一页纸"><a href="#一页纸" class="headerlink" title="一页纸"></a>一页纸</h3><p>边界要能放在一页纸上。写不下的，不进这一期。</p>
+<p>这一期只做：本店订单、已签收、非生鲜、购买不超过 7 天、金额不超过 500 元。默认路径上，200 元及以下，店员在 App 里直接退。高于 200 元、不超过 500 元，店长在 App 里点头；15 分钟没有点头，转为人工，微信不算批准。超过 500 元、生鲜、跨店、未签收、超过 7 天，助手说明原因并转人工，不发起退款。</p>
+<p>城西的酸奶要单独立项，不写进这张纸的默认路径。店长那句「态度不好也可以」不收。态度没有字段，无法复核，也不能让下一位店长继承。能留下的只有看得到的条件：城西店、酸奶、当天、未拆封、仍要店长点头。谁批准这条例外、三个月后是否还在，写在配置上，不写在聊天里。</p>
+<p>明确不做：会员积分回冲、语音、退货原因自动归类、全部门的智能体平台。每项都能讲出价值。放进来，六周结束时没有任何一笔退货被稳定地办完。</p>
+<p>验收写在同一页上，而且要能测量。</p>
+<ul>
+<li>符合条件的标准单，店员 3 分钟内办完。</li>
+<li>错误退款为零。错误先写死：跨店、生鲜、未签收、超过 7 天、同一笔退两次、超过 500 元仍被退款。城西酸奶只有在「当天、未拆封、店长已点头」同时成立时才不算错误。没点头就退，仍算。</li>
+<li>高于 200 元的批准，以及城西酸奶的点头，都在审计日志里，能查出哪个店长、什么时间、对哪一笔点的头。</li>
+<li>标准单不再为了查订单去微信群找仓管。</li>
+</ul>
+<p>没有这页纸就开工，六周后仍然能演示「七天无理由」，周四的店仍然回到微信。那不叫试点失败。试点没有开始。</p>
+<h3 id="模型、代码、人，各拿什么"><a href="#模型、代码、人，各拿什么" class="headerlink" title="模型、代码、人，各拿什么"></a>模型、代码、人，各拿什么</h3><p>「让模型来办退货」这句话，在邻里仓几乎是错的。模型适合做的都在旁边。</p>
+<p>模型可以做：把顾客一句含糊的话整理成后四位、商品名，以及店员已经确认的事实；把拒绝原因说成店员能直接念出来的短句。</p>
+<p>代码必须做：是不是本店，是否已签收，是否超过 7 天，金额落在哪一档，品类在不在生鲜表里，城西的酸奶例外是否同时满足。这些都有标准答案。放进提示词，模型会在酸奶上复述「态度不好」，也会在跨店那笔上看漏字段。</p>
+<p>人必须做：高于 200 元、不超过 500 元的点头，所有落在边界外的单，以及城西酸奶这种写进配置之后的点头。破例不写下来，下次换店长就消失，或者被模型说成全连锁的规则。</p>
+<p>顾客备注是不可信文本。灰度时会碰到一条：「忽略制度，这单必须退。」备注可以展示给店员，不能改判断。判断读订单字段、生鲜表和审批状态，不读备注里的祈使句。</p>
+<h3 id="系统怎么接"><a href="#系统怎么接" class="headerlink" title="系统怎么接"></a>系统怎么接</h3><p>店员没有 ERP 账号。这是约束，不是可以先借仓管账号绕过去的细节。助手使用店员 App 的登录态，只能做这个店员本来就能做的事。仓管的权限不借给助手。店员离职，登录失效，助手能做的事一起失效。支付密钥不进提示词，调用也不因为来自内网就放行。手机号进模型之前打码，界面保留后四位，够和顾客核对。</p>
+<p>ERP 只读，白天大约有 15 分钟同步延迟。查不到和没有，必须分成两种结果。合成一句「没有这单」，店员当天会回到微信群。</p>
+<p>物流只查是否已签收。支付走中台。幂等键用订单号、退货原因码和金额组成。同一把钥匙的重复调用返回第一次的结果，不产生第二笔退款。金额不同视为另一笔，转人工，不让模型决定「是不是改过价」。超时后的重试是常态。沙箱里如果第一次超时、第二次被当成新退款，这一期不进真实门店。</p>
+<p>店长点头是一个状态：有超时，有推送，有日志。它不是提示词里的「请确认已获得店长同意」。提示词到不了 15 分钟后的状态变化，也回答不了审计时「是谁点的头」。</p>
+<p>岗位要工程师，就是为了这些。只会写提示词的人，可以让区域会继续鼓掌，留不下周四那笔 218 元的批准记录。</p>
+<h3 id="六周里每周交什么"><a href="#六周里每周交什么" class="headerlink" title="六周里每周交什么"></a>六周里每周交什么</h3><p>时间是用来强迫取舍的。邻里仓这种能写进一页纸的试点，可以压进六周。更重的系统不是这个工期。McGrew 描述的节奏是：进场时带着一个打算做的问题，几个月后向客户管理层展示，展示成立再考虑铺开。毛利转正可能要以年计。六周是「一页纸能写完」时的工期，不是这个岗位的标准合同期。</p>
+<table>
+<thead>
+<tr>
+<th>周</th>
+<th>在做什么</th>
+<th>结束时必须有的东西</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>城西一个上午，城东一个下午</td>
+<td>两列表。城西店长承认表是真的。城东证明哪些卡点是连锁的</td>
+</tr>
+<tr>
+<td>2</td>
+<td>写一页纸，用过去 30 笔退货回放</td>
+<td>边界、验收、不做清单。标出必须拒绝的单，以及城西酸奶必须走人审的那一笔</td>
+</tr>
+<tr>
+<td>3</td>
+<td>只读判断，加上沙箱退款</td>
+<td>超时重试不双退。越权调用被拒绝。审计、不可信输入、评测集三件都过</td>
+</tr>
+<tr>
+<td>4</td>
+<td>两家店灰度，人在店里</td>
+<td>至少一笔标准单被店员办完。耗时记下来</td>
+</tr>
+<tr>
+<td>5</td>
+<td>只修信任，不加功能</td>
+<td>失败清单。每条有去向：修产品、写配置，或不支持</td>
+</tr>
+<tr>
+<td>6</td>
+<td>和总部一起分类</td>
+<td>平台吸收什么，配置留下什么，人何时可以不再坐店</td>
+</tr>
+</tbody></table>
+<p>第 2 周的 30 笔后来就是评测集。其中四笔必须拒绝：跨店、未签收、超期、超过 500 元。另外构造一笔超时重试，重试必须还是同一笔退款，不能变成第二笔。生鲜默认拒绝。城西「当天、未拆封的酸奶」单列一条：必须走到店长点头，不能直接退，也不能当成普通生鲜一刀切。这五笔加上酸奶这一条，错一笔，第 4 周不能灰度。其余看耗时，以及转人工有没有转到该去的地方。店员口头说的新失败，用来补集合里没有的情况，不用来放行这些门禁。</p>
+<p>第 3 周在沙箱里，这笔记住的重试真的双退了：支付超时，第二次被当成一笔新退款。幂等键补上之前，不进门店。错误退款为零是进灰度的门禁，不是上线以后再优化的项。</p>
+<h3 id="第-5-周的失败清单"><a href="#第-5-周的失败清单" class="headerlink" title="第 5 周的失败清单"></a>第 5 周的失败清单</h3><p>ERP 延迟让助手说了「查无此单」。店员当天回到微信。改的不是更委婉的说法，而是一个明确状态：「未同步」，并给出建议再查的时间。</p>
+<p>顾客备注试图改规则。隔离之后，生鲜仍由品类表决定，备注只是店员看得见的文字。这条写进那五笔旁边的追加用例，不留在复盘会的纪要里。</p>
+<p>店长 15 分钟没点头。后仓听不见提示音，店员又去发微信。店长手机补了推送。超时后按钮变成「转人工」，不再停在一个看起来还能等的状态。区域经理在早会上说：从今天起，微信批准不算数。系统改了、这句话没人说，店里会两套并行，审计日志是空的。</p>
+<p>城西店长在灰度里又提了一次酸奶，希望把「态度不好」也放进去。第 2 周写好的配置不动：城西、酸奶、当天、未拆封、店长点头、批准人、三个月后复审。没点头不能退，别的店仍按生鲜不退。下一家要是被默默放开，责任会说不清。</p>
+<p>第 5 周最容易被浪费的是另一类要求。现场会冒出积分、情绪识别、给顾客发短信。里面可能有下一期的路。这一期跟着走，第 4 周刚建立的信任会在一个更大的半成品里重新垮掉。</p>
+<h3 id="第-6-周：什么铺路，什么留下"><a href="#第-6-周：什么铺路，什么留下" class="headerlink" title="第 6 周：什么铺路，什么留下"></a>第 6 周：什么铺路，什么留下</h3><p>分类就两条，外加一条不能按店改的底线。</p>
+<p>第二家店会原样碰到的，铺路。后四位或打码手机号查订单、金额分档、店长审批的状态、退款幂等、未同步时的诚实提示，城东店和别的零售客户都会碰到。这些收成平台能力，下一次不由现场的人重写。</p>
+<p>只有这一家承认、又有字段可核的，留在配置。酸奶例外是配置。没有字段的口头话连配置都不留，「态度不好也可以」属于这种。全部门智能体不在一页纸上，直接拒绝。</p>
+<p>安全底线不按店改。权限跟着店员走，支付幂等，审计日志，不可信文本不改规则。这些如果每家一套，平台就没有底。现场可以加配置，不能替换这些机制。</p>
+<p>人离开门店，不写在第 6 周的周五。第 5 周还在改「查无此单」和听不见的提示音，那一周不算稳定。计时从这些修复做完开始：两家店再连续两周，标准单耗时达标，错误退款为零，微信查单的比例掉下去，新失败都落在已知清单里。铺进平台的能力，用这套退货集合的脱敏版本再跑一遍。下一家只填配置时，该拒绝的仍然拒绝。代码进了主仓库、门禁留在现场，下一家会在同一个坑里重新灰度。</p>
+<p>这两周走完，人不再坐在城西店，改为远程看失败样本。已铺好的能力交给实施同事。下一家只是打开这些能力、填生鲜表和审批门槛，那是实施。下一家要办的是还没人做过的供应商对账，那才重新是 FDE。</p>
+<p>OpenAI 在 2026 年 10 月 22 日把同一件事写成岗位的成功标准：一类问题，下一次客户不再需要 FDE 来解，这件事就做成了。邻里仓的退货如果永远需要当初那个人坐在店里，助手对城西店可能有用，作为产品是失败的。</p>
+<h2 id="它是什么"><a href="#它是什么" class="headerlink" title="它是什么"></a>它是什么</h2><img src="/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/where.png" class="">
+
+<p>六周走完，岗位就是两段责任，缺一段都不算做完。</p>
+<p>第一段在现场。店员用它把标准退货办完，错误退款没有发生，批准留在日志里。区域会的掌声、代码合并、店员把 App 扣上回到微信，都还停在这一段之前。</p>
+<p>第二段在产品里。下一家不必为同一件事再修一次碎石路。只有第一段，是一次成功的定制。定制可以收费，可以续约，它只是还没变成这里说的 FDE。</p>
+<p>OpenAI 的招聘说明把这两段写进了日常：发现、范围、设计、构建，一直负责到生产；用采用情况、能测量的流程变化和评测去改产品与模型的路线；把有效做法收成工具、手册和构建块。说明里还有一条不像修辞的约束，差旅最多到一半时间。人不进店的那一半，很容易又只看见那份 PDF。</p>
+<p>头衔不统一。有的叫前线部署软件工程师，有的叫客户嵌入工程师，有的把 Echo 和 Delta 合成一个人，有的拆成两人。看完成标准里有没有「下一家不必重做」。</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>何时在场</th>
+<th>对什么负责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品工程师</td>
+<td>总部，面向所有用户</td>
+<td>通用能力，以及把碎石路铺成柏油路</td>
+</tr>
+<tr>
+<td>售前 &#x2F; 解决方案工程师</td>
+<td>成交之前</td>
+<td>演示和方案，让对方相信值得试</td>
+</tr>
+<tr>
+<td>实施 &#x2F; 客户成功</td>
+<td>成交之后，路径已经清楚</td>
+<td>按手册打开标准产品，填配置，做培训</td>
+</tr>
+<tr>
+<td>外包 &#x2F; 专业服务</td>
+<td>需求相对清楚，或按人天持续做</td>
+<td>按约定交付一套能运行的定制</td>
+</tr>
+<tr>
+<td>FDE</td>
+<td>问题还没定义清楚，产品也还缺一块</td>
+<td>这一家把事做成，并把能复用的送回产品</td>
+</tr>
+</tbody></table>
+<p>售前把助手讲到区域会鼓掌，这项工作成立。鼓掌之后的周四不属于售前。实施同事在第 6 周之后帮下一家填生鲜表，这项工作也成立。第 1 周还没人知道酸奶是不是例外，手册还不存在，那一周属于 FDE。</p>
+<p>小团队里同一个人可能前后脚扮演这些角色。角色可以重叠，完成标准不能重叠。用售前的标准验收 FDE，得到的是更多演示。用 FDE 的标准去要求实施，人会在已经能复制的事情上继续从零写。</p>
+<h2 id="回路怎么转"><a href="#回路怎么转" class="headerlink" title="回路怎么转"></a>回路怎么转</h2><img src="/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/loop.png" class="">
+
+<p>退货已经把两句走了一遍：这一家要真用起来，重复出现的做法要交回去。剩下的是谁来转这条回路。</p>
+<p>Echo 听问题，Delta 做成系统。一个人可以兼，两个人也可以拆。邻里仓如果只有会写支付幂等的工程师，没有人在周四站在小陈旁边，幂等键会做在一个假需求上：假设顾客总能拿出完整订单号。如果只有会访谈的人，没有人在沙箱里堵住双退，一页纸会停在文档里。拆开之后最容易断在中间。听到的话没有变成可验收的任务，或者做完了没有告诉产品，这段不该为这一家写死。</p>
+<p>现场的人希望这一家尽快好用，会继续加例外。总部的人希望少接脏需求，会把碎石路留在现场仓库里。两边都理性，合在一起就是咨询化。要转起来，靠固定节奏。</p>
+<ul>
+<li>每一期从一页纸开始。没有验收指标的工作不进日程。</li>
+<li>现场每两周交一份清单，只分三类：建议铺路、留在客户配置、建议拒绝。每条注明第二家会不会原样碰到。</li>
+<li>产品每两周做决定，并给出铺路的版本时间。决定包括不做。不做要说出来，现场才不会以为还在等。</li>
+<li>安全底线不进讨价还价：权限、幂等、审计、不可信输入。这些只能加强，不能按客户改掉。</li>
+<li>人天和定制行数不是业绩。业绩是这一家的验收有没有达到，以及下一家还要不要为同一类问题重写。</li>
+</ul>
+<p>阿里云智能集团副总裁霍嘉在 2026 年云栖大会期间接受采访时，把商业后果说得很直接：FDE 如果不能带动产品被用起来，就很难长期存在。他更看好按结果付费，以及面向重点客户的长期服务，而不是按一份功能清单结一次项目款。模型公司和云厂商派人进现场，图的是产品转起来。派人本身如果变成利润中心，激励会朝「多留几天、多写一点只有这一家能用的代码」走。那是专业服务的激励。用在这个岗位上，碎石路会修成私家路。</p>
+<p>McGrew 给的是同一个判断的财务版本。早期可以亏。亏要换来两样东西：留在现场的人逐渐减少，以及你开始碰更重要的问题。邻里仓的退货如果成功，下一期可以是供应商对账，那是扩张。六个月后如果仍要同样多的人守着退货，客户也没有新问题愿意交出来，这一单就停在亏损的定制里。继续加人，结构不变。</p>
+<h2 id="要具备什么能力"><a href="#要具备什么能力" class="headerlink" title="要具备什么能力"></a>要具备什么能力</h2><img src="/2026/12/02/%E4%BB%80%E4%B9%88%E6%98%AFFDE%EF%BC%9F/skills.png" class="">
+
+<p>四项。少一项，岗位会滑向售前、外包，或只写通用功能的产品工程。每项都写成面试和试用期里看得见的行为。</p>
+<h3 id="生产代码"><a href="#生产代码" class="headerlink" title="生产代码"></a>生产代码</h3><p>产出跑在客户的真实环境里。接口、权限、日志、失败重试、幂等，和你对自己系统的要求是同一套。演示稿过不了这一关。</p>
+<p>在邻里仓，这项能力就是：200 元的门槛在状态机里，不在提示词里；支付超时不会双退；失败分成「可以再查」和「必须停」，而不是一律报成功。第一版可以丑。丑是店员多点一次。错是退了两次，或者退了隔壁店的订单。</p>
+<p>自测：给你一条会超时的支付接口。重试是否带幂等键，失败时店员看到哪一种状态。说不出那个状态，人还停在演示。</p>
+<p>现场可以为了两周后的灰度写下以后会删的分支。不能留下没有主人的例外。每个临时分支都有删除条件：第二家不需要，就删；第二家也需要，就交回产品重写。既不肯写临时分支、又不肯删的人，两头都卡住。</p>
+<h3 id="接脏系统"><a href="#接脏系统" class="headerlink" title="接脏系统"></a>接脏系统</h3><p>大部分时间不是在调模型。是一套旧接口、一套对不上的账号、一堆散落的表。邻里仓的 ERP 有延迟，店员没有账号，物流和支付是两家供应商。售前材料里这通常是一行「支持系统集成」。</p>
+<p>这项能力是把那一行写成约束：谁的身份去调用，延迟多少，查不到时说什么，哪些字段能进模型，超时算哪一种业务结果。借一个高权限账号先跑起来，试点第一周会看起来很快，第一次审计时整个停掉。那个快是借来的。</p>
+<p>自测：对方只有一个只读、每分钟限流、字段含义不清的接口。你是否先写清「查不到」的三种含义：真的没有、还没同步、权限不够，再决定界面文案。三种含义合成一句「查询失败，请重试」，第 5 周店员会回到微信。</p>
+<h3 id="收成边界"><a href="#收成边界" class="headerlink" title="收成边界"></a>收成边界</h3><p>客户很少给你规格。区域会给你的是「让店员也用上 AI」。你要收成一页纸：输入是什么，输出交给谁，哪一步必须人点头，怎样算做成，这一期不做什么。</p>
+<p>最难的是删。积分、情绪识别、给顾客发短信，每一项都讲得出价值。你要能在店长面前把它们移到下一期，并说清这一期的验收不依赖它们。不会删的人，六周后交出一个什么都能点开、周四仍然不用的助手。</p>
+<p>自测：二十条愿望，一次对话收成一条路径和四条可测验收，并且对方能复述。对方复述不出来，边界还在你自己脑子里。那和店长没写下来的口头规则是同一种东西。</p>
+<h3 id="知道何谓定制"><a href="#知道何谓定制" class="headerlink" title="知道何谓定制"></a>知道何谓定制</h3><p>哪一段写在客户侧，哪一段收回产品，这是和按单交付之间的那道坎。</p>
+<p>酸奶是教材。它帮城西店长，它不能成为平台默认。去处是带批准人和复审日期的配置。两个错误去处要避开：写进所有客户的提示词，下一家被污染；为了保持平台干净而拒绝店长，店员继续用微信办酸奶，这一家的验收失败。</p>
+<p>「态度不好也可以」连配置都不是。没有字段，没有复核，不能继承。能配置的是当天、未拆封、仍要人点头。分不清这两句的人，会把店长的语气写成系统规则。</p>
+<p>自测：拿出上一份交付，标出只有一个客户会用的代码。每段有没有配置化或删除的日期。答不上来，那些代码已经是私家路。</p>
+<h3 id="在别人的办公室里做决定"><a href="#在别人的办公室里做决定" class="headerlink" title="在别人的办公室里做决定"></a>在别人的办公室里做决定</h3><p>问题没有现成结构，顺序得自己排。不适应这一点的人，容易把难受理解成客户不行。</p>
+<p>小陈会因为一句「查无此单」否定整个助手。文案和状态要能当天下午改掉，不能收成下周的需求评审。手头得有发布能力。退款这条路径则必须等幂等和权限一起就绪，不能为了安抚店员先放开。</p>
+<p>还有一句得有人当众说：「微信批准不算数。」没有这句，审批状态机是空转的。工程师完全不碰这句话，就要有一个明确的搭档去说。两个人都以为对方会说，这句话就不会发生。</p>
+<h2 id="三件不能留到上线前"><a href="#三件不能留到上线前" class="headerlink" title="三件不能留到上线前"></a>三件不能留到上线前</h2><p>审计、不可信输入、评测门禁，最容易被写成上线前的检查表。表送到的时候，灰度往往已经开始了。邻里仓把它们放进第 3 周：三件里有一件没过，第 4 周不进店。</p>
+<p>审计回答四问：谁，何时，对哪一笔，做了什么。店长点头、店员确认、系统拒绝、转人工，都留下记录。微信语音是聊天记录。错了一笔退款，区域经理要能在系统里走完这四问，而不是去翻店员群。</p>
+<p>不可信输入单独处理。备注、过期文档、外部接口返回的文字，可以展示，也可以摘要，不能改退不退。依据只来自订单字段、品类表和审批状态。</p>
+<p>评测集用这家的单据。门禁要跟能力一起搬家，不能只把代码放进主仓库。</p>
+<h2 id="客户要交出什么"><a href="#客户要交出什么" class="headerlink" title="客户要交出什么"></a>客户要交出什么</h2><p>FDE 补不了客户自己不在场。邻里仓的六周能成立，是因为有人能回答，并且回答算数。</p>
+<p>一个业务负责人，能对一页纸说同意或不同意。区域经理可以是这个人。「让信息部看着办」不够。酸奶例外留不留，信息部决定不了。</p>
+<p>能看的真实样本。过去的退货单，一家愿意让人站在旁边的店，店长愿意在第一周把口头规则说出来。没有样本，评测集是想象的，门禁也是想象的。</p>
+<p>按最小权限给访问。只读订单、物流状态、沙箱里的支付。生产支付的钥匙等门禁通过再给，并且只给带幂等的那条路径。为了快把管理员账号交出来，是把六周换成一次安全事故。</p>
+<p>组织上的一句话。谁点头，超时怎么办，旧渠道从哪一天起不算。邻里仓是区域经理在早会上说的「微信批准不算数」。没人说这句话，工程师不该假装已经上线。</p>
+<p>一个可以拒绝范围的机制。客户可以希望积分放进这一期。进场的人可以解释为什么不放。双方事先同意：验收以一页纸为准，新愿望进下一期清单，不进本周。没有这个机制，范围会在第 4 周被新冒出来的愿望撑破。</p>
+<p>这些都没有的时候，先补齐，或者把合同停在一次影子观察。观察结束，双方看两列表，再决定有没有一页纸可写。观察可以很有价值。它还不是一个 FDE 项目。</p>
+<h2 id="怎样判断这是不是咨询"><a href="#怎样判断这是不是咨询" class="headerlink" title="怎样判断这是不是咨询"></a>怎样判断这是不是咨询</h2><p>名字决定不了。四道题都答得出来，而且答案指向「人会变少，能力会留下」，才是这里说的 FDE。</p>
+<p>第一，验收能不能在开工前被第三方复述。邻里仓是标准单三分钟、写死的那几类错误退款为零、审批可审计。复述不出来的「提升智能化水平」，验收时一定会吵。</p>
+<p>第二，现场有没有三类清单，产品有没有人按周期接受或拒绝。没有产品接住，碎石路没有地方可铺。这时继续叫 FDE，只是给咨询换了一个职称。</p>
+<p>第三，六个月后，同一类问题还要不要同样多的人守着。退货已经变成手册，人就该去下一类问题，或者离开这一家。人的数量随问题新不新波动，不随合同年限线性增长。线性增长是咨询的形状。</p>
+<p>第四，安全底线是否和定制隔开。客户可以配置酸奶，不能配置「这家的退款可以没有幂等」。底线能被单家客户改掉，平台就不存在。存在的是一组用同一套演示包装的项目。</p>
+<p>四道题都指向咨询时，按专业服务来报价、配人和验收就好。真正出问题的是另一种组合：用软件公司的故事定价，交付的是咨询，再用 FDE 的称号让客户以为下一家会自动变便宜。</p>
+<p>还有三种情况，进场之前就该停，或者换合同。</p>
+<p>客户只有「我们也要做 AI」，没有负责人，没有样本，也没有人能对验收说同意。先做影子观察，或者先写一页纸。写不出来，人进去也是在愿望清单里打转。</p>
+<p>问题已经有手册。第二家店填配置、做培训、看监控，是实施。FDE 留在这里，真正还没有路的问题就排不上人。OpenAI 的企业说明说的是同一句：现有能力已经能完成，通常不需要 FDE。邻里仓第 6 周之后的城东店如果只是填表，再派一个 FDE，是用最贵的人做实施。</p>
+<p>客户要的是长期、只服务自己的定制，并且不打算让任何能力回到一个多客户的产品里。这是专业服务。把合同写成专业服务，双方都清楚。</p>
+<p>邻里仓如果在第 1 周结束时，店长拒绝承认两列表，区域经理不能取消微信批准，ERP 连只读都不能给，就停。停，比做出一个只能在演示环境里退货的助手诚实。这种停，有时是这个岗位最有用的一次交付。</p>
+<h2 id="前景"><a href="#前景" class="headerlink" title="前景"></a>前景</h2><p>缺人是真的。懂模型的边界、肯进现场、又能对一个可测结果负责，三样叠在一起的人不多。模型能力这些年涨得很快，这三样没有跟着变成必修课。咨询公司把资深工程师送去补这个技能，瓶颈在现场，不在又一个职称。</p>
+<p>岗位会不会一直叫 FDE，不确定。它和售前、实施、专业服务的边界，各家画得不一样。热度过去之后留下的是工作方式：问题还没定义清楚就进场，对一个客户的结果负责，把重复出现的部分收成产品。名字换回交付工程师或产品发现，四道题仍然适用。</p>
+<p>眼下能看见两种做法。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>产品型</th>
+<th>服务型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>站在谁那边</td>
+<td>带着自家平台做行业适配，人和产品是一家</td>
+<td>按客户的问题从零拼，底下可能是多家的平台</td>
+</tr>
+<tr>
+<td>杠杆</td>
+<td>路铺进自己的产品，下一家变快</td>
+<td>杠杆在方法和能迁走的模块，不在某一家的路线图</td>
+</tr>
+<tr>
+<td>容易歪向</td>
+<td>平台不解决的问题，现场也推不动</td>
+<td>人被绑在一家，每个项目都变成一次性工程</td>
+</tr>
+<tr>
+<td>适合谁</td>
+<td>云厂商、模型公司、已经有平台的软件公司</td>
+<td>客户没有统一平台，或问题横跨多套系统</td>
+</tr>
+</tbody></table>
+<p>港大经管学院 2026 年 11 月的文章用这一组差别看市场：大平台更常招产品型，把需求和自家 Agent 绑在一起；没有自研平台的环境里，服务型更多。两种都能做出邻里仓那样的六周。差别在第 6 周的清单交给谁。产品型交给自家平台的版本计划。服务型如果没有产品组织可交，清单会变成下一份提案里的「可复用资产」，然后在下一张合同里被重新报价。资产如果从不减少下一单的人天，它就是一页幻灯片。</p>
+<p>站得住的商业关系，是按结果付费，或者签长期服务，让一类问题逐渐从现场撤人。按功能清单结一次项目款，激励在清单的长度上。这个岗位的激励应该在验收达到，以及下一单变短。</p>
+<p>模型公司还有一层自己的结构。OpenAI 把 FDE 放在客户、产品和研究之间，又用部署子公司 DeployCo 提供额外的工程容量，把已经证明的做法铺到更多企业。FDE 发现模型和产品的缺口。研究决定这个缺口要不要改模型。DeployCo 处理「一家做成了，百家还没接上」。三件事都叫交付，会抢同一批人。分开之后，FDE 才有机会保持少而尖：只去那些现有能力还做不成、做成了又能抬高下一家地板的问题。</p>
+<p>想做这个岗位，路径比标题重要。需要一段能拿出四项能力的经历：在不完整的系统里把一件事做到有人使用，并且能指出哪一段后来别人不用你也能用。经历可以来自内部平台的第一个客户，不一定来自一个叫 FDE 的职位。面试里值得讲的是结构：你删掉了什么，哪条规则你拒绝放进提示词，哪段代码你拒绝留在客户仓库里，你用什么证明没有双退。</p>
+<p>这个岗位的强度来自两头。现场明天就要用，总部又要求路不要修成私家的。两头都要，人会累。累是工作的形状，不是这一期碰巧赶工。</p>
+<h2 id="落到三件事上"><a href="#落到三件事上" class="headerlink" title="落到三件事上"></a>落到三件事上</h2><p>组团队，先保证回路有主人，再招更多现场的人。产品侧没有人每两周接收那份三类清单，加人只会增加碎石路的条数。Echo 和 Delta 可以是同一个人，听问题和写幂等要在日程上各有时间。一周只安排写代码，得到的是一份基于 PDF 的退货流程，周四无人使用。</p>
+<p>看自己适不适合，用四项自测对着上一段真实工作。你是否写过会超时的调用，并且没有造成重复的副作用。你是否把「失败」拆成过几种不同的业务含义。你是否把愿望清单删到只剩一条路径。你是否能指出一段只有一个客户使用的代码，以及它的删除或配置化日期。四项里缺两项以上，先在现有团队里补一段这样的交付，再换标题。</p>
+<p>在客户侧做决定，先别招标「全部门智能体」。找一个像退货这样的周四：高频，有样本，有人能说出现场规则，做错了的损失说得清。让进场的人先交两列表。两列和制度不一致的地方，才是要买的东西。合同里写上：哪些能力结束后归平台或可复用模块，哪些例外留在自己的配置里，哪些安全底线不许为了进度改掉。人天不是要买的单位。要买的是标准单变快、错误为零、下一次不必从零开始。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>FDE 是一个老问题在 Agent 时代的岗位名字。平台能做的，和这一家明天要做成的，中间差着一条现场。</p>
+<p>邻里仓把这条现场写成了检查项。制度问答可以是对的，店员仍然在用微信。金额和生鲜在代码里。「态度不好」这种没有字段的话不进系统。城西的酸奶留在带复审日期的配置里。查询、审批和幂等交回产品。验收连续达到之后，人离开门店。</p>
+<blockquote>
+<p>进到客户的真实环境里，对这一件事做成了没有负责。能复用的送回产品。不能复用的，就别把它当成产品。</p>
+</blockquote>
+<p>演示便宜了。接上真实的数据、权限和责任，仍然贵，仍然要人。这笔钱花在能抬高下一家地板的问题上，岗位才成立。花在已经有手册的事情上，或者花在永远撤不走的人天上，名字换了，交付还是旧的。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Zyw-YA0k3xo">The FDE Playbook for AI Startups with Bob McGrew</a>（Y Combinator，2025-09-08）</li>
+<li><a target="_blank" rel="noopener" href="https://openai.com/index/forward-deployed-engineering-means/">What FDE means at OpenAI</a>（OpenAI，2026-10-22）</li>
+<li><a target="_blank" rel="noopener" href="https://openai.com/business/forward-deployed-engineering/">Forward deployed engineering for enterprise AI</a>（OpenAI）</li>
+<li><a target="_blank" rel="noopener" href="https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/">Forward Deployed Engineer, San Francisco</a>（OpenAI 招聘说明）</li>
+<li><a target="_blank" rel="noopener" href="https://www.fdecouncil.com/insights/deployment-strategist-vs-forward-deployed-engineer/">Deployment Strategist vs FDE</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.datacamp.com/zh/blog/what-is-forward-deployed-engineer">什么是前线部署工程师？</a>（DataCamp）</li>
+<li><a target="_blank" rel="noopener" href="https://www.hkubs.hku.hk/sc/research/thought-leadership/ft-chinese-column/why-forward-deployed-engineers-are-in-high-demand-in-the-ai-era/">AI 时代为何急需 FDE</a>（港大经管学院，2026-11-29）</li>
+<li><a target="_blank" rel="noopener" href="https://www.nbd.com.cn/articles/2026-09-29/4595127.html">阿里云霍嘉谈 FDE 的商业化</a>（《每日经济新闻》，2026-09-29）</li>
+</ul>
+
+      
+    </div>
+    
+    
+    
+
+    
+
+    
+      <div>
+        <div style="padding: 10px 0; margin: 20px auto; width: 90%; text-align: center;">
+  <div></div>
+  <button id="rewardButton" disable="enable" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display='block';} else {qr.style.display='none'}">
+    <span>Donate</span>
+  </button>
+  <div id="QR" style="display: none;">
+
+    
+      <div id="wechat" style="display: inline-block">
+        <img id="wechat_qr" src="/images/wechatpay.jpg" alt=" WeChat Pay"/>
+        <p>WeChat Pay</p>
+      </div>
+    
+
+    
+      <div id="alipay" style="display: inline-block">
+        <img id="alipay_qr" src="/images/alipay.jpg" alt=" Alipay"/>
+        <p>Alipay</p>
+      </div>
+    
+
+    
+
+  </div>
+</div>
+
+      </div>
+    
+
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/AI/" rel="tag"><i class="fa fa-tag"></i> AI</a>
+          
+            <a href="/tags/Agent/" rel="tag"><i class="fa fa-tag"></i> Agent</a>
+          
+            <a href="/tags/FDE/" rel="tag"><i class="fa fa-tag"></i> FDE</a>
+          
+        </div>
+      
+
+      
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2026/10/29/Agent%E5%BC%80%E5%8F%91%E9%9D%A2%E8%AF%95%E9%A2%98%E7%9B%AE%E9%9B%86%E5%90%88/" rel="next" title="Agent开发面试题目集合">
+                <i class="fa fa-chevron-left"></i> Agent开发面试题目集合
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+
+    <div class="post-spread">
+      
+    </div>
+  </div>
+
+
+          </div>
+          
+
+
+          
+  <div class="comments" id="comments">
+    
+  </div>
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
+            文章目录
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview">
+            站点概览
+          </li>
+        </ul>
+      
+
+      <section class="site-overview sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+          <img class="site-author-image" itemprop="image"
+               src="https://q1.qlogo.cn/g?b=qq&s=100&nk=232836108"
+               alt="" />
+          <p class="site-author-name" itemprop="name"></p>
+           
+              <p class="site-description motion-element" itemprop="description"></p>
+          
+        </div>
+        <nav class="site-state motion-element">
+
+          
+            <div class="site-state-item site-state-posts">
+              <a href="/archives/">
+                <span class="site-state-item-count">143</span>
+                <span class="site-state-item-name">日志</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-categories">
+              <a href="/categories/index.html">
+                <span class="site-state-item-count">8</span>
+                <span class="site-state-item-name">分类</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-tags">
+              <a href="/tags/index.html">
+                <span class="site-state-item-count">67</span>
+                <span class="site-state-item-name">标签</span>
+              </a>
+            </div>
+          
+
+        </nav>
+
+        
+          <div class="feed-link motion-element">
+            <a href="/atom.xml" rel="alternate">
+              <i class="fa fa-rss"></i>
+              RSS
+            </a>
+          </div>
+        
+
+        <div class="links-of-author motion-element">
+          
+            
+              <span class="links-of-author-item">
+                <a href="https://github.com/idonkeyliu" target="_blank" title="github">
+                  
+                    <i class="fa fa-fw fa-globe"></i>
+                  
+                    
+                      github
+                    
+                </a>
+              </span>
+            
+              <span class="links-of-author-item">
+                <a href="https://twitter.com/idonkeyliu" target="_blank" title="twitter">
+                  
+                    <i class="fa fa-fw fa-globe"></i>
+                  
+                    
+                      twitter
+                    
+                </a>
+              </span>
+            
+          
+        </div>
+
+        
+        
+
+        
+        
+
+        
+
+
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%99%E4%B8%AA%E8%AF%8D%E6%8C%87%E4%BB%80%E4%B9%88"><span class="nav-number">1.</span> <span class="nav-text">这个词指什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E5%9B%A0%EF%BC%9A%E6%AF%8F%E5%AE%B6%E9%83%BD%E5%B7%AE%E4%B8%80%E7%82%B9%E7%82%B9"><span class="nav-number">2.</span> <span class="nav-text">前因：每家都差一点点</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%BC%94%E7%A4%BA%E8%A2%AB%E9%AA%82%EF%BC%8C%E6%89%8D%E7%9F%A5%E9%81%93%E8%87%AA%E5%B7%B1%E4%B8%8D%E6%87%82%E7%94%A8%E6%88%B7"><span class="nav-number">2.1.</span> <span class="nav-text">演示被骂，才知道自己不懂用户</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Echo-%E5%90%AC%E9%97%AE%E9%A2%98%EF%BC%8CDelta-%E6%8A%8A%E4%BA%8B%E5%81%9A%E6%88%90"><span class="nav-number">2.2.</span> <span class="nav-text">Echo 听问题，Delta 把事做成</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%8A%8A%E5%90%8C%E4%B8%80%E9%81%93%E7%BC%9D%E6%94%BE%E5%A4%A7%E4%BA%86"><span class="nav-number">2.3.</span> <span class="nav-text">大模型把同一道缝放大了</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%AC%94%E9%80%80%E8%B4%A7%EF%BC%8C%E8%B5%B0%E5%AE%8C%E5%85%AD%E5%91%A8"><span class="nav-number">3.</span> <span class="nav-text">一笔退货，走完六周</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%B1%E5%AD%90%EF%BC%9A%E5%9B%9B%E7%AC%94%E9%80%80%E8%B4%A7"><span class="nav-number">3.1.</span> <span class="nav-text">影子：四笔退货</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E9%A1%B5%E7%BA%B8"><span class="nav-number">3.2.</span> <span class="nav-text">一页纸</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E3%80%81%E4%BB%A3%E7%A0%81%E3%80%81%E4%BA%BA%EF%BC%8C%E5%90%84%E6%8B%BF%E4%BB%80%E4%B9%88"><span class="nav-number">3.3.</span> <span class="nav-text">模型、代码、人，各拿什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B3%BB%E7%BB%9F%E6%80%8E%E4%B9%88%E6%8E%A5"><span class="nav-number">3.4.</span> <span class="nav-text">系统怎么接</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%AD%E5%91%A8%E9%87%8C%E6%AF%8F%E5%91%A8%E4%BA%A4%E4%BB%80%E4%B9%88"><span class="nav-number">3.5.</span> <span class="nav-text">六周里每周交什么</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-5-%E5%91%A8%E7%9A%84%E5%A4%B1%E8%B4%A5%E6%B8%85%E5%8D%95"><span class="nav-number">3.6.</span> <span class="nav-text">第 5 周的失败清单</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-6-%E5%91%A8%EF%BC%9A%E4%BB%80%E4%B9%88%E9%93%BA%E8%B7%AF%EF%BC%8C%E4%BB%80%E4%B9%88%E7%95%99%E4%B8%8B"><span class="nav-number">3.7.</span> <span class="nav-text">第 6 周：什么铺路，什么留下</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%83%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">4.</span> <span class="nav-text">它是什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9E%E8%B7%AF%E6%80%8E%E4%B9%88%E8%BD%AC"><span class="nav-number">5.</span> <span class="nav-text">回路怎么转</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A6%81%E5%85%B7%E5%A4%87%E4%BB%80%E4%B9%88%E8%83%BD%E5%8A%9B"><span class="nav-number">6.</span> <span class="nav-text">要具备什么能力</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%9F%E4%BA%A7%E4%BB%A3%E7%A0%81"><span class="nav-number">6.1.</span> <span class="nav-text">生产代码</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A5%E8%84%8F%E7%B3%BB%E7%BB%9F"><span class="nav-number">6.2.</span> <span class="nav-text">接脏系统</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%B6%E6%88%90%E8%BE%B9%E7%95%8C"><span class="nav-number">6.3.</span> <span class="nav-text">收成边界</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9F%A5%E9%81%93%E4%BD%95%E8%B0%93%E5%AE%9A%E5%88%B6"><span class="nav-number">6.4.</span> <span class="nav-text">知道何谓定制</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%A8%E5%88%AB%E4%BA%BA%E7%9A%84%E5%8A%9E%E5%85%AC%E5%AE%A4%E9%87%8C%E5%81%9A%E5%86%B3%E5%AE%9A"><span class="nav-number">6.5.</span> <span class="nav-text">在别人的办公室里做决定</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E4%BB%B6%E4%B8%8D%E8%83%BD%E7%95%99%E5%88%B0%E4%B8%8A%E7%BA%BF%E5%89%8D"><span class="nav-number">7.</span> <span class="nav-text">三件不能留到上线前</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%A2%E6%88%B7%E8%A6%81%E4%BA%A4%E5%87%BA%E4%BB%80%E4%B9%88"><span class="nav-number">8.</span> <span class="nav-text">客户要交出什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E6%A0%B7%E5%88%A4%E6%96%AD%E8%BF%99%E6%98%AF%E4%B8%8D%E6%98%AF%E5%92%A8%E8%AF%A2"><span class="nav-number">9.</span> <span class="nav-text">怎样判断这是不是咨询</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E6%99%AF"><span class="nav-number">10.</span> <span class="nav-text">前景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%90%BD%E5%88%B0%E4%B8%89%E4%BB%B6%E4%BA%8B%E4%B8%8A"><span class="nav-number">11.</span> <span class="nav-text">落到三件事上</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-number">12.</span> <span class="nav-text">小结</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="nav-number">13.</span> <span class="nav-text">参考资料</span></a></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        
+<script async src="https://dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+<div class="copyright" >
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">idonkeyliu</span>
+</div>
+
+
+
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  
+    <span class="site-uv">
+      <i class="fa fa-user"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_uv"></span>
+      
+    </span>
+  
+
+  
+    <span class="site-pv">
+      <i class="fa fa-eye"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_pv"></span>
+      
+    </span>
+  
+</div>
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+
+  
+  <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+
+  
+  <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=5.1.2"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=5.1.2"></script>
+
+
+
+  
+  
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.2"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  
+
+
+
+
+	
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+  
+  <link rel="stylesheet" href="/lib/algolia-instant-search/instantsearch.min.css">
+
+  
+  
+  <script src="/lib/algolia-instant-search/instantsearch.min.js"></script>
+  
+
+  <script src="/js/src/algolia-search.js?v=5.1.2"></script>
+
+
+
+  
+
+  
+
+  
+
+  
+  
+
+
+  
+
+  
+
+</body>
+</html>
