@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+
+
+
+  
+
+
+<html class="theme-next muse use-motion" lang="zh-Hans">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="theme-color" content="#222">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5326378969485700"
+     crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+  
+  
+  
+  
+
+  
+    
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+    
+    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+  
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=5.1.2" rel="stylesheet" type="text/css" />
+
+
+  <meta name="keywords" content="Agent,Orca,ADE,Git Worktree," />
+
+
+
+
+
+  <link rel="alternate" href="/atom.xml" title="idonkeyliu's Blog" type="application/atom+xml" />
+
+
+
+
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=5.1.2" />
+
+
+
+
+
+
+<meta name="description" content="如果你平时已经在用 Claude Code、OpenAI Codex 或者 Gemini CLI 写代码，大概经历过一个很微妙的转折点：最开始只开一个终端窗口，看着它自己读文件、改代码、跑测试，觉得真神奇；过了一周，你发现一个复杂任务要跑七八分钟，干等着太浪费时间，于是开了第二个终端；又过了一周，你电脑上同时开了六个标签页、三个不同的 CLI 工具，外加两个 VS Code 窗口。 效率非但没">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从 0 到 1 认识 Orca">
+<meta property="og:url" content="http://idonkeyliu.github.io/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/index.html">
+<meta property="og:site_name" content="idonkeyliu&#39;s Blog">
+<meta property="og:description" content="如果你平时已经在用 Claude Code、OpenAI Codex 或者 Gemini CLI 写代码，大概经历过一个很微妙的转折点：最开始只开一个终端窗口，看着它自己读文件、改代码、跑测试，觉得真神奇；过了一周，你发现一个复杂任务要跑七八分钟，干等着太浪费时间，于是开了第二个终端；又过了一周，你电脑上同时开了六个标签页、三个不同的 CLI 工具，外加两个 VS Code 窗口。 效率非但没">
+<meta property="og:locale">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/cover.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/worktree.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/config_layers.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/fanout.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/design_mode.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/remote.png">
+<meta property="article:published_time" content="2026-12-09T12:36:23.000Z">
+<meta property="article:modified_time" content="2026-12-09T13:00:37.151Z">
+<meta property="article:author" content="idonkeyliu">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="Orca">
+<meta property="article:tag" content="ADE">
+<meta property="article:tag" content="Git Worktree">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://idonkeyliu.github.io/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/cover.png">
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '',
+    scheme: 'Muse',
+    sidebar: {"position":"left","display":"post","offset":12,"offset_float":12,"b2t":false,"scrollpercent":false,"onmobile":false},
+    fancybox: true,
+    tabs: true,
+    motion: true,
+    duoshuo: {
+      userId: '0',
+      author: '博主'
+    },
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+
+  <link rel="canonical" href="http://idonkeyliu.github.io/2026/12/09/从-0-到-1-认识-Orca/"/>
+
+
+
+
+
+  <title>从 0 到 1 认识 Orca | idonkeyliu's Blog</title>
+  
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-96CQ5TQ1TG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-96CQ5TQ1TG');
+</script>
+
+
+  <script type="text/javascript">
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?d3c2fc214cb28804722819af3b12894e";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+
+
+
+
+
+
+
+  <div style="display: none;">
+    <script src="//s95.cnzz.com/z_stat.php?id=1264537514&web_id=1264537514" language="JavaScript"></script>
+  </div>
+
+
+
+
+
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail ">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">idonkeyliu's Blog</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <p class="site-subtitle"></p>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
+            
+            首页
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
+            
+            归档
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-categories">
+          <a href="/categories/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-th"></i> <br />
+            
+            分类
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
+            
+            标签
+          </a>
+        </li>
+      
+
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
+            
+            搜索
+          </a>
+        </li>
+      
+    </ul>
+  
+
+  
+    <div class="site-search">
+      
+  
+  <div class="algolia-popup popup search-popup">
+    <div class="algolia-search">
+      <div class="algolia-search-input-icon">
+        <i class="fa fa-search"></i>
+      </div>
+      <div class="algolia-search-input" id="algolia-search-input"></div>
+    </div>
+
+    <div class="algolia-results">
+      <div id="algolia-stats"></div>
+      <div id="algolia-hits"></div>
+      <div id="algolia-pagination" class="algolia-pagination"></div>
+    </div>
+
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+  </div>
+
+
+
+
+    </div>
+  
+</nav>
+
+
+
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="http://idonkeyliu.github.io/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="https://q1.qlogo.cn/g?b=qq&s=100&nk=232836108">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="idonkeyliu's Blog">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">从 0 到 1 认识 Orca</h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">发表于</span>
+              
+              <time title="创建于" itemprop="dateCreated datePublished" datetime="2026-12-09T20:36:23+08:00">
+                2026-12-09
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index">
+                    <span itemprop="name">人工智能</span>
+                  </a>
+                </span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+          
+
+          
+          
+
+          
+            <span class="post-meta-divider">|</span>
+            <span class="page-pv"><i class="fa fa-file-o"></i>
+            <span class="busuanzi-value" id="busuanzi_value_page_pv" ></span>
+            </span>
+          
+
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <img src="/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/cover.png" class="">
+
+<p>如果你平时已经在用 Claude Code、OpenAI Codex 或者 Gemini CLI 写代码，大概经历过一个很微妙的转折点：最开始只开一个终端窗口，看着它自己读文件、改代码、跑测试，觉得真神奇；过了一周，你发现一个复杂任务要跑七八分钟，干等着太浪费时间，于是开了第二个终端；又过了一周，你电脑上同时开了六个标签页、三个不同的 CLI 工具，外加两个 VS Code 窗口。</p>
+<p>效率非但没有继续往上走，反而开始往下掉。你一会儿忘了哪个标签页对应哪个分支，一会儿发现两个 Agent 在同一个目录里改了同一个文件，一会儿又为了切分支被迫把改到一半的代码 <code>git stash</code>，把正在跑的测试进程全掐断。</p>
+<p><strong>Orca</strong>（由 Stably AI 开源，托管在 <code>github.com/stablyai/orca</code>，官网 <code>orca.dev</code>）就是为了终结这种「多 Agent 并发混乱」而生的。它把自己定义为一款开源的 <strong>ADE（Agent Development Environment，智能体开发环境）</strong>——不卖模型，也不强迫你换掉熟悉的编辑器，而是专门帮你把手里那群各干各的终端 Agent 管起来，变成一支听指挥的并行舰队。</p>
+<span id="more"></span>
+
+<p>这篇不讲虚的概念，我们从 0 到 1 把 Orca 拆开看清楚：它到底是什么、刻意不做什么、底层的 Git Worktree 和 <code>orca.yaml</code> 怎么跑起来、Fan-Out 赛马和 Design Mode 怎么用、怎么配合 SSH 远端机和手机端，以及你在自己项目里落地时最容易踩的几个坑。</p>
+<h2 id="Orca-是什么，以及它刻意不做什么"><a href="#Orca-是什么，以及它刻意不做什么" class="headerlink" title="Orca 是什么，以及它刻意不做什么"></a>Orca 是什么，以及它刻意不做什么</h2><p>第一次打开 Orca，很多人会下意识拿它和 Cursor、Windsurf 或者 VS Code 比，问一句：「它里面的代码编辑器好用吗？自带什么模型？每个月收多少 Token 费？」</p>
+<p>这三个问题恰恰问到了反面。要理解 Orca 的设计哲学，最好的办法是先看它<strong>刻意不做什么</strong>。</p>
+<h3 id="1-它不卖模型，也不做-Token-代理加价"><a href="#1-它不卖模型，也不做-Token-代理加价" class="headerlink" title="1. 它不卖模型，也不做 Token 代理加价"></a>1. 它不卖模型，也不做 Token 代理加价</h3><p>Orca 彻底奉行 <strong>BYOS（Bring Your Own Subscription，自带订阅）</strong> 和 <strong>BYOA（Bring Your Own Agent，自带智能体）</strong>。</p>
+<p>核心桌面端本身采用 MIT 协议完全开源免费。你电脑里本来就装好了 Claude Code、OpenAI Codex、Gemini CLI、Cursor CLI、OpenCode、Grok 或者 GitHub Copilot CLI，并且已经登录了你自己的账号或配好了 API Key，Orca 做的事情是直接调度你本地（或远端服务器）上这些现成的 CLI 进程。它不往中间插一层专有网关，也不吃你的 Token 差价。</p>
+<p>这一点对资深开发者非常有吸引力：今天 Claude 新模型发了，你在本机升一下 <code>claude</code> CLI，Orca 里立刻能用；明天你想在某个重体力活上换更便宜的开源模型跑 OpenCode，直接切换就行，完全没有平台锁定。</p>
+<h3 id="2-它不试图替代你的代码编辑器"><a href="#2-它不试图替代你的代码编辑器" class="headerlink" title="2. 它不试图替代你的代码编辑器"></a>2. 它不试图替代你的代码编辑器</h3><p>传统 AI IDE 的思路是「把一切塞进编辑器」，而 Orca 的思路是「把编辑器当成下游的一个按需工具」。</p>
+<p>Orca 的主界面围绕的是 <strong>Worktree 列表、高性能多路分屏终端、内置浏览器预览和行级 Diff 审查台</strong>。80% 的时间里，你不需要亲手去逐行敲代码，你是在派任务、看状态、审 Diff、点按钮提修改意见。真遇到那 20% 需要自己打断点、单步调试或者精雕细琢的复杂逻辑，点一下按钮就能用你习惯的 VS Code、Cursor 或 JetBrains IDE 直接打开对应的 Worktree 目录。</p>
+<h3 id="3-它不重新发明版本控制，而是把-Git-压榨到极致"><a href="#3-它不重新发明版本控制，而是把-Git-压榨到极致" class="headerlink" title="3. 它不重新发明版本控制，而是把 Git 压榨到极致"></a>3. 它不重新发明版本控制，而是把 Git 压榨到极致</h3><p>有些云端 Agent 平台会自己造一套虚拟文件系统或专有快照机制，结果代码在平台里改得挺欢，拉回本地 Git 仓库时各种冲突。Orca 非常克制：所有隔离、分支、提交、合并全部建立在标准 Git 和原生 <strong>Git Worktree</strong> 之上。哪怕明天你卸载了 Orca，你硬盘上的代码、分支和提交历史依然是 100% 标准的 Git 仓库，零迁移成本。</p>
+<p>把 Orca 支持的主流 CLI Agent 生态和角色分工整理一下，大概是下面这样：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>开源协议与费用</strong></td>
+<td>核心桌面端 MIT 协议开源免费；模型费用直接走你已有的各家 CLI 订阅或 API</td>
+</tr>
+<tr>
+<td><strong>支持的桌面平台</strong></td>
+<td>跨平台桌面端，原生支持 macOS（Apple Silicon &#x2F; Intel）、Windows 与 Linux</td>
+</tr>
+<tr>
+<td><strong>可调度的 CLI Agent</strong></td>
+<td>Claude Code、OpenAI Codex、Gemini CLI、Cursor CLI、OpenCode、Grok、GitHub Copilot CLI 等</td>
+</tr>
+<tr>
+<td><strong>支持的工单与代码托管</strong></td>
+<td>GitHub、GitLab、Bitbucket、Linear、Jira</td>
+</tr>
+<tr>
+<td><strong>远端与移动扩展</strong></td>
+<td>支持 SSH 远端 Worktree（自动重连 + 端口转发），配套 iOS &#x2F; Android 手机端</td>
+</tr>
+</tbody></table>
+<p>说到底，<strong>Orca 不是一个新的 AI 程序员，它是你手里所有 AI 程序员的空中交通管制塔。</strong></p>
+<h2 id="核心基座：把-Git-Worktree-做成一等公民"><a href="#核心基座：把-Git-Worktree-做成一等公民" class="headerlink" title="核心基座：把 Git Worktree 做成一等公民"></a>核心基座：把 Git Worktree 做成一等公民</h2><img src="/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/worktree.png" class="">
+
+<p>先用一句大白话把 <strong>Git Worktree</strong> 讲透：</p>
+<p>平时你克隆一个代码仓库，电脑里只有一个文件夹，就像家里只有<strong>一张书桌</strong>——你想同时写语文作业和画水彩画，必须先把语文书全收进抽屉（<code>git stash</code>），铺开画纸，画一半又要切回语文作业，桌面乱成一团。而 <code>git worktree</code> 相当于在同一个书柜（共享的 <code>.git</code> 历史库）旁边，瞬间变出<strong>三张独立的书桌</strong>：一号桌放主干代码保持整洁，二号桌交给 Claude 改鉴权，三号桌交给 Codex 调界面。三张桌子共用同一个书柜里的资料，却谁也不会把颜料蹭到别人的作业本上。</p>
+<p>Git 其实早在 2015 年就自带了 <code>git worktree</code> 命令，但为什么以前很少有工程师天天手动用它？因为原生的命令行体验在真实项目里非常繁琐：</p>
+<ol>
+<li>每次新建都要敲一长串路径和分支名，比如 <code>git worktree add ../repo-wt-auth -b feat/auth main</code>；</li>
+<li>新建出来的目录里只有 Git 追踪的源码，<strong>所有被 <code>.gitignore</code> 忽略的东西全都不见了</strong>——<code>node_modules</code> 没了，<code>.env</code> 没了，<code>.next/cache</code> 没了；</li>
+<li>于是你每个新 Worktree 都得手动拷贝一遍 <code>.env</code>，再干等两分钟重新跑一遍 <code>pnpm install</code>；</li>
+<li>任务做完合并后，忘了手动 <code>git worktree remove</code> 和 <code>git worktree prune</code>，一个月下来硬盘里堆了十几个占满几十 GB 空间的僵尸目录。</li>
+</ol>
+<p>Orca 最值钱的工程打磨，就是把这四件脏活全部自动化，而且做得非常透明可控。</p>
+<h3 id="三层文件初始化机制：orca-yaml-与-worktreeinclude"><a href="#三层文件初始化机制：orca-yaml-与-worktreeinclude" class="headerlink" title="三层文件初始化机制：orca.yaml 与 .worktreeinclude"></a>三层文件初始化机制：<code>orca.yaml</code> 与 <code>.worktreeinclude</code></h3><img src="/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/config_layers.png" class="">
+
+<p>在 Orca 里，当你从一个 Issue 或一条 Prompt 派生出一个新 Worktree 时，它会按照你仓库根目录里的两份配置文件，在几秒钟内把一个「开箱即跑」的独立沙箱准备好。</p>
+<p><strong>第一层：共享大型重建目录（<code>orca.yaml</code> 中的 <code>sharedDirectories</code>）</strong></p>
+<p>像 <code>node_modules</code>、<code>.cache</code>、<code>.venv</code> 这种动辄几个 GB 的依赖目录，如果开五个 Worktree 就装五份，不仅慢，硬盘也吃不消。你可以在仓库根目录放一个 <code>orca.yaml</code>：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># orca.yaml (放在仓库根目录)</span></span><br><span class="line"><span class="attr">worktree:</span></span><br><span class="line">  <span class="attr">sharedDirectories:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">node_modules</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">.cache</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">apps/web/.next/cache</span></span><br></pre></td></tr></table></figure>
+
+<p>这里有两个很贴心的安全前提：列出的目录<strong>必须在主工作区已经存在</strong>，且<strong>必须是被 <code>.gitignore</code> 忽略的路径</strong>（如果误写了一个 Git 追踪目录，Orca 会自动跳过，防止污染版本库）。创建新 Worktree 时，Orca 会通过软链接（Symlink）或 macOS 上的 APFS 写时复制克隆（Clone-copy），瞬间把这些大目录映射进新沙箱里，省下几分钟的依赖安装时间。</p>
+<p><strong>第二层：独立拷贝本地配置（<code>.worktreeinclude</code>）</strong></p>
+<p>有些被 <code>.gitignore</code> 忽略的文件，<strong>不能共享，必须人手一份独立副本</strong>。最典型的就是 <code>.env</code>、<code>.env.local</code> 或 <code>.vscode/settings.json</code>——因为不同 Worktree 可能需要改不同的端口号、指向不同的本地测试库，如果软链接共享一份 <code>.env</code>，A 改了端口就会把 B 的环境搞崩。</p>
+<p>这时在仓库根目录加一个 <code>.worktreeinclude</code> 文件：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"># .worktreeinclude (放在仓库根目录)</span><br><span class="line">.env</span><br><span class="line">.env.local</span><br><span class="line">config/local.dev.yaml</span><br></pre></td></tr></table></figure>
+
+<p>Orca 会在新建 Worktree 时，把这些文件<strong>物理拷贝</strong>过去，让每个沙箱拥有各自独立可写的本地配置。</p>
+<p><strong>第三层：自动化初始化脚本（<code>scripts.setup</code>）</strong></p>
+<p>如果新工作区还需要执行一些收尾动作——比如生成 Prisma Client、编译某个本地协议文件、或者针对不同分支初始化测试 Schema——可以直接写在 <code>orca.yaml</code> 的 <code>scripts.setup</code> 里：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># orca.yaml</span></span><br><span class="line"><span class="attr">worktree:</span></span><br><span class="line">  <span class="attr">sharedDirectories:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">node_modules</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">.turbo</span></span><br><span class="line"></span><br><span class="line"><span class="attr">scripts:</span></span><br><span class="line">  <span class="attr">setup:</span> <span class="string">|</span></span><br><span class="line"><span class="string">    pnpm --filter @app/db generate</span></span><br><span class="line"><span class="string">    echo &quot;Worktree ready at $(pwd)&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>三层机制配合下来，你点一下「新建任务」，不到五秒钟，一个有独立分支、有完整依赖、有独立配置、已经完成初始化的隔离沙箱就摆在面前，Agent 进场就能直接跑单测。任务合并完，点一下清理，Worktree 目录、临时分支引用和关联进程一并回收干净，主目录 <code>main/</code> 从头到尾保持一尘不染。</p>
+<h2 id="五大杀手级能力，到底强在哪"><a href="#五大杀手级能力，到底强在哪" class="headerlink" title="五大杀手级能力，到底强在哪"></a>五大杀手级能力，到底强在哪</h2><img src="/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/fanout.png" class="">
+
+<p>把 Worktree 跑顺只是地基。Orca 之所以能在 2026 年的众多开源 ADE 里脱颖而出，是因为它在日常高频的工程痛点上，做出了几项真正「用过就回不去」的能力。</p>
+<h3 id="能力一：多模型-Fan-Out（同题赛马）"><a href="#能力一：多模型-Fan-Out（同题赛马）" class="headerlink" title="能力一：多模型 Fan-Out（同题赛马）"></a>能力一：多模型 Fan-Out（同题赛马）</h3><p>这是 Orca 最具代表性的交互之一。</p>
+<p>写代码时，我们经常会遇到一些「没有唯一标准答案」的难题：比如一段复杂的状态机重构、一个偶发的并发竞态 Bug，或者一个棘手的 SQL 性能优化。以前你只能先让 Claude 试一版，不行再换 Codex 试一版，串行折腾半小时，还得手动把上一版的脏改动清干净。</p>
+<p>在 Orca 里，你可以把<strong>同一条 Prompt 同时 Fan-Out（扇出）到多个隔离 Worktree</strong>：</p>
+<ul>
+<li>Worktree 1 跑 Claude Code（擅长严谨架构推演与边界防御）</li>
+<li>Worktree 2 跑 OpenAI Codex（擅长快节奏实现与复杂算法求解）</li>
+<li>Worktree 3 跑 Gemini CLI（擅长超大上下文跨模块检索与重构）</li>
+</ul>
+<p>三个 Agent 在各自的目录里同时开跑、互不干扰。十分钟后，三份完整的代码改动和测试结果同时呈现在你的 Diff 对比台里。你可以直观地比较：哪家的改动面最小？哪家顺手补了最扎实的边界单测？哪家没有引入多余的第三方依赖？</p>
+<p>挑出最满意的「胜出者」一键合并或建 PR，另外两份直接销毁。你甚至可以「博采众长」——以方案 A 为底座，把方案 B 里写得特别漂亮的那几个边界测试用例摘过来。</p>
+<p>当然，Fan-Out 不是用来干日常琐事的（改个按钮文案没必要三个旗舰模型一起赛马，纯属烧钱）。它最适合用在<strong>高风险核心逻辑、陌生技术栈攻坚、疑难线上 Bug 排查</strong>这三类场景，花几美元的额外 Token，换来显著更低的返工率，性价比极高。</p>
+<h3 id="能力二：Ghostty-级别的-WebGL-高性能分屏终端"><a href="#能力二：Ghostty-级别的-WebGL-高性能分屏终端" class="headerlink" title="能力二：Ghostty 级别的 WebGL 高性能分屏终端"></a>能力二：Ghostty 级别的 WebGL 高性能分屏终端</h3><p>很多人低估了终端性能在多 Agent 场景下的重要性。</p>
+<p>当你同时跑五个 Agent，每个 Agent 都在疯狂刷出编译日志、文件 Diff、测试报告和 ANSI 彩色输出时，普通基于 DOM 渲染的 Electron 终端很快就会掉帧、卡顿、内存暴涨，甚至主界面点不动。</p>
+<p>Orca 在终端底层下了硬功夫：采用 WebGL 加速渲染（官方对标 Ghostty 级别的流畅度），支持<strong>无限自由分屏</strong>——你可以左边跑 Claude Code，右上角挂着 <code>pnpm dev</code> 热更新日志，右下角随时敲 <code>git log</code> 或跑单条定向测试。</p>
+<p>更实用的是<strong>滚动缓冲区持久化（Persistent Scrollback）</strong>。哪怕你不小心重启了 Orca 应用，或者电脑休眠醒来，每个 Worktree 里之前跑过的终端历史输出依然完整保留，不会一重启就变成一片黑屏，让你抓瞎找不到刚才那个报错栈。</p>
+<h3 id="能力三：深度工单与-PR-集成"><a href="#能力三：深度工单与-PR-集成" class="headerlink" title="能力三：深度工单与 PR 集成"></a>能力三：深度工单与 PR 集成</h3><p>在实际团队开发里，工作很少从一句凭空想象的 Prompt 开始，而是从 GitHub Issue、Linear 工单或者 Jira 任务单开始的。</p>
+<p>Orca 把 GitHub、GitLab、Bitbucket、Linear、Jira 直接做进了侧边工作流里：</p>
+<ul>
+<li>不用切去浏览器翻工单，直接在 Orca 里浏览指派给你的 Issue 列表；</li>
+<li>选中一个 Issue，一键基于它创建 Worktree，Orca 自动按照规范生成分支名（比如 <code>fix/ENG-412-payment-retry-idempotency</code>），并把 Issue 的标题、正文描述、验收标准直接灌入 Agent 的初始上下文；</li>
+<li>任务完成后，直接对照 Diff 生成清晰的 PR 描述并提交到 GitHub &#x2F; GitLab；</li>
+<li>甚至当同事在 PR 里留了 Review 评论，你也能把这些评论拉回来，在原 Worktree 里让 Agent 逐条修完再推上去。</li>
+</ul>
+<p>这把「需求 → 分支 → 编码 → 审查 → PR」之间的复制粘贴全部省掉了。</p>
+<h3 id="能力四：清晰的状态感知与注意力调度"><a href="#能力四：清晰的状态感知与注意力调度" class="headerlink" title="能力四：清晰的状态感知与注意力调度"></a>能力四：清晰的状态感知与注意力调度</h3><p>多并发最怕的不是慢，是<strong>你不知道该先看谁</strong>。</p>
+<p>Orca 的侧边栏把每个 Worktree 和其内部 Agent 的运行状态抽象成了清晰的视觉信号：谁正在高速输出、谁卡在了等待命令行权限确认、谁已经跑完并停在空闲态、谁的测试命令返回了非零退出码。</p>
+<p>配合系统通知和移动端推送，你的工作模式从「不停轮询切窗口」变成了「事件驱动」：平时专心看当前这一份 Diff，直到右下角弹出「Worktree B 等待确认」或「Worktree C 已完成」，再从容切过去处理。</p>
+<h3 id="能力五：零摩擦回切传统-IDE"><a href="#能力五：零摩擦回切传统-IDE" class="headerlink" title="能力五：零摩擦回切传统 IDE"></a>能力五：零摩擦回切传统 IDE</h3><p>Orca 很清楚自己的定位，从不试图把你锁死在它的窗口里。每个 Worktree 顶部都留着快捷入口，一键在 VS Code、Cursor、Zed 或 JetBrains IDE 里打开这个精确的沙箱目录。</p>
+<p>这种「Orca 负责大盘调度与多路并发，传统 IDE 负责深度单步调试与精细手写」的组合，让老手几乎没有切换工具的心理负担。</p>
+<h2 id="可视化闭环：Design-Mode-与行级-Diff-批注"><a href="#可视化闭环：Design-Mode-与行级-Diff-批注" class="headerlink" title="可视化闭环：Design Mode 与行级 Diff 批注"></a>可视化闭环：Design Mode 与行级 Diff 批注</h2><img src="/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/design_mode.png" class="">
+
+<p>如果说 Git Worktree 和 Fan-Out 解决的是「让 Agent 跑得快、不打架」，那 <strong>Design Mode</strong> 和 <strong>行级 Diff 批注</strong> 解决的就是研发链路里最耗神的后半段：<strong>人怎么把精准的修改意见喂回去？</strong></p>
+<h3 id="Design-Mode：告别「用文字猜页面位置」"><a href="#Design-Mode：告别「用文字猜页面位置」" class="headerlink" title="Design Mode：告别「用文字猜页面位置」"></a>Design Mode：告别「用文字猜页面位置」</h3><p>做过前端开发的工程师，一定对下面这段对话深有体会：</p>
+<blockquote>
+<p>你：「把订单卡片右上角那个灰色的小标签往左挪一点，字号改小一号，圆角和下面按钮保持一致。」<br>Agent：（改完）<br>你一看页面：「不对，你改成了左上角的门店名，我说的是状态标签！」<br>你再切回终端，打开 Chrome DevTools 复制了一大段 class 名贴回去……</p>
+</blockquote>
+<p>文字天生不适合描述二维视觉布局。Orca 的解法非常干脆：<strong>直接在工作台里嵌入了一个真实的 Chromium 浏览器面板，并提供了 Design Mode。</strong></p>
+<p>打开你的本地预览地址（比如 <code>http://localhost:3004/orders</code>），切到 Design Mode，鼠标直接点在页面上那个看着不顺眼的状态标签上。Orca 会瞬间完成三件事：</p>
+<ol>
+<li>提取该元素的精确 DOM 节点、组件层级和当前生效的 Computed CSS 样式；</li>
+<li>自动截取该区域带高亮框的局部视觉截图；</li>
+<li>把「HTML + CSS + 局部截图 + 你输入的一句话修改意图」打包成结构化上下文，直接注入当前 Worktree 的 Agent 终端里。</li>
+</ol>
+<p>Agent 拿到的是带坐标、带源码线索、带视觉图的精准指令，往往一轮就能改到点子上。对于前端、全栈或者经常需要调管理后台界面的工程师来说，这个功能省下的沟通轮次非常可观。</p>
+<h3 id="行级-AI-Diff-批注：把-Code-Review-直接变成返工指令"><a href="#行级-AI-Diff-批注：把-Code-Review-直接变成返工指令" class="headerlink" title="行级 AI Diff 批注：把 Code Review 直接变成返工指令"></a>行级 AI Diff 批注：把 Code Review 直接变成返工指令</h3><p>再看代码验收环节。Agent 改完 12 个文件、400 行代码，你在 Orca 的 Diff 视图里逐个文件往下看。</p>
+<p>传统做法是：看到第 87 行有个隐患，记住文件名和行号，切回终端敲一段长文字解释上下文；看到第 214 行命名不规范，再切回去敲一段。来回切换四五次，脑子里的审查思路全断了。</p>
+<p>Orca 把 GitHub Pull Request 的行内评审体验直接搬到了本地 Diff 面板里：</p>
+<ul>
+<li>看到 <code>payment_service.go</code> 第 87 行没有处理网络超时，直接在这一行下面点开批注框写：「这里外部支付接口超时会返回 context.DeadlineExceeded，必须保留原幂等键重试，不能直接标为失败」；</li>
+<li>继续往下看，在 <code>order_repo.go</code> 第 214 行再留一条批注：「这里 <code>SELECT *</code> 会把大文本备注字段也查出来，改成显式列清单」；</li>
+<li>一口气把所有文件审完，攒了 4 条精准的行级批注，点一下「发送给 Agent」。</li>
+</ul>
+<p>Orca 会把这 4 条批注连同精确的文件路径、行号和前后代码片段一次性回传给该 Worktree 里活跃的 Agent。Agent 照单全收，一口气修完四处问题并重跑测试。整个过程你<strong>一次终端都没有手动切过，一行文件路径都没有手动复制过</strong>。</p>
+<p>这种「审完即发、发完即改、改完再审」的紧密闭环，才是 ADE 真正把验收成本打下来的关键。</p>
+<h2 id="跨端与自动化：SSH-远端机、手机端与-CLI"><a href="#跨端与自动化：SSH-远端机、手机端与-CLI" class="headerlink" title="跨端与自动化：SSH 远端机、手机端与 CLI"></a>跨端与自动化：SSH 远端机、手机端与 CLI</h2><img src="/2026/12/09/%E4%BB%8E-0-%E5%88%B0-1-%E8%AE%A4%E8%AF%86-Orca/remote.png" class="">
+
+<p>当你的并发数从 2 个涨到 5 个，很快就会遇到两个非常现实的物理限制：</p>
+<ol>
+<li><strong>笔记本扛不住了</strong>：同时在 16GB 内存的 MacBook 上跑三个 Rust&#x2F;Go 编译、两个 Next.js 热更新、外加几个 Docker 测试容器，风扇狂转、续航掉一半、整机发烫卡顿。</li>
+<li><strong>人不可能一直坐在工位前</strong>：下午两点发出去一个要跑二十分钟的大重构任务，你起身去开个会或者下楼买杯咖啡，结果第三分钟 Agent 就弹出一个权限确认框，白白干等了十七分钟。</li>
+</ol>
+<p>Orca 给出了三块拼图来打通「算力」与「空间」的限制。</p>
+<h3 id="1-SSH-远端-Worktree：把重活甩给服务器"><a href="#1-SSH-远端-Worktree：把重活甩给服务器" class="headerlink" title="1. SSH 远端 Worktree：把重活甩给服务器"></a>1. SSH 远端 Worktree：把重活甩给服务器</h3><p>Orca 原生支持通过 SSH 连接你的远端 Linux 开发机、办公室台式机或者云主机（EC2 &#x2F; CVM &#x2F; 裸金属服务器）。</p>
+<p>接上之后，你在本地 Mac 电脑上看到的界面和本地项目几乎一模一样：照样秒建远端 Git Worktree、照样用本地流畅的 WebGL 终端看输出、照样看行级 Diff、甚至远端起的 <code>localhost:3000</code> 前端服务也能通过内置端口转发直接映射进本地的 Design Mode 浏览器里预览。断网或合盖休眠后，再次打开会自动重连并恢复会话。</p>
+<p>这意味着你的轻薄笔记本只负责渲染界面，真正吃 CPU 和内存的多沙箱编译、跑重型集成测试、多容器编排，全部卸载到 32 核 64GB 内存的远端开发机上。</p>
+<h3 id="2-iOS-x2F-Android-手机-Companion-App：把确认权装进口袋"><a href="#2-iOS-x2F-Android-手机-Companion-App：把确认权装进口袋" class="headerlink" title="2. iOS &#x2F; Android 手机 Companion App：把确认权装进口袋"></a>2. iOS &#x2F; Android 手机 Companion App：把确认权装进口袋</h3><p>Orca 提供了配套的手机端应用（支持 iOS 和 Android），通过加密中继连接你的桌面端或远端运行环境。</p>
+<p>你不需要在手机巴掌大的屏幕上写代码，它的价值在于<strong>解除阻塞</strong>：</p>
+<ul>
+<li>去茶水间或坐地铁时，扫一眼手机就能看到 4 个 Worktree 各自的进度；</li>
+<li>收到推送提示「Agent 请求执行 <code>pnpm db:migrate</code>」，看一眼上下文确认安全，指尖点一下批准，任务继续往下跑；</li>
+<li>看到某个任务跑偏了，直接在手机上发一句简短的纠偏指令，等你回到工位时，改好的版本已经在 Diff 面板里等着验收了。</li>
+</ul>
+<h3 id="3-脚本化-CLI（needone）：让-Agent-也能编排-Agent"><a href="#3-脚本化-CLI（needone）：让-Agent-也能编排-Agent" class="headerlink" title="3. 脚本化 CLI（needone）：让 Agent 也能编排 Agent"></a>3. 脚本化 CLI（<code>needone</code>）：让 Agent 也能编排 Agent</h3><p>除了图形界面，Orca 还提供了一套完整的命令行接口（CLI）。</p>
+<p>有个很有意思的小细节：在系统安装后，Orca 的 CLI 可执行文件通常叫 **<code>needone</code>**（而不是直接叫 <code>orca</code>）。这是因为在 Linux 桌面环境里，<code>/usr/bin/orca</code> 早就默认被 GNOME 的屏幕阅读器（GNOME Orca）占用了——如果在外部终端直接敲 <code>orca</code>，电脑可能会突然大声朗读屏幕内容。用 <code>needone</code> 作为统一命令名，干脆利落地避开了这个历史冲突。</p>
+<p>通过这套 CLI，无论是你写自动化脚本，还是让一个「主控 Agent」去调度其他「子 Agent」，都可以用代码编程的方式操作 Orca 的全部核心对象：</p>
+<ul>
+<li><strong>Worktree 管理</strong>：以命令行创建、列举、销毁子 Worktree，把一个大任务自动拆给多个子 Worktree 并行推进；</li>
+<li><strong>终端控制</strong>：向指定 Worktree 的终端发送命令、等待执行完成、读取输出日志；</li>
+<li><strong>浏览器自动化</strong>：调用内置浏览器打开页面、执行 <code>snapshot</code>、<code>click</code>、<code>fill</code> 和截图，实现端到端的自测闭环；</li>
+<li><strong>Worktree 批注与交接（Handoff）</strong>：在 Worktree 上留评论，或者把当前做到一半的任务上下文平滑移交给另一个模型&#x2F;Agent（比如让 Codex 先搭完骨架，再 Handoff 给 Claude Code 做安全审计和边界加固）。</li>
+</ul>
+<p>这让 Orca 不只是一个给人点鼠标的桌面软件，更成了一个<strong>可编程的 Agent 运行时底座</strong>。</p>
+<h2 id="深入幕后：Orca-是如何把「多-Agent-并行」做稳的"><a href="#深入幕后：Orca-是如何把「多-Agent-并行」做稳的" class="headerlink" title="深入幕后：Orca 是如何把「多 Agent 并行」做稳的"></a>深入幕后：Orca 是如何把「多 Agent 并行」做稳的</h2><p>用过一周 Orca 的工程师，通常都会好奇一件事：为什么同样是跑 <code>git worktree</code> 和终端，自己以前拿 <code>tmux</code> 拼出来的脚本总是动不动就卡死、串目录或者把依赖搞坏，而 Orca 跑起来却这么顺？</p>
+<p>把表面酷炫的界面剥开，底层的工程细节其实藏在四个很扎实的设计里。</p>
+<h3 id="1-共享对象库与轻量化目录指针"><a href="#1-共享对象库与轻量化目录指针" class="headerlink" title="1. 共享对象库与轻量化目录指针"></a>1. 共享对象库与轻量化目录指针</h3><p>很多人第一次听「每个任务一个独立目录」，会担心一个 2GB 的大型仓库开五个 Worktree 是不是立刻吃掉 10GB 硬盘。其实不会。</p>
+<p>标准 <code>git worktree</code> 的底层原理，是把体积最大的 <code>.git/objects</code>（所有历史提交、大二进制对象和压缩包）继续留在主仓库里，只在 <code>.git/worktrees/&lt;name&gt;</code> 下写几个几 KB 的元数据文件，记录这个工作区当前指向哪个 <code>HEAD</code>、暂存区索引 <code>index</code> 在哪、以及工作目录的真实路径。新目录里只检出当前分支的源码文件，且各工作区共享同一份本地分支和远端追踪缓存——你在 Worktree A 执行了一次 <code>git fetch</code>，Worktree B 和主仓库瞬间都能看到最新的远端提交。</p>
+<p>Orca 把这套机制和 <code>orca.yaml</code> 结合在一起，顺手堵住了一个最常见的误操作：<strong>强制要求 <code>sharedDirectories</code> 只能配置 <code>.gitignore</code> 里已忽略的目录</strong>。如果有人不小心把 <code>src/</code> 或某个受 Git 追踪的配置文件写进共享列表，Orca 会直接跳过，绝不会让两个分支的受控源码通过软链接串在一起互相覆盖。</p>
+<h3 id="2-终端多路复用与状态机解耦"><a href="#2-终端多路复用与状态机解耦" class="headerlink" title="2. 终端多路复用与状态机解耦"></a>2. 终端多路复用与状态机解耦</h3><p>在普通的终端模拟器里，窗口一旦关闭或者应用闪退，里面正在跑的 CLI 进程和屏幕输出往往就跟着没了。</p>
+<p>Orca 把底层的伪终端（PTY）会话生命周期和前端渲染层做了分离。界面层用 WebGL 负责高帧率绘制（哪怕五个窗口同时以每秒几百行的速度刷构建日志，UI 主线程依然不掉帧），而滚动缓冲区和会话元数据会持久化落盘。更关键的是，它会对终端的活跃度和输出节奏做轻量监测——当某个 Agent 停止输出并停在等待输入的提示符，或者子进程以非零状态退出时，控制面能第一时间把侧边栏的状态灯切到「待确认」或「异常」，让你不用靠肉眼盯梢。</p>
+<h3 id="3-本地预览与远端端口的透明映射"><a href="#3-本地预览与远端端口的透明映射" class="headerlink" title="3. 本地预览与远端端口的透明映射"></a>3. 本地预览与远端端口的透明映射</h3><p>现代 Web 项目的调试高度依赖实时预览，但在多 Worktree 和 SSH 远端场景下，端口映射一直是个脏活。你在远端开发机的 Worktree 3 上起了 <code>localhost:3013</code>，想在本地笔记本上打开，以前得自己另开一个终端手敲 <code>ssh -L 3013:localhost:3013 user@devbox</code>，网络波动断了还得重敲。</p>
+<p>Orca 把 SSH 隧道和端口转发直接收进了连接管理层里。你在远端 Worktree 里启动开发服务器，Orca 能感知到监听端口并自动建好转发通道，直接喂给内置的 Design Mode 浏览器。笔记本合盖去开会，一小时后掀开盖子，SSH 连接和端口转发自动重连，你接着点浏览器里的组件继续调样式，几乎感觉不到中间跨了一台远端服务器。</p>
+<h3 id="4-把「人类纠偏」压缩到单次上下文往返"><a href="#4-把「人类纠偏」压缩到单次上下文往返" class="headerlink" title="4. 把「人类纠偏」压缩到单次上下文往返"></a>4. 把「人类纠偏」压缩到单次上下文往返</h3><p>为什么传统方式下大家觉得「让 AI 返工比自己写还累」？核心原因在于<strong>信息损耗</strong>。你在浏览器里看到了像素偏差，翻译成文字发给 Agent，信息丢了一半；你在 Diff 里看到了逻辑漏洞，切回终端手打文件名和行号，又容易打错或者漏掉上下文。</p>
+<p>Design Mode 和行级 Diff 批注背后的共同思路，是把人类最自然的「指点动作」直接编译成机器最容易吃透的结构化上下文——DOM 路径 + 计算样式 + 裁切截图，或者精确文件路径 + 起止行号 + 变更前后代码块 + 审阅意见。一次精准反馈顶得上以前五轮来回拉扯，这才是 Orca 在真实工程里最省时间的地方。</p>
+<h2 id="从-0-到-1-上手实战：30-分钟跑通你的第一个-Orca-工作流"><a href="#从-0-到-1-上手实战：30-分钟跑通你的第一个-Orca-工作流" class="headerlink" title="从 0 到 1 上手实战：30 分钟跑通你的第一个 Orca 工作流"></a>从 0 到 1 上手实战：30 分钟跑通你的第一个 Orca 工作流</h2><p>光看介绍容易手痒，下面我们一步步带你把 Orca 在真实项目里跑起来。假设你本地已经装好了 Git、Node.js（或 Go&#x2F;Python）以及至少一个你平时在用的 CLI Agent（这里以 Claude Code 和 Codex 为例）。</p>
+<h3 id="第一步：安装-Orca-并接通已有-CLI"><a href="#第一步：安装-Orca-并接通已有-CLI" class="headerlink" title="第一步：安装 Orca 并接通已有 CLI"></a>第一步：安装 Orca 并接通已有 CLI</h3><p>有两种最常见的获取方式：</p>
+<ol>
+<li>直接从官网 <code>orca.dev</code> 或 GitHub Releases（<code>github.com/stablyai/orca</code>）下载对应系统（macOS Apple Silicon &#x2F; Intel、Windows、Linux）的桌面安装包；</li>
+<li>或者如果你习惯用 npm 生态或想跑开发版，也可以通过命令行安装：</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install -g @stablyai/orca</span><br></pre></td></tr></table></figure>
+
+<p>打开 Orca 桌面端后，它会自动扫描你本机 <code>$PATH</code> 里已经安装好的 CLI Agent。只要你在系统终端里能正常运行 <code>claude</code> 或 <code>codex</code> 并已完成登录认证，Orca 里立刻就能选中它们，不需要再填一遍 API Key。</p>
+<p>接下来，点击「Add Repository」导入你本地的一个常用 Git 仓库（建议第一次先挑一个中等规模、测试跑得快的业务仓库练手）。</p>
+<h3 id="第二步：为仓库配置-orca-yaml-和-worktreeinclude"><a href="#第二步：为仓库配置-orca-yaml-和-worktreeinclude" class="headerlink" title="第二步：为仓库配置 orca.yaml 和 .worktreeinclude"></a>第二步：为仓库配置 <code>orca.yaml</code> 和 <code>.worktreeinclude</code></h3><p>这一步花五分钟，能为你后面省下几十个小时。假设你导入的是一个典型的前后端 Monorepo（<code>pnpm</code> + <code>Next.js</code> + <code>Node/Go</code> 后端），在仓库根目录创建两份文件：</p>
+<p>第一份：<code>orca.yaml</code></p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># orca.yaml</span></span><br><span class="line"><span class="attr">worktree:</span></span><br><span class="line">  <span class="comment"># 共享只读或大体积重建目录，秒级映射，避免每个 Worktree 重复安装</span></span><br><span class="line">  <span class="attr">sharedDirectories:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">node_modules</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">.turbo</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">apps/web/.next/cache</span></span><br><span class="line"></span><br><span class="line"><span class="attr">scripts:</span></span><br><span class="line">  <span class="comment"># 新建 Worktree 后自动执行的轻量初始化</span></span><br><span class="line">  <span class="attr">setup:</span> <span class="string">|</span></span><br><span class="line"><span class="string">    # 生成本地类型或 ORM 客户端（按需替换为你的项目命令）</span></span><br><span class="line"><span class="string">    pnpm run codegen || true</span></span><br><span class="line"><span class="string">    echo &quot;Orca worktree initialized: $(git branch --show-current)&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>第二份：<code>.worktreeinclude</code></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"># .worktreeinclude</span><br><span class="line"># 以下 gitignored 文件会被物理拷贝到每个新 Worktree，各自独立互不干扰</span><br><span class="line">.env</span><br><span class="line">.env.local</span><br><span class="line">apps/web/.env.local</span><br></pre></td></tr></table></figure>
+
+<p>把这两份文件提交进仓库（或先留在主工作区本地测试），确保团队里其他人拉下代码后也能直接复用这套 Worktree 加速配置。</p>
+<h3 id="第三步：跑一次真实的「双-Worktree-并行」实战"><a href="#第三步：跑一次真实的「双-Worktree-并行」实战" class="headerlink" title="第三步：跑一次真实的「双 Worktree 并行」实战"></a>第三步：跑一次真实的「双 Worktree 并行」实战</h3><p>现在我们模拟一个再真实不过的需求日，同时开启两条互不干扰的线：</p>
+<p><strong>线 1（后端接口与单测）</strong>：在 Orca 里点击新建 Worktree，分支名设为 <code>feat/order-csv-export</code>，Agent 选择 <strong>Claude Code</strong>。</p>
+<p>发送一条结构清晰的指令（注意把验收标准和红线写明白）：</p>
+<blockquote>
+<p>「先不要写代码，先给我出实施计划。需求：在 <code>apps/api/src/routes/orders.ts</code> 新增 <code>GET /api/orders/export</code> 接口，支持按 <code>status</code> 和 <code>dateRange</code> 筛选并流式导出 CSV（使用游标分页，禁止一次性查全表进内存，单次导出上限 50000 行）。要求补齐单元测试覆盖筛选、空结果和超限报错场景。等你列出修改文件清单和方案，我确认后再动手。」</p>
+</blockquote>
+<p><strong>线 2（前端页面精修）</strong>：不用等 Claude Code 思考完，立刻点击新建第二个 Worktree，分支名设为 <code>fix/order-table-mobile</code>，Agent 选择 <strong>Codex</strong>。</p>
+<p>在 Worktree 2 里分出一个子终端，启动前端开发服务器（指定一个不冲突的端口，如 <code>PORT=3012 pnpm --filter web dev</code>）。然后在 Orca 右侧打开内置浏览器访问 <code>http://localhost:3012/orders</code>，把窗口拉窄到手机视口，开启 <strong>Design Mode</strong>，直接点击那个在窄屏下溢出的「导出与筛选工具栏」，输入指令：</p>
+<blockquote>
+<p>「在 <code>&lt; 640px</code> 屏幕下，将筛选器和操作按钮改为垂直堆叠，间距 12px，按钮占满宽度，保持桌面端原有水平布局不变。」</p>
+</blockquote>
+<h3 id="第四步：审批、行级批注、提-PR-与清理"><a href="#第四步：审批、行级批注、提-PR-与清理" class="headerlink" title="第四步：审批、行级批注、提 PR 与清理"></a>第四步：审批、行级批注、提 PR 与清理</h3><ul>
+<li>三分钟后，Worktree 1 亮起等待确认提示。你扫一眼 Claude Code 给的计划，确认游标分页和 5 万行上限设计合理，回复「按计划执行，写完后跑 <code>pnpm --filter api test</code>」。</li>
+<li>切到 Worktree 2，Codex 已经改完样式。你直接在内置浏览器里刷新预览，拖动视口宽度检查 375px 和 1280px 两个断点，效果严丝合缝。切到 Diff 面板扫一眼 CSS 改动，确认没有误改无关组件，一键创建 PR。</li>
+<li>又过了五分钟，Worktree 1 跑完单测亮绿灯。点开行级 Diff 面板，你发现导出文件名没有做日期后缀，且 CSV 单元格没有防公式注入（以 <code>=</code>、<code>+</code>、<code>-</code>、<code>@</code> 开头的值在 Excel 里可能触发安全隐患）。你直接在对应两行下面写下两条行级批注，点击发送回传给 Claude Code。</li>
+<li>一分钟后，Claude Code 补齐了 CSV 注入转义函数和对应的安全单测，全部跑绿。你一键生成 PR，合并后回到 Orca 侧边栏，右键删除这两个已合并的 Worktree。</li>
+</ul>
+<p>整个过程下来，你的主工作区 <code>main</code> 分支一行未动，两个任务并行落地，没有一次 <code>git stash</code>，也没有一次文件互踩。</p>
+<h2 id="进阶技巧与高频踩坑清单"><a href="#进阶技巧与高频踩坑清单" class="headerlink" title="进阶技巧与高频踩坑清单"></a>进阶技巧与高频踩坑清单</h2><p>跑通第一个 Demo 很容易，但要让 Orca 成为你每天离不开的生产力主力，下面这六个实战经验能帮你少走很多弯路。</p>
+<h3 id="1-Monorepo-里共享-node-modules-的隐蔽坑"><a href="#1-Monorepo-里共享-node-modules-的隐蔽坑" class="headerlink" title="1. Monorepo 里共享 node_modules 的隐蔽坑"></a>1. Monorepo 里共享 <code>node_modules</code> 的隐蔽坑</h3><p>如果两个 Worktree 里，其中一个任务需要<strong>新装一个 npm 包</strong>（改了 <code>package.json</code> 和 <code>pnpm-lock.yaml</code>），而你的 <code>orca.yaml</code> 把 <code>node_modules</code> 配成了软链接共享，那么它执行 <code>pnpm install</code> 时就会改动主工作区的 <code>node_modules</code>，进而影响其他正在跑的 Worktree。</p>
+<p><strong>最佳实践</strong>：</p>
+<ul>
+<li>在 macOS（APFS 文件系统）上，优先利用写时复制（Copy-on-Write）克隆而不是软链接，既秒级完成又写隔离；</li>
+<li>或者在需要升级依赖的特殊任务里，单独在 Worktree 内执行完整安装；常规不改依赖的业务开发，共享软链接完全够用。</li>
+</ul>
+<h3 id="2-端口冲突怎么优雅解决"><a href="#2-端口冲突怎么优雅解决" class="headerlink" title="2. 端口冲突怎么优雅解决"></a>2. 端口冲突怎么优雅解决</h3><p>三个 Worktree 同时起前端服务和后端服务，默认都去抢 <code>3000</code> 和 <code>8080</code> 是最常见的报错。</p>
+<p><strong>最佳实践</strong>：把项目的启动端口改成优先读环境变量（<code>const port = process.env.PORT || 3000</code>），然后在 <code>orca.yaml</code> 的 <code>scripts.setup</code> 里放一段十行不到的脚本，根据当前 Worktree 目录名自动算出一个固定、不撞车的独立端口写进 <code>.env.local</code>：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># orca.yaml（直接可抄作业的动态端口隔离写法）</span></span><br><span class="line"><span class="attr">scripts:</span></span><br><span class="line">  <span class="attr">setup:</span> <span class="string">|</span></span><br><span class="line"><span class="string">    HASH=$(printf &quot;%s&quot; &quot;$(basename &quot;$(pwd)&quot;)&quot; | cksum | awk &#x27;&#123;print $1&#125;&#x27;)</span></span><br><span class="line"><span class="string">    OFFSET=$((HASH % 100))</span></span><br><span class="line"><span class="string">    WEB_PORT=$((3100 + OFFSET))</span></span><br><span class="line"><span class="string">    API_PORT=$((8100 + OFFSET))</span></span><br><span class="line"><span class="string">    grep -vE &#x27;^(PORT|API_PORT)=&#x27; .env.local 2&gt;/dev/null &gt; .env.local.tmp || true</span></span><br><span class="line"><span class="string">    mv .env.local.tmp .env.local</span></span><br><span class="line"><span class="string">    printf &quot;PORT=%s\nAPI_PORT=%s\n&quot; &quot;$WEB_PORT&quot; &quot;$API_PORT&quot; &gt;&gt; .env.local</span></span><br><span class="line"><span class="string">    echo &quot;Assigned isolated ports -&gt; Web: $WEB_PORT, API: $API_PORT&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>加上这段脚本后，每次新建 Worktree，前端自动跑在 <code>31xx</code>、后端自动跑在 <code>81xx</code>，彻底告别 <code>EADDRINUSE</code> 端口占用报错。</p>
+<h3 id="3-本地测试数据库别共用同一张表"><a href="#3-本地测试数据库别共用同一张表" class="headerlink" title="3. 本地测试数据库别共用同一张表"></a>3. 本地测试数据库别共用同一张表</h3><p>如果两个 Worktree 同时跑集成测试，且测试脚本启动时会执行 <code>TRUNCATE TABLE orders</code>，那两个 Agent 的测试一定会随机互相把对方搞挂。</p>
+<p><strong>最佳实践</strong>：集成测试尽量使用独立测试库名（按分支名或环境变量 <code>TEST_DB_NAME</code> 动态建库&#x2F;建 Schema），或者使用 Testcontainers &#x2F; 内存版 SQLite，做到「沙箱之间不仅代码隔离，测试数据也完全隔离」。</p>
+<h3 id="4-别滥用-Fan-Out，给任务分三档"><a href="#4-别滥用-Fan-Out，给任务分三档" class="headerlink" title="4. 别滥用 Fan-Out，给任务分三档"></a>4. 别滥用 Fan-Out，给任务分三档</h3><p>刚接触 Fan-Out 很容易上瘾，什么小活都同时派三个模型跑一遍。月底看账单和看自己花在对比 Diff 上的时间，就会发现得不偿失。</p>
+<p>建议按任务类型分三档：</p>
+<ul>
+<li><strong>单兵快跑</strong>（样式微调、补单测、改文案、明确的小 Bug）：1 个 Worktree + 1 个高性价比模型；</li>
+<li><strong>先 Plan 后编码</strong>（常规业务功能、接口开发）：1 个 Worktree + 旗舰模型 + Plan Gate；</li>
+<li><strong>Fan-Out 赛马</strong>（核心算法、疑难并发 Bug、重大架构选型）：2~3 个 Worktree 并行对比，择优合入。</li>
+</ul>
+<h3 id="5-善用「接力棒（Handoff）」而不是死磕一个模型"><a href="#5-善用「接力棒（Handoff）」而不是死磕一个模型" class="headerlink" title="5. 善用「接力棒（Handoff）」而不是死磕一个模型"></a>5. 善用「接力棒（Handoff）」而不是死磕一个模型</h3><p>不同模型各有性格。有时候 Claude Code 擅长把复杂架构搭得极其工整，但在某个底层编译报错上钻了牛角尖；这时候不必推倒重来，在同一个 Worktree 里停掉当前会话，直接换 Codex 或 Gemini CLI 接盘读一下当前 <code>git diff</code> 和报错日志，往往两分钟就能跳出思维定式把问题修掉。</p>
+<h3 id="6-定期清理僵尸-Worktree-和孤立分支"><a href="#6-定期清理僵尸-Worktree-和孤立分支" class="headerlink" title="6. 定期清理僵尸 Worktree 和孤立分支"></a>6. 定期清理僵尸 Worktree 和孤立分支</h3><p>虽然 Orca 清理 Worktree 很方便，但高强度开发一周后，难免会有几个「做到一半需求取消了」的遗留 Worktree。建议每周五下班前花两分钟过一遍左侧 Worktree 列表，把已合并和已废弃的沙箱全部回收，同时在主仓库跑一次 <code>git fetch --prune</code>，保持本地环境像新装机一样清爽。</p>
+<h2 id="从个人尝鲜到团队推广：一份四周落地节奏表"><a href="#从个人尝鲜到团队推广：一份四周落地节奏表" class="headerlink" title="从个人尝鲜到团队推广：一份四周落地节奏表"></a>从个人尝鲜到团队推广：一份四周落地节奏表</h2><p>如果你不仅是自己想用好 Orca，还打算把它推荐给身边的三五位同事一起用，切忌第一天就丢给大家一份长篇大论的操作手册，更不要一上来就要求所有人同时开五个 Worktree 跑 Fan-Out。按四周的节奏渐进推进，团队接受度最高：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>核心目标</th>
+<th>具体动作</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>第 1 周</strong></td>
+<td>跑通单仓库基建</td>
+<td>为核心业务仓库提交 <code>orca.yaml</code>、<code>.worktreeinclude</code> 和 <code>AGENTS.md</code>，解决端口与测试库冲突</td>
+<td>任何成员新建一个 Worktree 到跑通本地单测耗时不超过 30 秒</td>
+</tr>
+<tr>
+<td><strong>第 2 周</strong></td>
+<td>养成 2 并发节奏</td>
+<td>接入 GitHub 或 Linear 工单，用「1 个常规需求 + 1 个小 Bug」练习双 Worktree 并行</td>
+<td>团队成员彻底告别因切任务导致的 <code>git stash</code>，且审查质量不下降</td>
+</tr>
+<tr>
+<td><strong>第 3 周</strong></td>
+<td>引入视觉与批注闭环</td>
+<td>前端与全栈全面启用 Design Mode；所有人在提交 PR 前强制走一遍本地行级 Diff 批注</td>
+<td>前端样式返工轮次明显下降，PR 里的低级疏漏在本地拦截掉 80% 以上</td>
+</tr>
+<tr>
+<td><strong>第 4 周</strong></td>
+<td>算力卸载与安全加固</td>
+<td>为重型编译仓库配置 SSH 远端开发机；明确 Fan-Out 使用门槛与禁止自动强推的红线</td>
+<td>轻薄笔记本不再因多沙箱编译卡顿，建立每周五清理僵尸 Worktree 的习惯</td>
+</tr>
+</tbody></table>
+<p>走完这四周，Orca 就不再是一个「偶尔打开玩一下的新奇玩具」，而是真正长进了团队的日常研发肌肉记忆里。</p>
+<h2 id="Orca-的边界：哪些事它不擅长"><a href="#Orca-的边界：哪些事它不擅长" class="headerlink" title="Orca 的边界：哪些事它不擅长"></a>Orca 的边界：哪些事它不擅长</h2><p>任何工具都有它的甜点区和边界，把边界说清楚，你才知道什么时候该用它、什么时候不该勉强用它。</p>
+<ol>
+<li><strong>它不是团队级的项目管理系统</strong>：Orca 的设计重心是<strong>单个工程师本地（或个人远端机）的极致并发驾驶舱</strong>。它能对接外部的 GitHub&#x2F;Linear&#x2F;Jira，但本身不提供多人共享看板、企业级 RBAC 权限管控、跨成员的 Token 预算配额审计，也没有内置团队共享的组织记忆库（Skills）和无人值守的后台定时巡检（Autopilot）。如果你的核心痛点是「让十个工程师和二十个 Agent 在同一个看板上协同并沉淀团队资产」，那是另一类工具（比如我们下一篇要深度对比的 Multica）的主场。</li>
+<li><strong>它对用户的 Git 和命令行素养有一定门槛</strong>：虽然 Orca 把 Worktree 包装得很友好，但当多个并发分支同时改了公共模块、合并时出现三方 Merge Conflict，或者远端 SSH 端口转发异常时，你依然需要具备扎实的 Git 概念和排错能力。完全不懂分支与合并机制的新手，一上来开五个并行 Worktree 很容易把自己绕晕。</li>
+<li><strong>深度代码浏览与断点调试仍属于 IDE</strong>：如果你要读一个十万行的陌生开源项目，需要频繁「跳转到定义」「查找所有引用」「打条件断点观察内存堆栈」，不要在终端里硬扛，点一下按钮切回你的 IDE，让专业工具干专业的事。</li>
+</ol>
+<h2 id="竞品横向对比：Orca-与-Conductor、Mira、Multica、Cursor-怎么选"><a href="#竞品横向对比：Orca-与-Conductor、Mira、Multica、Cursor-怎么选" class="headerlink" title="竞品横向对比：Orca 与 Conductor、Mira、Multica、Cursor 怎么选"></a>竞品横向对比：Orca 与 Conductor、Mira、Multica、Cursor 怎么选</h2><p>光夸一个工具好用没意义，把 Orca 放回 2026 年的真实工具生态里，和大家最常拿来对比的四款竞品摆在同一张桌子上，你一眼就能看出它的不可替代性和取舍：</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>核心形态与定位</th>
+<th>开源与平台</th>
+<th>相比 Orca 强在哪</th>
+<th>相比 Orca 弱在哪</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Orca</strong></td>
+<td>开源桌面 ADE 控制塔</td>
+<td>MIT 开源，全平台（Mac &#x2F; Win &#x2F; Linux + 移动）</td>
+<td>开源零锁定、Fan-Out 赛马、Design Mode、SSH 远端与行级批注极均衡</td>
+<td>不自带多人共享看板与组织级向量知识库</td>
+</tr>
+<tr>
+<td><strong>Conductor</strong></td>
+<td>原生 macOS Worktree 控制台（Melty Labs）</td>
+<td>闭源商业，以原生 macOS 为主 + 云端沙箱</td>
+<td>苹果原生体验极简轻快，提供 Conductor Cloud 微虚拟机</td>
+<td>闭源且强绑 macOS，跨平台与自建 SSH 扩展不如 Orca</td>
+</tr>
+<tr>
+<td><strong>T3 Code</strong></td>
+<td>轻量级开源 CLI 编排面板（T3 Tools）</td>
+<td>MIT 开源，全平台 + Web + 移动端</td>
+<td>极简纯直通体验，移动端遥控体验轻快</td>
+<td>不具备 Design Mode 与深度内置浏览器视觉拾取</td>
+</tr>
+<tr>
+<td><strong>Emdash</strong></td>
+<td>开源并行 Agent 控制中心（YC W26）</td>
+<td>Apache-2.0 开源，全平台桌面</td>
+<td>原生支持 30+ CLI、内置定时巡检与 Asana&#x2F;Linear 等多工单接入</td>
+<td>生态成熟度与移动端&#x2F;SSH 远端体验仍在快速演进中</td>
+</tr>
+<tr>
+<td><strong>Mira</strong></td>
+<td>多人共享 Agent 空间（内置 <code>Mira Bot</code>）</td>
+<td>闭源商业（本地免费，云空间按月付费），全平台 + Web</td>
+<td><code>Mira Bot</code> 自动拆单 <code>@</code> 分发 20+ Agent，支持多人同屏协作与常驻云空间</td>
+<td>闭源商业化，本地终端深度掌控感与 Design Mode 不如 Orca</td>
+</tr>
+<tr>
+<td><strong>Multica</strong></td>
+<td>人机协同团队看板平台</td>
+<td>Apache-2.0 附加条款（内部自托管免费）</td>
+<td>团队共享看板、Skills 组织记忆、Autopilot 定时巡检与成本大盘</td>
+<td>需要部署服务端，单人快速开箱和前端视觉调优手感不如 Orca</td>
+</tr>
+<tr>
+<td><strong>Cursor</strong></td>
+<td>编辑器优先的 AI IDE</td>
+<td>闭源商业，全平台桌面</td>
+<td>代码编辑、Tab 补全与深度单步调试手感顶尖</td>
+<td>本质偏单线程结对编程，多 Worktree 并发编排不是第一公民</td>
+</tr>
+</tbody></table>
+<p>用最接地气的话帮你做选择：</p>
+<ul>
+<li>如果你是<strong>个人全栈&#x2F;后端极客</strong>，平时重度用 Claude Code &#x2F; Codex，想要开源免费、跨平台、不绑死某家模型订阅，选 <strong>Orca</strong>；</li>
+<li>如果你只用 Mac、嫌配置麻烦只想极简开跑，可以顺手试试 <strong>Conductor</strong>；</li>
+<li>如果你想要「团队共享空间 + 一个总管 Bot 自动帮你拆单派给二十个 Agent」，去看 <strong>Mira</strong>；</li>
+<li>如果你要管 5～30 人的团队看板、私有化部署和知识复利，去看 <strong>Multica</strong>（在下一篇《Orca 与 Multica 的区别》里我们会把这几家彻底拆透）；</li>
+<li>如果你今天要啃一块硬核底层算法、需要逐行手写和打断点调试，乖乖留在 <strong>Cursor &#x2F; VS Code &#x2F; JetBrains</strong> 里。</li>
+</ul>
+<h3 id="一条实战心法：什么时候「留」、什么时候「切」、什么时候「停」"><a href="#一条实战心法：什么时候「留」、什么时候「切」、什么时候「停」" class="headerlink" title="一条实战心法：什么时候「留」、什么时候「切」、什么时候「停」"></a>一条实战心法：什么时候「留」、什么时候「切」、什么时候「停」</h3><p>把 Orca 用成日常主力之后，决定你每天产出上限的，往往不是配置有多花哨，而是三个现场判断：</p>
+<ul>
+<li><strong>什么时候留在 Orca</strong>：需求边界清晰、测试能自动跑通、或者涉及多模块机械改造与前端页面调整。这类任务留在 Orca 里开 2～3 个 Worktree 并行推进，配合 Design Mode 和行级 Diff 批注，单位时间产出最高。</li>
+<li><strong>什么时候一键切回 IDE</strong>：当你发现自己在给 Agent 解释一个复杂数据结构或并发死锁时，写 Prompt 的字数已经快赶上代码本身了，别跟提示词较劲，点一下按钮在 VS Code &#x2F; Cursor &#x2F; JetBrains 里打开当前 Worktree，自己打断点、改完核心二十行，再切回 Orca 让 Agent 补齐外围单测。</li>
+<li><strong>什么时候果断叫停 Agent</strong>：如果一个 Agent 针对同一个报错连改三轮依然原地打转，或者开始试图删改旧测试断言来凑绿灯，立刻按 <code>Ctrl+C</code> 叫停——要么补充缺失的架构上下文，要么把当前 Worktree 的现场直接交接（Handoff）给另一款模型换个脑子看。</li>
+</ul>
+<h2 id="常见问题解答（FAQ）"><a href="#常见问题解答（FAQ）" class="headerlink" title="常见问题解答（FAQ）"></a>常见问题解答（FAQ）</h2><p>整理了实际向团队推广 Orca 时，大家问得最多的六个具体问题。</p>
+<h3 id="1-我只有一台-16GB-内存的笔记本，同时开几个-Worktree-比较合适？"><a href="#1-我只有一台-16GB-内存的笔记本，同时开几个-Worktree-比较合适？" class="headerlink" title="1. 我只有一台 16GB 内存的笔记本，同时开几个 Worktree 比较合适？"></a>1. 我只有一台 16GB 内存的笔记本，同时开几个 Worktree 比较合适？</h3><p>取决于你的技术栈。如果是轻量级的 Go、Python、纯文档或中小型前端项目，16GB 内存同时开 3 个 Worktree 并行跑完全没压力，因为 CLI Agent 本身只占几十 MB 内存，大头都在你的编译器和开发服务器上。但如果是大型 Monorepo、Next.js 重型构建、Java Spring Boot 或者 Rust 项目，16GB 内存建议把本地并发控制在 2 个以内，而且不要同时在所有 Worktree 里常驻启动 Dev Server——只在需要预览页面的时候临时起一个，或者直接配一台 32GB&#x2F;64GB 内存的 SSH 远端开发机，把算力彻底甩出去。</p>
+<h3 id="2-Orca-会干扰我本机原来的-gitconfig、SSH-密钥或-GPG-提交签名吗？"><a href="#2-Orca-会干扰我本机原来的-gitconfig、SSH-密钥或-GPG-提交签名吗？" class="headerlink" title="2. Orca 会干扰我本机原来的 .gitconfig、SSH 密钥或 GPG 提交签名吗？"></a>2. Orca 会干扰我本机原来的 <code>.gitconfig</code>、SSH 密钥或 GPG 提交签名吗？</h3><p>不会。Orca 底层直接调用你系统里现有的 <code>git</code> 可执行文件和你的用户环境配置，不会另起一套隔离的假 Git 配置。你平时配置好的 commit 邮箱、SSH Agent 免密登录、GPG 签名以及仓库里的 Husky &#x2F; pre-commit 钩子都会照常生效。需要注意的是，如果你的 GPG 签名配置成了每次提交都弹图形密码框，多 Worktree 并发提交时可能会频繁弹窗打断节奏，建议提前配好 <code>gpg-agent</code> 缓存时间。</p>
+<h3 id="3-orca-yaml-和-worktreeinclude-应该提交到-Git-仓库里吗？"><a href="#3-orca-yaml-和-worktreeinclude-应该提交到-Git-仓库里吗？" class="headerlink" title="3. orca.yaml 和 .worktreeinclude 应该提交到 Git 仓库里吗？"></a>3. <code>orca.yaml</code> 和 <code>.worktreeinclude</code> 应该提交到 Git 仓库里吗？</h3><p>强烈建议提交。这两份文件里只包含相对路径和通用的初始化命令（比如 <code>node_modules</code>、<code>.env</code>、<code>pnpm run codegen</code>），不包含任何明文密码或个人绝对路径。提交进仓库后，团队里只要有一个人装了 Orca，拉下代码零配置就能享受到秒级 Worktree 初始化；不装 Orca 的同事平时也不会受到任何影响。</p>
+<h3 id="4-如果后台某个-Worktree-里的-Agent-跑飞了、疯狂改文件或者陷入死循环，怎么安全兜底？"><a href="#4-如果后台某个-Worktree-里的-Agent-跑飞了、疯狂改文件或者陷入死循环，怎么安全兜底？" class="headerlink" title="4. 如果后台某个 Worktree 里的 Agent 跑飞了、疯狂改文件或者陷入死循环，怎么安全兜底？"></a>4. 如果后台某个 Worktree 里的 Agent 跑飞了、疯狂改文件或者陷入死循环，怎么安全兜底？</h3><p>因为每个任务都在独立的 Worktree 和独立分支里，最坏情况下也只会弄脏这一个隔离沙箱，绝对波及不到你的 <code>main</code> 分支和其他正在跑的任务。发现某个 Agent 方向彻底跑偏，直接在终端里按 <code>Ctrl+C</code> 终止进程，或者在侧边栏一键删除整个 Worktree 即可，连 <code>git reset --hard</code> 都不需要手动敲。唯一要守住的底线是：<strong>不要把高危的外部写操作（如生产数据库写权限、自动 <code>git push --force</code>）开放给免确认放行。</strong></p>
+<h3 id="5-Windows-和-Linux-上的体验和-macOS-一样吗？"><a href="#5-Windows-和-Linux-上的体验和-macOS-一样吗？" class="headerlink" title="5. Windows 和 Linux 上的体验和 macOS 一样吗？"></a>5. Windows 和 Linux 上的体验和 macOS 一样吗？</h3><p>Orca 本身是跨平台桌面应用，三大系统都能用，但有两个细微差别值得提前知道：第一，在 macOS 的 APFS 文件系统上，支持瞬时写时复制克隆，共享大目录且写隔离的体验最顺手；Linux 和 Windows（尤其是配合 WSL2 使用时）则主要依赖软链接或原生文件系统复制，配置 <code>sharedDirectories</code> 时更要注意避开跨 Worktree 并发安装依赖。第二，在 Linux 外部终端调用 Orca 的命令行工具时，务必使用 <code>needone</code> 而不是 <code>orca</code>，以免意外拉起系统自带的 GNOME 屏幕阅读器。</p>
+<h3 id="6-如果以后我不想用-Orca-了，卸载会不会留下一堆难清理的残留？"><a href="#6-如果以后我不想用-Orca-了，卸载会不会留下一堆难清理的残留？" class="headerlink" title="6. 如果以后我不想用 Orca 了，卸载会不会留下一堆难清理的残留？"></a>6. 如果以后我不想用 Orca 了，卸载会不会留下一堆难清理的残留？</h3><p>完全不会有锁定风险。Orca 管理的每一个沙箱都是标准 Git Worktree，所有提交记录都在你原本的 <code>.git</code> 仓库里。就算你彻底卸载 Orca，在主仓库里执行 <code>git worktree list</code> 依然能看到所有目录，需要合并的分支正常合并，不需要的用 <code>git worktree remove</code> 删掉、再删掉根目录的 <code>orca.yaml</code> 和 <code>.worktreeinclude</code>，仓库就恢复成原样了。</p>
+<h3 id="7-在实际项目里，怎么判断自己是真的用好了-Orca，还是只是在「多开聊天框」？"><a href="#7-在实际项目里，怎么判断自己是真的用好了-Orca，还是只是在「多开聊天框」？" class="headerlink" title="7. 在实际项目里，怎么判断自己是真的用好了 Orca，还是只是在「多开聊天框」？"></a>7. 在实际项目里，怎么判断自己是真的用好了 Orca，还是只是在「多开聊天框」？</h3><p>最直观的体感分界线有三条：第一，你有没有真正戒掉 <code>git stash</code> 和反复切分支，做到每个独立任务从出生到合并都待在专属 Worktree 里；第二，你的审查动作是不是从「切回终端手打一长段文字描述报错位置」变成了「直接在 Diff 行内写批注、在 Design Mode 里点组件」；第三，你能不能在半小时内清晰讲出自己仓库的并发上限、端口隔离办法和禁止自动强推的安全红线。如果这三条都做到了，你就已经彻底跨过了「把 Orca 当成好看一点的终端标签页」的初级阶段，真正进入了多智能体并行编排的节奏。</p>
+<h3 id="8-日常高频动作如何进一步提速？"><a href="#8-日常高频动作如何进一步提速？" class="headerlink" title="8. 日常高频动作如何进一步提速？"></a>8. 日常高频动作如何进一步提速？</h3><p>当你在 Orca 里跑顺两周之后，有三个小习惯能让操作体感再上一个台阶：第一，给常用的 Worktree 切换、分屏终端和 Diff 面板绑定顺手的快捷键，尽量减少鼠标在侧边栏和编辑区之间来回拖拽；第二，把团队高频使用的提示词模板（比如「先出计划再改代码」「补齐边界单测且禁止删改旧断言」「按规范生成 PR 摘要」）整理成固定片段，新建 Worktree 时直接粘贴微调，减少每次从零组织语言的阻力；第三，养成「合完即删」的肌肉记忆——只要 PR 在 GitHub 上合并，顺手在 Orca 里销毁对应的 Worktree，不给本地磁盘和注意力留任何历史包袱。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>写到最后，回头再看开头那个电脑上开了六个终端标签页、一边 <code>git stash</code> 一边救火的傍晚。工具换代的时候，真正拉开差距的往往不是「谁家模型参数更大」，而是谁先把多任务并发时的物理混乱收拾干净。</p>
+<p>Orca 的可贵之处在于它的克制与精准：它没有去卷模型代理，也没有重造一个臃肿的编辑器，而是死死咬住多 Agent 时代最痛的工程摩擦——用原生 Git Worktree + 三层声明式配置把隔离做到秒级无感，用 WebGL 分屏终端和状态灯管住注意力，用 Fan-Out 把多模型比选变成日常动作，用 Design Mode 和行级 Diff 批注把人类审查返工压到单次往返，再靠 SSH 远端机和手机端把算力与时间释放出来。</p>
+<p>如果你手里已经握着 Claude Code、Codex 或 Gemini CLI 的订阅，花半个小时把 Orca 装起来，给常用仓库写好 <code>orca.yaml</code> 和 <code>.worktreeinclude</code>，跑完第一个双 Worktree 并行任务，你就能切身体会到，从「手工作坊」切换到「控制塔指挥」到底意味着什么。</p>
+<p>下一篇，我们把视野再往外拓一层，把 Orca、Multica 以及 Mira、Conductor 放在同一张桌子上拆解，看看不同团队到底该怎么选、怎么组合。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://orca.dev/">Orca 官方网站与配置文档</a>（Stably AI）</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/stablyai/orca">Orca GitHub 开源仓库</a>（MIT License）</li>
+<li><a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-worktree">Git Worktree 官方参考手册</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.anthropic.com/">Claude Code 官方文档</a></li>
+<li><a target="_blank" rel="noopener" href="https://platform.openai.com/docs">OpenAI Codex 开发者文档</a></li>
+</ul>
+
+      
+    </div>
+    
+    
+    
+
+    
+
+    
+      <div>
+        <div style="padding: 10px 0; margin: 20px auto; width: 90%; text-align: center;">
+  <div></div>
+  <button id="rewardButton" disable="enable" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display='block';} else {qr.style.display='none'}">
+    <span>Donate</span>
+  </button>
+  <div id="QR" style="display: none;">
+
+    
+      <div id="wechat" style="display: inline-block">
+        <img id="wechat_qr" src="/images/wechatpay.jpg" alt=" WeChat Pay"/>
+        <p>WeChat Pay</p>
+      </div>
+    
+
+    
+      <div id="alipay" style="display: inline-block">
+        <img id="alipay_qr" src="/images/alipay.jpg" alt=" Alipay"/>
+        <p>Alipay</p>
+      </div>
+    
+
+    
+
+  </div>
+</div>
+
+      </div>
+    
+
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/Agent/" rel="tag"><i class="fa fa-tag"></i> Agent</a>
+          
+            <a href="/tags/Orca/" rel="tag"><i class="fa fa-tag"></i> Orca</a>
+          
+            <a href="/tags/ADE/" rel="tag"><i class="fa fa-tag"></i> ADE</a>
+          
+            <a href="/tags/Git-Worktree/" rel="tag"><i class="fa fa-tag"></i> Git Worktree</a>
+          
+        </div>
+      
+
+      
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2026/12/09/%E4%BB%80%E4%B9%88%E6%98%AFADE/" rel="next" title="什么是ADE?">
+                <i class="fa fa-chevron-left"></i> 什么是ADE?
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+              <a href="/2026/12/09/Orca%E4%B8%8EMultica%E7%9A%84%E5%8C%BA%E5%88%AB/" rel="prev" title="Orca与Multica的区别">
+                Orca与Multica的区别 <i class="fa fa-chevron-right"></i>
+              </a>
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+
+    <div class="post-spread">
+      
+    </div>
+  </div>
+
+
+          </div>
+          
+
+
+          
+  <div class="comments" id="comments">
+    
+  </div>
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
+            文章目录
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview">
+            站点概览
+          </li>
+        </ul>
+      
+
+      <section class="site-overview sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+          <img class="site-author-image" itemprop="image"
+               src="https://q1.qlogo.cn/g?b=qq&s=100&nk=232836108"
+               alt="" />
+          <p class="site-author-name" itemprop="name"></p>
+           
+              <p class="site-description motion-element" itemprop="description"></p>
+          
+        </div>
+        <nav class="site-state motion-element">
+
+          
+            <div class="site-state-item site-state-posts">
+              <a href="/archives/">
+                <span class="site-state-item-count">146</span>
+                <span class="site-state-item-name">日志</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-categories">
+              <a href="/categories/index.html">
+                <span class="site-state-item-count">8</span>
+                <span class="site-state-item-name">分类</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-tags">
+              <a href="/tags/index.html">
+                <span class="site-state-item-count">73</span>
+                <span class="site-state-item-name">标签</span>
+              </a>
+            </div>
+          
+
+        </nav>
+
+        
+          <div class="feed-link motion-element">
+            <a href="/atom.xml" rel="alternate">
+              <i class="fa fa-rss"></i>
+              RSS
+            </a>
+          </div>
+        
+
+        <div class="links-of-author motion-element">
+          
+            
+              <span class="links-of-author-item">
+                <a href="https://github.com/idonkeyliu" target="_blank" title="github">
+                  
+                    <i class="fa fa-fw fa-globe"></i>
+                  
+                    
+                      github
+                    
+                </a>
+              </span>
+            
+              <span class="links-of-author-item">
+                <a href="https://twitter.com/idonkeyliu" target="_blank" title="twitter">
+                  
+                    <i class="fa fa-fw fa-globe"></i>
+                  
+                    
+                      twitter
+                    
+                </a>
+              </span>
+            
+          
+        </div>
+
+        
+        
+
+        
+        
+
+        
+
+
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Orca-%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%AE%83%E5%88%BB%E6%84%8F%E4%B8%8D%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">1.</span> <span class="nav-text">Orca 是什么，以及它刻意不做什么</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%83%E4%B8%8D%E5%8D%96%E6%A8%A1%E5%9E%8B%EF%BC%8C%E4%B9%9F%E4%B8%8D%E5%81%9A-Token-%E4%BB%A3%E7%90%86%E5%8A%A0%E4%BB%B7"><span class="nav-number">1.1.</span> <span class="nav-text">1. 它不卖模型，也不做 Token 代理加价</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%AE%83%E4%B8%8D%E8%AF%95%E5%9B%BE%E6%9B%BF%E4%BB%A3%E4%BD%A0%E7%9A%84%E4%BB%A3%E7%A0%81%E7%BC%96%E8%BE%91%E5%99%A8"><span class="nav-number">1.2.</span> <span class="nav-text">2. 它不试图替代你的代码编辑器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%AE%83%E4%B8%8D%E9%87%8D%E6%96%B0%E5%8F%91%E6%98%8E%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%EF%BC%8C%E8%80%8C%E6%98%AF%E6%8A%8A-Git-%E5%8E%8B%E6%A6%A8%E5%88%B0%E6%9E%81%E8%87%B4"><span class="nav-number">1.3.</span> <span class="nav-text">3. 它不重新发明版本控制，而是把 Git 压榨到极致</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E5%9F%BA%E5%BA%A7%EF%BC%9A%E6%8A%8A-Git-Worktree-%E5%81%9A%E6%88%90%E4%B8%80%E7%AD%89%E5%85%AC%E6%B0%91"><span class="nav-number">2.</span> <span class="nav-text">核心基座：把 Git Worktree 做成一等公民</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%B1%82%E6%96%87%E4%BB%B6%E5%88%9D%E5%A7%8B%E5%8C%96%E6%9C%BA%E5%88%B6%EF%BC%9Aorca-yaml-%E4%B8%8E-worktreeinclude"><span class="nav-number">2.1.</span> <span class="nav-text">三层文件初始化机制：orca.yaml 与 .worktreeinclude</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%A4%A7%E6%9D%80%E6%89%8B%E7%BA%A7%E8%83%BD%E5%8A%9B%EF%BC%8C%E5%88%B0%E5%BA%95%E5%BC%BA%E5%9C%A8%E5%93%AA"><span class="nav-number">3.</span> <span class="nav-text">五大杀手级能力，到底强在哪</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%BD%E5%8A%9B%E4%B8%80%EF%BC%9A%E5%A4%9A%E6%A8%A1%E5%9E%8B-Fan-Out%EF%BC%88%E5%90%8C%E9%A2%98%E8%B5%9B%E9%A9%AC%EF%BC%89"><span class="nav-number">3.1.</span> <span class="nav-text">能力一：多模型 Fan-Out（同题赛马）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%BD%E5%8A%9B%E4%BA%8C%EF%BC%9AGhostty-%E7%BA%A7%E5%88%AB%E7%9A%84-WebGL-%E9%AB%98%E6%80%A7%E8%83%BD%E5%88%86%E5%B1%8F%E7%BB%88%E7%AB%AF"><span class="nav-number">3.2.</span> <span class="nav-text">能力二：Ghostty 级别的 WebGL 高性能分屏终端</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%BD%E5%8A%9B%E4%B8%89%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%B7%A5%E5%8D%95%E4%B8%8E-PR-%E9%9B%86%E6%88%90"><span class="nav-number">3.3.</span> <span class="nav-text">能力三：深度工单与 PR 集成</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%BD%E5%8A%9B%E5%9B%9B%EF%BC%9A%E6%B8%85%E6%99%B0%E7%9A%84%E7%8A%B6%E6%80%81%E6%84%9F%E7%9F%A5%E4%B8%8E%E6%B3%A8%E6%84%8F%E5%8A%9B%E8%B0%83%E5%BA%A6"><span class="nav-number">3.4.</span> <span class="nav-text">能力四：清晰的状态感知与注意力调度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%BD%E5%8A%9B%E4%BA%94%EF%BC%9A%E9%9B%B6%E6%91%A9%E6%93%A6%E5%9B%9E%E5%88%87%E4%BC%A0%E7%BB%9F-IDE"><span class="nav-number">3.5.</span> <span class="nav-text">能力五：零摩擦回切传统 IDE</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%AF%E8%A7%86%E5%8C%96%E9%97%AD%E7%8E%AF%EF%BC%9ADesign-Mode-%E4%B8%8E%E8%A1%8C%E7%BA%A7-Diff-%E6%89%B9%E6%B3%A8"><span class="nav-number">4.</span> <span class="nav-text">可视化闭环：Design Mode 与行级 Diff 批注</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Design-Mode%EF%BC%9A%E5%91%8A%E5%88%AB%E3%80%8C%E7%94%A8%E6%96%87%E5%AD%97%E7%8C%9C%E9%A1%B5%E9%9D%A2%E4%BD%8D%E7%BD%AE%E3%80%8D"><span class="nav-number">4.1.</span> <span class="nav-text">Design Mode：告别「用文字猜页面位置」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A1%8C%E7%BA%A7-AI-Diff-%E6%89%B9%E6%B3%A8%EF%BC%9A%E6%8A%8A-Code-Review-%E7%9B%B4%E6%8E%A5%E5%8F%98%E6%88%90%E8%BF%94%E5%B7%A5%E6%8C%87%E4%BB%A4"><span class="nav-number">4.2.</span> <span class="nav-text">行级 AI Diff 批注：把 Code Review 直接变成返工指令</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%A8%E7%AB%AF%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96%EF%BC%9ASSH-%E8%BF%9C%E7%AB%AF%E6%9C%BA%E3%80%81%E6%89%8B%E6%9C%BA%E7%AB%AF%E4%B8%8E-CLI"><span class="nav-number">5.</span> <span class="nav-text">跨端与自动化：SSH 远端机、手机端与 CLI</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-SSH-%E8%BF%9C%E7%AB%AF-Worktree%EF%BC%9A%E6%8A%8A%E9%87%8D%E6%B4%BB%E7%94%A9%E7%BB%99%E6%9C%8D%E5%8A%A1%E5%99%A8"><span class="nav-number">5.1.</span> <span class="nav-text">1. SSH 远端 Worktree：把重活甩给服务器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-iOS-x2F-Android-%E6%89%8B%E6%9C%BA-Companion-App%EF%BC%9A%E6%8A%8A%E7%A1%AE%E8%AE%A4%E6%9D%83%E8%A3%85%E8%BF%9B%E5%8F%A3%E8%A2%8B"><span class="nav-number">5.2.</span> <span class="nav-text">2. iOS &#x2F; Android 手机 Companion App：把确认权装进口袋</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E8%84%9A%E6%9C%AC%E5%8C%96-CLI%EF%BC%88needone%EF%BC%89%EF%BC%9A%E8%AE%A9-Agent-%E4%B9%9F%E8%83%BD%E7%BC%96%E6%8E%92-Agent"><span class="nav-number">5.3.</span> <span class="nav-text">3. 脚本化 CLI（needone）：让 Agent 也能编排 Agent</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B7%B1%E5%85%A5%E5%B9%95%E5%90%8E%EF%BC%9AOrca-%E6%98%AF%E5%A6%82%E4%BD%95%E6%8A%8A%E3%80%8C%E5%A4%9A-Agent-%E5%B9%B6%E8%A1%8C%E3%80%8D%E5%81%9A%E7%A8%B3%E7%9A%84"><span class="nav-number">6.</span> <span class="nav-text">深入幕后：Orca 是如何把「多 Agent 并行」做稳的</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%85%B1%E4%BA%AB%E5%AF%B9%E8%B1%A1%E5%BA%93%E4%B8%8E%E8%BD%BB%E9%87%8F%E5%8C%96%E7%9B%AE%E5%BD%95%E6%8C%87%E9%92%88"><span class="nav-number">6.1.</span> <span class="nav-text">1. 共享对象库与轻量化目录指针</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E7%BB%88%E7%AB%AF%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8%E4%B8%8E%E7%8A%B6%E6%80%81%E6%9C%BA%E8%A7%A3%E8%80%A6"><span class="nav-number">6.2.</span> <span class="nav-text">2. 终端多路复用与状态机解耦</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%9C%AC%E5%9C%B0%E9%A2%84%E8%A7%88%E4%B8%8E%E8%BF%9C%E7%AB%AF%E7%AB%AF%E5%8F%A3%E7%9A%84%E9%80%8F%E6%98%8E%E6%98%A0%E5%B0%84"><span class="nav-number">6.3.</span> <span class="nav-text">3. 本地预览与远端端口的透明映射</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E6%8A%8A%E3%80%8C%E4%BA%BA%E7%B1%BB%E7%BA%A0%E5%81%8F%E3%80%8D%E5%8E%8B%E7%BC%A9%E5%88%B0%E5%8D%95%E6%AC%A1%E4%B8%8A%E4%B8%8B%E6%96%87%E5%BE%80%E8%BF%94"><span class="nav-number">6.4.</span> <span class="nav-text">4. 把「人类纠偏」压缩到单次上下文往返</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E-0-%E5%88%B0-1-%E4%B8%8A%E6%89%8B%E5%AE%9E%E6%88%98%EF%BC%9A30-%E5%88%86%E9%92%9F%E8%B7%91%E9%80%9A%E4%BD%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA-Orca-%E5%B7%A5%E4%BD%9C%E6%B5%81"><span class="nav-number">7.</span> <span class="nav-text">从 0 到 1 上手实战：30 分钟跑通你的第一个 Orca 工作流</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%AE%89%E8%A3%85-Orca-%E5%B9%B6%E6%8E%A5%E9%80%9A%E5%B7%B2%E6%9C%89-CLI"><span class="nav-number">7.1.</span> <span class="nav-text">第一步：安装 Orca 并接通已有 CLI</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E4%B8%BA%E4%BB%93%E5%BA%93%E9%85%8D%E7%BD%AE-orca-yaml-%E5%92%8C-worktreeinclude"><span class="nav-number">7.2.</span> <span class="nav-text">第二步：为仓库配置 orca.yaml 和 .worktreeinclude</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E8%B7%91%E4%B8%80%E6%AC%A1%E7%9C%9F%E5%AE%9E%E7%9A%84%E3%80%8C%E5%8F%8C-Worktree-%E5%B9%B6%E8%A1%8C%E3%80%8D%E5%AE%9E%E6%88%98"><span class="nav-number">7.3.</span> <span class="nav-text">第三步：跑一次真实的「双 Worktree 并行」实战</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E5%AE%A1%E6%89%B9%E3%80%81%E8%A1%8C%E7%BA%A7%E6%89%B9%E6%B3%A8%E3%80%81%E6%8F%90-PR-%E4%B8%8E%E6%B8%85%E7%90%86"><span class="nav-number">7.4.</span> <span class="nav-text">第四步：审批、行级批注、提 PR 与清理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%9B%E9%98%B6%E6%8A%80%E5%B7%A7%E4%B8%8E%E9%AB%98%E9%A2%91%E8%B8%A9%E5%9D%91%E6%B8%85%E5%8D%95"><span class="nav-number">8.</span> <span class="nav-text">进阶技巧与高频踩坑清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Monorepo-%E9%87%8C%E5%85%B1%E4%BA%AB-node-modules-%E7%9A%84%E9%9A%90%E8%94%BD%E5%9D%91"><span class="nav-number">8.1.</span> <span class="nav-text">1. Monorepo 里共享 node_modules 的隐蔽坑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E7%AB%AF%E5%8F%A3%E5%86%B2%E7%AA%81%E6%80%8E%E4%B9%88%E4%BC%98%E9%9B%85%E8%A7%A3%E5%86%B3"><span class="nav-number">8.2.</span> <span class="nav-text">2. 端口冲突怎么优雅解决</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%9C%AC%E5%9C%B0%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E5%BA%93%E5%88%AB%E5%85%B1%E7%94%A8%E5%90%8C%E4%B8%80%E5%BC%A0%E8%A1%A8"><span class="nav-number">8.3.</span> <span class="nav-text">3. 本地测试数据库别共用同一张表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%88%AB%E6%BB%A5%E7%94%A8-Fan-Out%EF%BC%8C%E7%BB%99%E4%BB%BB%E5%8A%A1%E5%88%86%E4%B8%89%E6%A1%A3"><span class="nav-number">8.4.</span> <span class="nav-text">4. 别滥用 Fan-Out，给任务分三档</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E5%96%84%E7%94%A8%E3%80%8C%E6%8E%A5%E5%8A%9B%E6%A3%92%EF%BC%88Handoff%EF%BC%89%E3%80%8D%E8%80%8C%E4%B8%8D%E6%98%AF%E6%AD%BB%E7%A3%95%E4%B8%80%E4%B8%AA%E6%A8%A1%E5%9E%8B"><span class="nav-number">8.5.</span> <span class="nav-text">5. 善用「接力棒（Handoff）」而不是死磕一个模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E5%AE%9A%E6%9C%9F%E6%B8%85%E7%90%86%E5%83%B5%E5%B0%B8-Worktree-%E5%92%8C%E5%AD%A4%E7%AB%8B%E5%88%86%E6%94%AF"><span class="nav-number">8.6.</span> <span class="nav-text">6. 定期清理僵尸 Worktree 和孤立分支</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E%E4%B8%AA%E4%BA%BA%E5%B0%9D%E9%B2%9C%E5%88%B0%E5%9B%A2%E9%98%9F%E6%8E%A8%E5%B9%BF%EF%BC%9A%E4%B8%80%E4%BB%BD%E5%9B%9B%E5%91%A8%E8%90%BD%E5%9C%B0%E8%8A%82%E5%A5%8F%E8%A1%A8"><span class="nav-number">9.</span> <span class="nav-text">从个人尝鲜到团队推广：一份四周落地节奏表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Orca-%E7%9A%84%E8%BE%B9%E7%95%8C%EF%BC%9A%E5%93%AA%E4%BA%9B%E4%BA%8B%E5%AE%83%E4%B8%8D%E6%93%85%E9%95%BF"><span class="nav-number">10.</span> <span class="nav-text">Orca 的边界：哪些事它不擅长</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AB%9E%E5%93%81%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94%EF%BC%9AOrca-%E4%B8%8E-Conductor%E3%80%81Mira%E3%80%81Multica%E3%80%81Cursor-%E6%80%8E%E4%B9%88%E9%80%89"><span class="nav-number">11.</span> <span class="nav-text">竞品横向对比：Orca 与 Conductor、Mira、Multica、Cursor 怎么选</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E6%9D%A1%E5%AE%9E%E6%88%98%E5%BF%83%E6%B3%95%EF%BC%9A%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E3%80%8C%E7%95%99%E3%80%8D%E3%80%81%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E3%80%8C%E5%88%87%E3%80%8D%E3%80%81%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E3%80%8C%E5%81%9C%E3%80%8D"><span class="nav-number">11.1.</span> <span class="nav-text">一条实战心法：什么时候「留」、什么时候「切」、什么时候「停」</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94%EF%BC%88FAQ%EF%BC%89"><span class="nav-number">12.</span> <span class="nav-text">常见问题解答（FAQ）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%88%91%E5%8F%AA%E6%9C%89%E4%B8%80%E5%8F%B0-16GB-%E5%86%85%E5%AD%98%E7%9A%84%E7%AC%94%E8%AE%B0%E6%9C%AC%EF%BC%8C%E5%90%8C%E6%97%B6%E5%BC%80%E5%87%A0%E4%B8%AA-Worktree-%E6%AF%94%E8%BE%83%E5%90%88%E9%80%82%EF%BC%9F"><span class="nav-number">12.1.</span> <span class="nav-text">1. 我只有一台 16GB 内存的笔记本，同时开几个 Worktree 比较合适？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Orca-%E4%BC%9A%E5%B9%B2%E6%89%B0%E6%88%91%E6%9C%AC%E6%9C%BA%E5%8E%9F%E6%9D%A5%E7%9A%84-gitconfig%E3%80%81SSH-%E5%AF%86%E9%92%A5%E6%88%96-GPG-%E6%8F%90%E4%BA%A4%E7%AD%BE%E5%90%8D%E5%90%97%EF%BC%9F"><span class="nav-number">12.2.</span> <span class="nav-text">2. Orca 会干扰我本机原来的 .gitconfig、SSH 密钥或 GPG 提交签名吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-orca-yaml-%E5%92%8C-worktreeinclude-%E5%BA%94%E8%AF%A5%E6%8F%90%E4%BA%A4%E5%88%B0-Git-%E4%BB%93%E5%BA%93%E9%87%8C%E5%90%97%EF%BC%9F"><span class="nav-number">12.3.</span> <span class="nav-text">3. orca.yaml 和 .worktreeinclude 应该提交到 Git 仓库里吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%A6%82%E6%9E%9C%E5%90%8E%E5%8F%B0%E6%9F%90%E4%B8%AA-Worktree-%E9%87%8C%E7%9A%84-Agent-%E8%B7%91%E9%A3%9E%E4%BA%86%E3%80%81%E7%96%AF%E7%8B%82%E6%94%B9%E6%96%87%E4%BB%B6%E6%88%96%E8%80%85%E9%99%B7%E5%85%A5%E6%AD%BB%E5%BE%AA%E7%8E%AF%EF%BC%8C%E6%80%8E%E4%B9%88%E5%AE%89%E5%85%A8%E5%85%9C%E5%BA%95%EF%BC%9F"><span class="nav-number">12.4.</span> <span class="nav-text">4. 如果后台某个 Worktree 里的 Agent 跑飞了、疯狂改文件或者陷入死循环，怎么安全兜底？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-Windows-%E5%92%8C-Linux-%E4%B8%8A%E7%9A%84%E4%BD%93%E9%AA%8C%E5%92%8C-macOS-%E4%B8%80%E6%A0%B7%E5%90%97%EF%BC%9F"><span class="nav-number">12.5.</span> <span class="nav-text">5. Windows 和 Linux 上的体验和 macOS 一样吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E5%A6%82%E6%9E%9C%E4%BB%A5%E5%90%8E%E6%88%91%E4%B8%8D%E6%83%B3%E7%94%A8-Orca-%E4%BA%86%EF%BC%8C%E5%8D%B8%E8%BD%BD%E4%BC%9A%E4%B8%8D%E4%BC%9A%E7%95%99%E4%B8%8B%E4%B8%80%E5%A0%86%E9%9A%BE%E6%B8%85%E7%90%86%E7%9A%84%E6%AE%8B%E7%95%99%EF%BC%9F"><span class="nav-number">12.6.</span> <span class="nav-text">6. 如果以后我不想用 Orca 了，卸载会不会留下一堆难清理的残留？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-%E5%9C%A8%E5%AE%9E%E9%99%85%E9%A1%B9%E7%9B%AE%E9%87%8C%EF%BC%8C%E6%80%8E%E4%B9%88%E5%88%A4%E6%96%AD%E8%87%AA%E5%B7%B1%E6%98%AF%E7%9C%9F%E7%9A%84%E7%94%A8%E5%A5%BD%E4%BA%86-Orca%EF%BC%8C%E8%BF%98%E6%98%AF%E5%8F%AA%E6%98%AF%E5%9C%A8%E3%80%8C%E5%A4%9A%E5%BC%80%E8%81%8A%E5%A4%A9%E6%A1%86%E3%80%8D%EF%BC%9F"><span class="nav-number">12.7.</span> <span class="nav-text">7. 在实际项目里，怎么判断自己是真的用好了 Orca，还是只是在「多开聊天框」？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-%E6%97%A5%E5%B8%B8%E9%AB%98%E9%A2%91%E5%8A%A8%E4%BD%9C%E5%A6%82%E4%BD%95%E8%BF%9B%E4%B8%80%E6%AD%A5%E6%8F%90%E9%80%9F%EF%BC%9F"><span class="nav-number">12.8.</span> <span class="nav-text">8. 日常高频动作如何进一步提速？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-number">13.</span> <span class="nav-text">小结</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="nav-number">14.</span> <span class="nav-text">参考资料</span></a></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        
+<script async src="https://dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+<div class="copyright" >
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">idonkeyliu</span>
+</div>
+
+
+
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  
+    <span class="site-uv">
+      <i class="fa fa-user"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_uv"></span>
+      
+    </span>
+  
+
+  
+    <span class="site-pv">
+      <i class="fa fa-eye"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_pv"></span>
+      
+    </span>
+  
+</div>
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+
+  
+  <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+
+  
+  <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=5.1.2"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=5.1.2"></script>
+
+
+
+  
+  
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.2"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  
+
+
+
+
+	
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+  
+  <link rel="stylesheet" href="/lib/algolia-instant-search/instantsearch.min.css">
+
+  
+  
+  <script src="/lib/algolia-instant-search/instantsearch.min.js"></script>
+  
+
+  <script src="/js/src/algolia-search.js?v=5.1.2"></script>
+
+
+
+  
+
+  
+
+  
+
+  
+  
+
+
+  
+
+  
+
+</body>
+</html>
