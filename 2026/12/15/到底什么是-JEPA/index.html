@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+
+
+
+  
+
+
+<html class="theme-next muse use-motion" lang="zh-Hans">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="theme-color" content="#222">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5326378969485700"
+     crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+  
+  
+  
+  
+
+  
+    
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+    
+    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+  
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=5.1.2" rel="stylesheet" type="text/css" />
+
+
+  <meta name="keywords" content="AI,JEPA,世界模型,Yann LeCun," />
+
+
+
+
+
+  <link rel="alternate" href="/atom.xml" title="idonkeyliu's Blog" type="application/atom+xml" />
+
+
+
+
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=5.1.2" />
+
+
+
+
+
+
+<meta name="description" content="假设你在公园里拍了一段 3 秒钟的视频：微风吹过树梢，草地上洒满斑驳的光点，一只橘猫正从长椅边缘弓起身子，准备往草地上跳。 现在我把视频停在第 3 秒，问你一个极其简单的问题：「下一秒会发生什么？」 你会脱口而出：「猫会跳到草地上，落地时稍微蹲一下，然后可能往前走两步。」 注意，你在脑子里推演下一秒的时候，有没有去算「左上角第 47 片树叶会被风吹偏 2.3 毫米」「阳光在草叶上折射出的 80">
+<meta property="og:type" content="article">
+<meta property="og:title" content="到底什么是 JEPA?">
+<meta property="og:url" content="http://idonkeyliu.github.io/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/index.html">
+<meta property="og:site_name" content="idonkeyliu&#39;s Blog">
+<meta property="og:description" content="假设你在公园里拍了一段 3 秒钟的视频：微风吹过树梢，草地上洒满斑驳的光点，一只橘猫正从长椅边缘弓起身子，准备往草地上跳。 现在我把视频停在第 3 秒，问你一个极其简单的问题：「下一秒会发生什么？」 你会脱口而出：「猫会跳到草地上，落地时稍微蹲一下，然后可能往前走两步。」 注意，你在脑子里推演下一秒的时候，有没有去算「左上角第 47 片树叶会被风吹偏 2.3 毫米」「阳光在草叶上折射出的 80">
+<meta property="og:locale">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/cover.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/architecture.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/comparison.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/family_timeline.png">
+<meta property="og:image" content="http://idonkeyliu.github.io/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/ami_architecture.png">
+<meta property="article:published_time" content="2026-12-15T01:50:32.000Z">
+<meta property="article:modified_time" content="2026-12-15T02:27:20.987Z">
+<meta property="article:author" content="idonkeyliu">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="JEPA">
+<meta property="article:tag" content="世界模型">
+<meta property="article:tag" content="Yann LeCun">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://idonkeyliu.github.io/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/cover.png">
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '',
+    scheme: 'Muse',
+    sidebar: {"position":"left","display":"post","offset":12,"offset_float":12,"b2t":false,"scrollpercent":false,"onmobile":false},
+    fancybox: true,
+    tabs: true,
+    motion: true,
+    duoshuo: {
+      userId: '0',
+      author: '博主'
+    },
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+
+  <link rel="canonical" href="http://idonkeyliu.github.io/2026/12/15/到底什么是-JEPA/"/>
+
+
+
+
+
+  <title>到底什么是 JEPA? | idonkeyliu's Blog</title>
+  
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-96CQ5TQ1TG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-96CQ5TQ1TG');
+</script>
+
+
+  <script type="text/javascript">
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?d3c2fc214cb28804722819af3b12894e";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+
+
+
+
+
+
+
+  <div style="display: none;">
+    <script src="//s95.cnzz.com/z_stat.php?id=1264537514&web_id=1264537514" language="JavaScript"></script>
+  </div>
+
+
+
+
+
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail ">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">idonkeyliu's Blog</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <p class="site-subtitle"></p>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
+            
+            首页
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
+            
+            归档
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-categories">
+          <a href="/categories/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-th"></i> <br />
+            
+            分类
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
+            
+            标签
+          </a>
+        </li>
+      
+
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
+            
+            搜索
+          </a>
+        </li>
+      
+    </ul>
+  
+
+  
+    <div class="site-search">
+      
+  
+  <div class="algolia-popup popup search-popup">
+    <div class="algolia-search">
+      <div class="algolia-search-input-icon">
+        <i class="fa fa-search"></i>
+      </div>
+      <div class="algolia-search-input" id="algolia-search-input"></div>
+    </div>
+
+    <div class="algolia-results">
+      <div id="algolia-stats"></div>
+      <div id="algolia-hits"></div>
+      <div id="algolia-pagination" class="algolia-pagination"></div>
+    </div>
+
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+  </div>
+
+
+
+
+    </div>
+  
+</nav>
+
+
+
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="http://idonkeyliu.github.io/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="">
+      <meta itemprop="description" content="">
+      <meta itemprop="image" content="https://q1.qlogo.cn/g?b=qq&s=100&nk=232836108">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="idonkeyliu's Blog">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">到底什么是 JEPA?</h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">发表于</span>
+              
+              <time title="创建于" itemprop="dateCreated datePublished" datetime="2026-12-15T09:50:32+08:00">
+                2026-12-15
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" itemprop="url" rel="index">
+                    <span itemprop="name">人工智能</span>
+                  </a>
+                </span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+          
+
+          
+          
+
+          
+            <span class="post-meta-divider">|</span>
+            <span class="page-pv"><i class="fa fa-file-o"></i>
+            <span class="busuanzi-value" id="busuanzi_value_page_pv" ></span>
+            </span>
+          
+
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <img src="/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/cover.png" class="">
+
+<p>假设你在公园里拍了一段 3 秒钟的视频：微风吹过树梢，草地上洒满斑驳的光点，一只橘猫正从长椅边缘弓起身子，准备往草地上跳。</p>
+<p>现在我把视频停在第 3 秒，问你一个极其简单的问题：<strong>「下一秒会发生什么？」</strong></p>
+<p>你会脱口而出：「猫会跳到草地上，落地时稍微蹲一下，然后可能往前走两步。」</p>
+<p>注意，你在脑子里推演下一秒的时候，有没有去算「左上角第 47 片树叶会被风吹偏 2.3 毫米」「阳光在草叶上折射出的 800 个光斑分别怎么闪烁」「猫尾巴尖上第 12 根毛会怎么抖动」？</p>
+<p>完全没有。因为那些东西既<strong>不可能精确预测</strong>，也<strong>根本不重要</strong>。你的大脑在极短时间内自动把无关噪音过滤掉了，只抓住了最核心的物理语义——「一只猫，在重力作用下，从高处跳向低处」。</p>
+<p>但过去几年统治整个 AI 圈的<strong>生成式模型</strong>（无论是逐字预测下一个 Token 的大语言模型，还是逐像素预测下一帧画面的视频生成模型），干的恰恰是逼着自己去画清每一片落叶、算准每一粒光斑的蠢事。</p>
+<p>图灵奖得主、深度学习三巨头之一的 <strong>Yann LeCun（杨立昆）</strong> 这几年在推特（X）和各种顶会上反复炮轰这条路线，并且拿出了一套完全不同的替代架构，叫 <strong>JEPA</strong>。</p>
+<p>到了 2025–2026 年，随着 <strong>V-JEPA 2</strong>、<strong>VL-JEPA</strong> 和一系列机器人、世界模型新论文接连引爆推特时间线，JEPA 彻底从「学院派理论」变成了整个 AI 圈热议的焦点。这篇不堆砌吓人的数学公式，咱们用大白话把 JEPA 彻底讲明白：它到底在解决什么痛点？内部那三个零件是怎么转起来的？它和 LLM、Sora 类模型究竟差在哪？以及最重要的——<strong>它真的是来「杀死 LLM」的吗？</strong></p>
+<span id="more"></span>
+
+<h2 id="一、先说背景：为什么推特上最近突然全在聊-JEPA？"><a href="#一、先说背景：为什么推特上最近突然全在聊-JEPA？" class="headerlink" title="一、先说背景：为什么推特上最近突然全在聊 JEPA？"></a>一、先说背景：为什么推特上最近突然全在聊 JEPA？</h2><p>JEPA 的全称是 <strong>Joint-Embedding Predictive Architecture</strong>，中文通常译作「联合嵌入预测架构」。这个名字听起来确实有点劝退，但它在 2025–2026 年之所以在推特（X）和 Reddit 上彻底破圈，并不是因为名字酷，而是踩中了行业里的三个现实转折点。</p>
+<h3 id="第一个转折：纯靠堆大语言模型（LLM），大家隐约摸到了天花板"><a href="#第一个转折：纯靠堆大语言模型（LLM），大家隐约摸到了天花板" class="headerlink" title="第一个转折：纯靠堆大语言模型（LLM），大家隐约摸到了天花板"></a>第一个转折：纯靠堆大语言模型（LLM），大家隐约摸到了天花板</h3><p>过去三年，AI 圈的主旋律极其单一：收集全人类互联网上的文本，买几万张 GPU，训练更大的自回归语言模型，预测下一个词（Next-Token Prediction）。这条路确实带来了 ChatGPT、Claude、Gemini 这样惊人的奇迹。</p>
+<p>但越往后走，一个刺眼的反差越来越藏不住了：</p>
+<ul>
+<li>现在的顶级大模型能考过法考、写复杂代码、做奥数题，看起来博学得像全知全能的教授；</li>
+<li>可如果你让它去控制一台真实的机械臂，帮你在凌乱的厨房里「把桌上那只装满水的玻璃杯稳稳端起来，绕过酱油瓶放进水槽」，它却笨拙得连一只三岁小孩甚至一只家猫都比不上。</li>
+</ul>
+<p>Yann LeCun 经常拿一只猫举例：一只猫从来没读过一本书、没看过互联网上几万亿个 Token 的文本，但它对重力、碰撞、遮挡、距离和因果关系的直觉，甩开今天千亿参数大模型几条街。原因很简单——<strong>语言只是人类用来压缩世界的极低带宽符号，而真实物理世界是连续的、高维的、充满常识的。光靠读文字，永远读不出真正的物理直觉。</strong></p>
+<h3 id="第二个转折：像素级视频生成太「费劲」，算力全烧在了噪音上"><a href="#第二个转折：像素级视频生成太「费劲」，算力全烧在了噪音上" class="headerlink" title="第二个转折：像素级视频生成太「费劲」，算力全烧在了噪音上"></a>第二个转折：像素级视频生成太「费劲」，算力全烧在了噪音上</h3><p>那让 AI 多看视频不就行了吗？</p>
+<p>Sora 等生成式视频模型确实让人惊艳，它们能生成电影级别的画面。但如果你打算拿「预测下一帧全部像素」的办法去训练一个理解物理世界的 AI 大脑，立刻会撞上一堵物理南墙：<strong>真实世界里充满了根本无法预测的随机细节。</strong></p>
+<p>比如拍一条车水马龙的马路，下一秒旁边行道树的树叶怎么晃、路人衣角怎么飘、远处水面波光怎么闪，全都是混沌随机的。如果模型被迫在<strong>像素空间</strong>里做预测，它要么把 90% 的神经网络容量浪费在死记硬背这些毫无意义的纹理噪音上；要么因为猜不准多种可能，干脆把所有可能平均在一起，输出一团模糊的「鬼影」。</p>
+<h3 id="第三个转折：2025–2026-年，JEPA-从「画大饼」变成了「真能打」"><a href="#第三个转折：2025–2026-年，JEPA-从「画大饼」变成了「真能打」" class="headerlink" title="第三个转折：2025–2026 年，JEPA 从「画大饼」变成了「真能打」"></a>第三个转折：2025–2026 年，JEPA 从「画大饼」变成了「真能打」</h3><p>以前大家觉得 LeCun 光在推特上吐槽 LLM，自己手里拿不出像样的爆款成果。但从 2025 年年中到 2026 年，JEPA 阵营连续扔出了几颗重磅炸弹，直接把风向扭转了：</p>
+<ol>
+<li><strong>V-JEPA 2（2025 年 6 月，arXiv:2506.09985）</strong>：Meta FAIR 团队直接拿 <strong>超过 100 万小时的无标注互联网视频</strong> 对 JEPA 做了大规模自监督预训练，不仅在动作理解与未来动作预判基准上大幅刷新纪录，最震撼的是——<strong>只叠加上极少量的机器人交互轨迹数据，它就能在从未见过的全新真实环境里，实现零样本（Zero-Shot）机器人规划与抓取控制！</strong></li>
+<li><strong>VL-JEPA（2025 年 12 月，arXiv:2512.10942）</strong>：把 JEPA 扩展到了视觉-语言多模态领域。传统多模态大模型（VLM）看懂一张图后，必须一个字一个字地自回归吐 Token；而 VL-JEPA 直接在抽象空间里预测连续的文本语义嵌入，只在需要输出时才做「选择性解码」——结果<strong>参数量直接砍半（少 50%），推理速度快了 2.85 倍</strong>，效果却照样能打。</li>
+<li><strong>小模型反超与「向量思考者」热潮</strong>：随后围绕 LLM-JEPA、V-JEPA 2.1、端到端稳定训练框架（如 LeWorldModel）以及「柏拉图表征假说」的一系列实验在推特上疯狂刷屏——大家惊讶地发现，在特定的物理世界理解测试中，<strong>参数量只有一亿出头的小型 JEPA 模型，竟然能反超数百亿参数的纯语言大模型</strong>。推特上给这场思潮起了个特别传神的标签：<strong>AI 正在从「博学的快打字员（Fast Typists）」，进化出「用向量静默思考的物理大脑（Quiet Workers that Think in Vectors）」。</strong></li>
+</ol>
+<h2 id="二、把-JEPA-拆成三个大白话零件，三分钟看懂原理"><a href="#二、把-JEPA-拆成三个大白话零件，三分钟看懂原理" class="headerlink" title="二、把 JEPA 拆成三个大白话零件，三分钟看懂原理"></a>二、把 JEPA 拆成三个大白话零件，三分钟看懂原理</h2><p>别被论文里的希腊字母和公式吓到。把外壳剥干净，JEPA 的核心思想朴素得像一道小学常识题：</p>
+<blockquote>
+<p><strong>与其猜「下一秒的画面长什么样（像素）」，不如先用眼睛把画面浓缩成「概念笔记（嵌入向量）」，再根据现在的笔记，去猜「下一秒的笔记应该写些什么」。</strong></p>
+</blockquote>
+<p>整套架构里，满打满算只有<strong>三个核心零件</strong>。我们看下面这张图，对照着把每个零件的作用拆开看：</p>
+<img src="/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/architecture.png" class="">
+
+<h3 id="零件一：上下文编码器（Context-Encoder）——「看已知，做笔记」"><a href="#零件一：上下文编码器（Context-Encoder）——「看已知，做笔记」" class="headerlink" title="零件一：上下文编码器（Context Encoder）——「看已知，做笔记」"></a>零件一：上下文编码器（Context Encoder）——「看已知，做笔记」</h3><p>假设我们把一段 4 秒钟的视频切开：前 3 秒是**已知输入 <code>x</code><strong>，第 4 秒是</strong>待猜目标 <code>y</code>**（如果是做图片理解，就像 I-JEPA 那样，把图片挖掉几块，剩下的可见区域是 <code>x</code>，被挖掉的块是 <code>y</code>）。</p>
+<p>上下文编码器负责盯着已知部分 <code>x</code> 看，然后把原始像素压缩成一串高维数字——也就是**抽象语义特征（Embedding）<code>s_x</code>**。</p>
+<p>这一步最妙的地方在于<strong>「主动丢信息」</strong>。编码器会自动学着把无关紧要的光线噪点、树叶微颤、背景杂色全部扔掉，只把真正决定后续发展的核心信息（猫在哪里、朝哪个方向发力、长椅有多高）浓缩进这串向量里。</p>
+<h3 id="零件二：目标编码器（Target-Encoder）——「看答案，写标准笔记」"><a href="#零件二：目标编码器（Target-Encoder）——「看答案，写标准笔记」" class="headerlink" title="零件二：目标编码器（Target Encoder）——「看答案，写标准笔记」"></a>零件二：目标编码器（Target Encoder）——「看答案，写标准笔记」</h3><p>训练的时候，我们手里其实是有第 4 秒的真实视频（或者被挖掉的真实图像块）<code>y</code> 的。</p>
+<p>目标编码器负责看一眼「标准答案 <code>y</code>」，同样把它压缩成一串抽象语义特征 <code>s_y</code>。</p>
+<p>注意，它<strong>绝不把 <code>y</code> 还原成像素图片</strong>，它只是替标准答案写了一份同样精简的「概念笔记」。</p>
+<h3 id="零件三：预测器（Predictor）——「在脑子里推演未来」"><a href="#零件三：预测器（Predictor）——「在脑子里推演未来」" class="headerlink" title="零件三：预测器（Predictor）——「在脑子里推演未来」"></a>零件三：预测器（Predictor）——「在脑子里推演未来」</h3><p>现在轮到最核心的大脑上场了。</p>
+<p>预测器拿到两样东西：</p>
+<ol>
+<li>上下文编码器给的「已知笔记」<code>s_x</code>；</li>
+<li>一个额外的<strong>线索变量 <code>z</code><strong>——在图像任务里，<code>z</code> 告诉它「我要你猜的是右上角那块被遮住的区域」；在机器人或视频世界模型里，<code>z</code> 就是</strong>「动作指令」</strong>（比如「如果机械臂向左推 5 厘米」）。</li>
+</ol>
+<p>然后，预测器在抽象空间里开动脑筋，算出一个「我猜下一秒的笔记应该是 <code>ŝ_y</code>」。</p>
+<p>最后一步极其干净：拿预测器猜出来的笔记 <code>ŝ_y</code>，和目标编码器写出来的真实笔记 <code>s_y</code> 算一下向量距离（Loss）。猜歪了，就反向传播调整参数，让它下次猜得更准。</p>
+<p><strong>整个过程从头到尾没有生成过哪怕一个像素点！</strong> 算力 100% 集中在了「理解物理规律和因果演变」上。</p>
+<h3 id="一个极其聪明的坑：怎么防止模型「摆烂作弊」？（坍缩问题）"><a href="#一个极其聪明的坑：怎么防止模型「摆烂作弊」？（坍缩问题）" class="headerlink" title="一个极其聪明的坑：怎么防止模型「摆烂作弊」？（坍缩问题）"></a>一个极其聪明的坑：怎么防止模型「摆烂作弊」？（坍缩问题）</h3><p>读到这里，如果你脑子转得快，肯定会立刻发现一个巨大的漏洞：</p>
+<blockquote>
+<p>「等等！既然只比较两边笔记的距离，又不要求把图还原出来……那编码器岂不是可以彻底摆烂？<strong>不管输入是猫、是狗、是火箭还是白菜，它全都闭着眼睛输出一串全 0 的向量 <code>[0, 0, 0, ...]</code>！</strong> 这样已知笔记是 0，答案笔记也是 0，预测器也输出 0，误差瞬间完美归零（Loss &#x3D; 0）！」</p>
+</blockquote>
+<p>恭喜你，你用 30 秒就想到了自监督学习领域最著名的世纪难题——<strong>表征坍缩（Representation Collapse）</strong>。</p>
+<p>如果把所有东西都压成同一个常数，模型确实拿了「满分」，但它其实什么都没学到，彻底变成了一个傻瓜。</p>
+<p>JEPA 阵营为了堵死这个作弊漏洞，主要用了两招非常巧妙的「防摆烂设计」：</p>
+<ol>
+<li><strong>慢半拍的老师（EMA，指数移动平均 + 停止梯度）</strong>：<br>在 I-JEPA 和 V-JEPA 里，目标编码器（写标准答案的老师）<strong>不直接参与梯度更新</strong>，它的权重是上下文编码器（学生）历史权重的「慢动作滑动平均」。学生想串通老师一起输出全 0 摆烂？不行，老师反应慢半拍、而且不听学生的梯度指挥，这就打破了「师生合谋作弊」的对称性，逼着学生必须老老实实提取有区分度的语义特征。</li>
+<li><strong>强制拉开差距（方差-协方差正则化，如 VICReg &#x2F; SIGReg）</strong>：<br>直接给训练目标加上两条铁规矩：第一，同一个批次里不同画面的向量<strong>方差不能太小</strong>（不许所有人抱团挤成一团变成常数）；第二，向量的不同维度之间<strong>尽量不要高度冗余</strong>（逼着每个维度去记录不同的有用信息，比如维度 1 记位置、维度 2 记速度、维度 3 记物体形状）。</li>
+</ol>
+<p>把防坍缩这件事搞定之后，JEPA 才真正释放出了威力：既不用像对比学习（Contrastive Learning）那样费劲巴拉地手工造一堆「裁剪、旋转、变色」的负样本，也不用像生成模型那样死磕毫无意义的像素细节。</p>
+<h3 id="再往深处挖一层：为什么必须放弃「算概率」，改用「能量模型（EBM）」？"><a href="#再往深处挖一层：为什么必须放弃「算概率」，改用「能量模型（EBM）」？" class="headerlink" title="再往深处挖一层：为什么必须放弃「算概率」，改用「能量模型（EBM）」？"></a>再往深处挖一层：为什么必须放弃「算概率」，改用「能量模型（EBM）」？</h3><p>如果你平时只看自媒体科普，读到上面三个零件大概就结束了；但如果你想知道 Yann LeCun 为什么对 JEPA 如此笃定，甚至敢赌上学术声誉向整个生成式 AI 范式宣战，就必须看懂藏在 JEPA 地基下面的那块真正的基石——<strong>能量模型（Energy-Based Model, EBM）</strong>。</p>
+<p>用大白话来讲，当今几乎所有主流生成模型（包括 GPT、Claude、扩散模型）在数学上都属于<strong>概率模型（Probabilistic Models）</strong>：给定输入 <code>x</code>，它们必须给<strong>全宇宙所有可能的输出 <code>y</code></strong> 各自算出一个概率 <code>P(y|x)</code>，而且强制要求所有可能性的概率加起来必须严格等于 <code>1</code>（这就是深度学习里无处不在的 Softmax 归一化）。</p>
+<p>在<strong>离散的文字世界</strong>里，这招行得通。因为人类词表大小是有限的——比如 10 万个 Token。模型虽然累一点，但好歹能给这 10 万个词挨个算个分数，然后做个除法归一化成概率，挑一个词吐出来。</p>
+<p>可一旦迈进<strong>连续的物理世界</strong>，这套概率归一化瞬间就崩溃了：</p>
+<ul>
+<li>一段 1 秒钟的高清视频，下一帧可能出现的画面组合不是 10 万种，而是<strong>连续的、无穷多种</strong>。你根本没法把无穷多种可能画面在数学上积分求和凑成 <code>1</code>；</li>
+<li>更致命的是<strong>「多模态未来」的陷阱</strong>：假设路口站着一只猫，下一秒它既可能向左转（概率 50%），也可能向右转（概率 50%）。如果你强行让一个没有概率分布支撑的回归模型去猜「唯一答案」，为了最小化均方误差，它会把向左和向右平均在一起，预测出「猫在原地劈成两半，左边半只模糊的猫，右边半只模糊的猫」——这在物理世界里是彻头彻尾的荒谬。</li>
+</ul>
+<p>能量模型（EBM）换了一种极其聪明、也极其接近生物大脑的思路：<strong>我压根不算什么归一化概率，我只算一个「兼容度分数（能量值 <code>E(x, y)</code>）」！</strong></p>
+<ul>
+<li>如果画面 <code>x</code>（猫弓起身子）和画面 <code>y</code>（猫跳到草地上）<strong>符合真实物理规律</strong>，能量函数就给它们打一个<strong>极低的能量值</strong>（你可以理解成「非常顺眼、毫不违和」）；</li>
+<li>如果画面 <code>x</code>（猫弓起身子）和画面 <code>y</code>（猫突然违背重力垂直飞上天）<strong>违背物理规律</strong>，能量函数就给它们打一个<strong>极高的能量值</strong>（你可以理解成「大错特错、极其违和」）。</li>
+</ul>
+<p><strong>不需要把全世界所有可能性的分数加起来等于 1！</strong> 只要把「合乎规律的配对」能量压低，把「不合规律的配对」能量推高（或者靠前面说的防坍缩正则化，自然限制低能量区域的体积），模型就能轻松驾驭连续高维空间。</p>
+<p>那遇到「猫既可以向左走，也可以向右走」的岔路口怎么办？这就轮到前面提到的<strong>隐变量 <code>z</code>（Latent Variable）</strong>大显神威了。</p>
+<p>在 JEPA 的完整设计里，隐变量 <code>z</code> 专门负责吸收那些<strong>「当前画面里看不出来、但会影响未来的额外信息」</strong>——比如猫心里突然闪过的念头、机械臂即将发出的转向指令、或者画面之外吹来的一阵风。当 <code>z</code> 取值 <code>z_1</code> 时，预测器给出「猫向左跳」的低能量语义状态；当 <code>z</code> 取值 <code>z_2</code> 时，预测器给出「猫向右跳」的低能量语义状态。两个合理未来各自清晰独立，谁也不用跟谁搅成一团模糊的浆糊。</p>
+<p>这就是为什么学术界常说：<strong>JEPA 绝不是某个工程小技巧，它是用「能量函数 + 抽象嵌入 + 隐变量」三板斧，从数学底层绕开了概率生成模型在连续物理世界里的死胡同。</strong></p>
+<h2 id="三、JEPA-vs-LLM-vs-视频生成模型：三条路线到底差在哪？"><a href="#三、JEPA-vs-LLM-vs-视频生成模型：三条路线到底差在哪？" class="headerlink" title="三、JEPA vs LLM vs 视频生成模型：三条路线到底差在哪？"></a>三、JEPA vs LLM vs 视频生成模型：三条路线到底差在哪？</h2><p>推特上之所以吵得不可开交，很多时候是因为大家把三条完全不同赛道的 AI 架构硬揉在一起比。我们把它们并排摆开，一眼就能看清各自的天赋树和软肋。</p>
+<img src="/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/comparison.png" class="">
+
+<p>如果用一张更细的工程对照表来看，差异会更加直观：</p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>大语言模型（LLM）</th>
+<th>生成式视觉&#x2F;视频模型（如 Sora）</th>
+<th>JEPA（如 V-JEPA 2 &#x2F; VL-JEPA）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>核心预测目标</strong></td>
+<td>离散的下一个词（Next Token）</td>
+<td>原始图像&#x2F;视频的像素或低层扩散噪声</td>
+<td>高维抽象空间里的语义表征（Latent Embedding）</td>
+</tr>
+<tr>
+<td><strong>信息过滤能力</strong></td>
+<td>依赖文本本身已被人类高度压缩</td>
+<td>极弱，必须把背景纹理和随机噪音全画出来</td>
+<td><strong>极强</strong>，自动丢弃不可预测的细枝末节</td>
+</tr>
+<tr>
+<td><strong>不确定性处理</strong></td>
+<td>靠采样概率分布（Temperature）选一个词</td>
+<td>面对多种未来容易产生模糊平均或物理穿帮</td>
+<td>结合隐变量&#x2F;动作条件 <code>z</code>，在语义层精准锚定演化方向</td>
+</tr>
+<tr>
+<td><strong>对物理世界的直觉</strong></td>
+<td>间接（从人类文字描述里「听说」什么是重力）</td>
+<td>表面逼真但常违背物理守恒（比如多长出一根手指）</td>
+<td><strong>原生习得</strong>（从百万小时视频里直接学出运动、遮挡与因果）</td>
+</tr>
+<tr>
+<td><strong>能不能直接生成内容</strong></td>
+<td>极强（写文章、写代码、聊天）</td>
+<td>极强（生成高清图片、短片、特效）</td>
+<td><strong>不能直接输出</strong>（需要外挂轻量解码器或接给规划器&#x2F;LLM）</td>
+</tr>
+<tr>
+<td><strong>推理与参数效率</strong></td>
+<td>高复杂度任务需大参数与长思维链</td>
+<td>像素级视频生成算力极其昂贵</td>
+<td><strong>极高</strong>（跳过像素重构，同效果下参数和延迟大幅下降）</td>
+</tr>
+</tbody></table>
+<p>打个最通俗的比方：</p>
+<ul>
+<li><strong>LLM</strong> 像一位读遍人类图书馆的<strong>「博学快打字员」</strong>——你问它牛顿第二定律、写段 Python 代码、起草一份商业合同，它信手拈来；但它从未真正用眼睛看过真实世界。</li>
+<li><strong>生成式视频模型</strong> 像一位画技出神入化的<strong>「电影概念画师」</strong>——你让它画一段「赛博朋克雨夜霓虹街景」，它能给你渲染出每一滴雨水的反光；但你让它去算「机械臂怎么抓起一个湿滑的鸡蛋不捏碎」，画每一滴水纯粹是浪费算力。</li>
+<li><strong>JEPA</strong> 像一套装在机器人脑子里的<strong>「静默物理引擎」</strong>——它不负责给你画画，也不负责陪你唠嗑；它负责看一眼眼前的世界，在脑子里用向量飞快地推演「如果我这么推一下，杯子会不会倒？如果我绕过去，会不会撞到椅子？」，然后把最稳妥的动作方案算出来。</li>
+</ul>
+<h3 id="跳出热点看历史：把-JEPA-放进「自监督学习十年演进史」里"><a href="#跳出热点看历史：把-JEPA-放进「自监督学习十年演进史」里" class="headerlink" title="跳出热点看历史：把 JEPA 放进「自监督学习十年演进史」里"></a>跳出热点看历史：把 JEPA 放进「自监督学习十年演进史」里</h3><p>如果只盯着 2025–2026 年的推特热搜，你可能会以为 JEPA 是 Yann LeCun 拍脑袋想出来的奇技淫巧。但如果你把过去十年计算机视觉与自监督学习（Self-Supervised Learning, SSL）的演化史拉成一条时间轴，就会发现 <strong>JEPA 其实是这条漫长探索路上必然长出来的「第三条路」</strong>。</p>
+<p>过去十年，为了解决「人类手工标注数据太贵、太少」的难题，AI 界一直在琢磨同一个核心问题：<strong>怎么让机器只看海量无标注的图片和视频，自己悟出世界的规律？</strong> 围绕这个问题，行业先后走过了三条路线：</p>
+<ol>
+<li><strong>第一条路：对比学习（Contrastive Learning，代表：SimCLR、MoCo、CLIP）</strong><ul>
+<li><strong>做法</strong>：拿一张猫的照片，通过人工裁剪、旋转、调色造出两张「长得不太一样、但其实是同一只猫」的视图（正样本），再随机抓几千张狗、汽车、桌子的照片（负样本）。训练目标极其直白：把正样本的向量拉近，把负样本的向量推远。</li>
+<li><strong>死穴</strong>：它极度依赖<strong>人类手工设计的数据增强（Hand-crafted Augmentations）</strong>。在静态图片上，裁剪、变色、水平翻转确实不会改变「这是一只猫」的语义；但你把这招搬到视频、机器人或者物理世界里试试？把一段视频倒放，杯子碎了变成复原，物理因果全乱了；把自动驾驶画面水平翻转，左转变成右转，直接酿成车祸。而且，为了防止坍缩，对比学习需要海量负样本和极大的 Batch Size，在高维时空视频里算力开销惊人。</li>
+</ul>
+</li>
+<li><strong>第二条路：生成式掩码重构（Generative Masked Modeling，代表：MAE、GPT、扩散模型）</strong><ul>
+<li><strong>做法</strong>：不用造负样本，直接把输入挖掉一大块（比如 MAE 把图片随机遮掉 75% 的图块），逼着模型把被遮掉的<strong>原始像素</strong>原封不动地补画出来。</li>
+<li><strong>死穴</strong>：正如我们在开篇「猫与落叶」里看到的，像素级重构强迫编码器记住大量与高级语义毫无关系的低层纹理、噪点和光照细节。实验反复证明，MAE 训出来的特征如果不经过大量下游有监督微调，直接拿去做语义理解（Linear Probing）往往非常一般——因为它把太多脑容量花在了「背诵草坪纹路」上，而不是「理解画面含义」上。</li>
+</ul>
+</li>
+<li><strong>第三条路：预测式联合嵌入（JEPA，代表：I-JEPA、V-JEPA、V-JEPA 2）</strong><ul>
+<li><strong>做法</strong>：取前两者的精华，弃前两者的糟粕——<strong>像 MAE 一样做掩码预测（不需要手工造负样本、不需要扭曲图像的数据增强），但预测目标不再是原始像素，而是像对比学习一样留在高度抽象的语义向量空间里！</strong></li>
+</ul>
+</li>
+</ol>
+<p>把这三代自监督范式摆在一起看，你就能明白为什么那么多资深研究者对 JEPA 如此兴奋：它不是推翻重来，而是在经历了「对比学习的增强瓶颈」和「生成模型的像素泥潭」之后，找到的那个<strong>数学上最干净、归纳偏置最贴合真实物理世界的平衡点</strong>。</p>
+<h2 id="四、从-I-JEPA-到-V-JEPA-2-再到-VL-JEPA：这三年发生了什么？"><a href="#四、从-I-JEPA-到-V-JEPA-2-再到-VL-JEPA：这三年发生了什么？" class="headerlink" title="四、从 I-JEPA 到 V-JEPA 2 再到 VL-JEPA：这三年发生了什么？"></a>四、从 I-JEPA 到 V-JEPA 2 再到 VL-JEPA：这三年发生了什么？</h2><img src="/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/family_timeline.png" class="">
+
+<p>很多技术人听说过 JEPA，但印象还停留在 2022 年 Yann LeCun 那篇 62 页的长篇愿景论文《通往自主机器智能之路》（<em>A Path Towards Autonomous Machine Intelligence</em>）。其实从 2023 到 2026 年，JEPA 已经实打实地跑过了四个大版本跃迁：</p>
+<h3 id="第一代：I-JEPA（2023）——在静态图片上证明「不用像素重构也行」"><a href="#第一代：I-JEPA（2023）——在静态图片上证明「不用像素重构也行」" class="headerlink" title="第一代：I-JEPA（2023）——在静态图片上证明「不用像素重构也行」"></a>第一代：I-JEPA（2023）——在静态图片上证明「不用像素重构也行」</h3><p>这是 JEPA 落地的第一块基石。做法非常直观：拿一张图片，盖住几个语义块（比如盖住狗的头和前腿），让模型只看剩下的身体部分，去预测被盖住区域的语义向量。它用极简的架构在 ImageNet 等基准上追平甚至超越了当年主流的 MAE（像素重构）和对比学习方法，且训练速度快得多。</p>
+<h3 id="第二代：V-JEPA（2024）——从图片跨进视频，学出「时间与运动直觉」"><a href="#第二代：V-JEPA（2024）——从图片跨进视频，学出「时间与运动直觉」" class="headerlink" title="第二代：V-JEPA（2024）——从图片跨进视频，学出「时间与运动直觉」"></a>第二代：V-JEPA（2024）——从图片跨进视频，学出「时间与运动直觉」</h3><p>把「遮挡图块」升级成「遮挡一段视频里的时空立方体」。比如把一段人打鸡蛋的视频中间 2 秒挖掉，让模型在抽象空间里把中间的动作过程补全。只看无标注视频，V-JEPA 就自发学出了对物体运动、碰撞和遮挡关系的惊人理解力。</p>
+<h3 id="第三代：V-JEPA-2-与-V-JEPA-2-1（2025–2026）——从「看懂世界」跨进「动手做事」"><a href="#第三代：V-JEPA-2-与-V-JEPA-2-1（2025–2026）——从「看懂世界」跨进「动手做事」" class="headerlink" title="第三代：V-JEPA 2 与 V-JEPA 2.1（2025–2026）——从「看懂世界」跨进「动手做事」"></a>第三代：V-JEPA 2 与 V-JEPA 2.1（2025–2026）——从「看懂世界」跨进「动手做事」</h3><p>这是真正引爆行业的一代。团队把预训练规模直接拉到了 <strong>100 万小时以上的互联网视频</strong>，让模型先在海量人类日常画面里吃透物理常识；接着，只用大约几十小时的机器人交互轨迹数据做轻量后训练（把机器人的动作指令作为线索变量 <code>z</code> 喂给预测器），就得到了一个<strong>条件动作世界模型（Action-Conditioned World Model）</strong>。</p>
+<p>在实际测试中，给定一张目标状态照片（比如「把桌上的杯子放进架子里」），机器人不需要预先针对这个新房间做几万次强化学习试错，而是直接在 V-JEPA 2 的脑子里做「心理演练（MPC 规划）」——快速模拟几十条候选动作序列，挑出在抽象空间里离目标状态最近的那一条动作直接执行，实现了<strong>陌生环境下的零样本物理操控</strong>。随后的 V-JEPA 2.1 进一步补强了细粒度空间定位能力，让它能看清更微小的物体边界和精细操作。</p>
+<p>为了让你彻底明白它不是玄学，我们把 <strong>V-JEPA 2 用 MPC（模型预测控制）指挥机械臂把杯子放进架子</strong> 的真实执行闭环拆开，用几行大白话伪代码走一遍：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">1. 拍下眼前真实画面的照片 x_now，用编码器压成当前语义向量 s_now</span><br><span class="line">2. 拍下目标状态的照片 x_goal（杯子稳稳立在架子上），压成目标语义向量 s_goal</span><br><span class="line">3. 循环直到完成任务：</span><br><span class="line">   a. 规划器（如交叉熵方法 CEM）在脑子里并行随机生成 64 条候选机械臂动作序列</span><br><span class="line">      （比如序列 A：先抬高 10cm 再右移；序列 B：直接平推过去...）</span><br><span class="line">   b. 把每条动作序列 z_i 连同当前状态 s_now 喂给 V-JEPA 2 的预测器，</span><br><span class="line">      在向量空间里快速推演 3 秒后的预期状态 ŝ_future(i)（全程不画图，毫秒级算完！）</span><br><span class="line">   c. 算出每个 ŝ_future(i) 和目标向量 s_goal 之间的距离（离得越近得分越高）</span><br><span class="line">   d. 挑出得分最高的前几条序列，在它们附近继续精细采样迭代优化 2~3 轮</span><br><span class="line">   e. 选出最优序列的「第一步动作」真正发给机械臂执行</span><br><span class="line">   f. 相机拍下执行后的新真实画面，更新 s_now，回到第 3 步闭环纠偏</span><br></pre></td></tr></table></figure>
+
+<p>看出这套机制有多优雅了吗？它既不需要像传统工业机器人那样靠工程师写死三维坐标轨迹，也不需要像纯强化学习那样在真机上摔碎一万个杯子来换取奖励函数——它靠看百万小时人类视频先学会了「世界怎么运转」，然后在真正动手前，<strong>在脑子里的抽象向量空间里把几十种做法先演练一遍，挑最靠谱的那一步下手，走一步看一步、随时纠偏</strong>。这几乎就是人类大脑小脑与前额叶协同控制手部动作的翻版。</p>
+<h3 id="第四代：VL-JEPA-与-LLM-JEPA（2025-底–2026）——反攻多模态与语言领地"><a href="#第四代：VL-JEPA-与-LLM-JEPA（2025-底–2026）——反攻多模态与语言领地" class="headerlink" title="第四代：VL-JEPA 与 LLM-JEPA（2025 底–2026）——反攻多模态与语言领地"></a>第四代：VL-JEPA 与 LLM-JEPA（2025 底–2026）——反攻多模态与语言领地</h3><p>就在大家以为 JEPA 只适合做视觉和机器人时，<strong>VL-JEPA</strong> 杀进了多模态大门。</p>
+<p>传统多模态模型（比如你给它发一张图，问「图里这只猫在干嘛」）必须把图像特征硬塞进大语言模型，一个字一个字地把回答吐出来。VL-JEPA 换了个思路：把用户的提问和视频&#x2F;图像一起编码，<strong>直接预测目标回答的语义嵌入向量</strong>；只有当系统需要把结果念给人类听时，才唤醒一个极轻量的解码器把向量翻译成文字。</p>
+<p>这套做法带来了立竿见影的红利：因为很多实时视频监控、边缘计算、机器人感知任务压根不需要每秒钟都唠叨一堆废话（只有发生异常或状态变化时才需要汇报），VL-JEPA 的<strong>自适应选择性解码</strong>直接省掉了大量无意义的 Token 计算，实现了<strong>参数减半、速度暴涨 2.85 倍</strong>。紧接着社区又探索出 LLM-JEPA 等混合架构，开始尝试把「语义空间的整体预测」和「逐词生成」结合起来。</p>
+<h2 id="五、把镜头拉远：JEPA-在整个「自主智能体（AMI）」蓝图里扮演什么角色？"><a href="#五、把镜头拉远：JEPA-在整个「自主智能体（AMI）」蓝图里扮演什么角色？" class="headerlink" title="五、把镜头拉远：JEPA 在整个「自主智能体（AMI）」蓝图里扮演什么角色？"></a>五、把镜头拉远：JEPA 在整个「自主智能体（AMI）」蓝图里扮演什么角色？</h2><p>很多读者看懂了 JEPA 的三个零件后，还是会有一个大疑问：<strong>「就算模型在抽象空间里猜对了下一秒会发生什么，那它怎么据此做出复杂决策、完成长远目标呢？」</strong></p>
+<p>这就必须把镜头拉远，看看 Yann LeCun 在 2022 年那篇纲领性论文里画出的整张<strong>自主机器智能（AMI，Autonomous Machine Intelligence）架构图</strong>。JEPA 并不是孤立存在的，它是整个六模块大脑里最核心的引擎——<strong>世界模型（World Model）</strong>。</p>
+<img src="/2026/12/15/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-JEPA/ami_architecture.png" class="">
+
+<p>我们可以用一件你明天早上就要干的普通小事——<strong>「从家里出发，赶去机场坐早班飞机」</strong>——来看看这六个模块是怎么像一支精密乐队一样配合的：</p>
+<ol>
+<li><strong>感知模块（Perception）</strong>：你的眼睛和耳朵。把眼前凌乱的房间、手机上的导航地图、窗外正在下的雨，实时编码成干净的抽象世界状态 <code>s(0)</code>。</li>
+<li><strong>世界模型（World Model，也就是 JEPA）</strong>：你的「脑内沙盘推演器」。它不断回答「如果我现在采取动作 <code>a</code>，世界会变成什么状态？」。比如：如果我现在打车，遇上暴雨早高峰，大概率会堵在高架上（推演出状态 <code>s_1</code>）；如果我改坐地铁，虽然要走 800 米淋点雨，但到达时间高度可控（推演出状态 <code>s_2</code>）。</li>
+<li><strong>代价模块（Cost Module）</strong>：你的「指南针与底线」，分成两层——<ul>
+<li><strong>内在代价（Intrinsic Cost）</strong>：写死在基因里的不可违背底线，类似人类的痛觉、饥饿、恐惧（对机器人来说就是「不能撞到人」「电量不能归零」「不能把玻璃杯捏碎」）；</li>
+<li><strong>可学习代价（Critic &#x2F; Trainable Cost）</strong>：根据经验估算「当前这个状态离最终赶上飞机还有多远、值不值得」。</li>
+</ul>
+</li>
+<li><strong>行动器（Actor）</strong>：真正的决策规划者。它不是像传统强化学习那样靠死记硬背「看到红灯就踩刹车」的条件反射，而是<strong>在世界模型里先反复模拟几套候选行动方案，拿代价模块给每套方案打分，挑出总代价最低（最稳妥、最快赶上飞机）的那一条动作序列，再真正迈出第一步。</strong></li>
+<li><strong>短期记忆（Short-Term Memory）</strong>：记录刚才发生过的状态、已经试过的路线和手头的临时信息（比如登机口改成了 B12），供世界模型和代价模块随时查阅。</li>
+<li><strong>配置器（Configurator）</strong>：总指挥兼注意力调度员。它根据当前要办的事，动态调节其他五个模块的参数——比如赶飞机时，让感知模块高度聚焦路况和时间，把路边广告牌自动屏蔽掉。</li>
+</ol>
+<h3 id="为什么需要「分层-JEPA（H-JEPA）」？——破解长程规划的指数雪崩"><a href="#为什么需要「分层-JEPA（H-JEPA）」？——破解长程规划的指数雪崩" class="headerlink" title="为什么需要「分层 JEPA（H-JEPA）」？——破解长程规划的指数雪崩"></a>为什么需要「分层 JEPA（H-JEPA）」？——破解长程规划的指数雪崩</h3><p>细心的读者看到这里，一定会提出一个极其深刻的问题：</p>
+<blockquote>
+<p>「从家里去机场要花一个半小时。如果世界模型每秒钟推演一步，一个半小时就是 5400 步！就算每一步预测只有 1% 的微小误差，连乘 5400 次之后早就偏到太平洋去了。人类自己难道是一毫秒一毫秒地算完去机场的每一步肌肉收缩的吗？」</p>
+</blockquote>
+<p>当然不是！这里就引出了 LeCun 架构里最具野心的终极形态——<strong>分层 JEPA（Hierarchical JEPA，简称 H-JEPA）</strong>。</p>
+<p>仔细想想你今天早上是怎么规划去机场的：</p>
+<ul>
+<li><strong>顶层（粗粒度、长跨度）</strong>：你的大脑只推演三个高度抽象的里程碑——<code>家里 → 地铁站 → 机场值机 → 登机口</code>。在这一层，你根本不关心第 37 步迈左脚还是右脚，只关心小时级别的大状态跃迁；</li>
+<li><strong>中层（中粒度、分钟级）</strong>：确定了「先去地铁站」这个子目标后，中层世界模型开始规划「下楼 → 撑伞 → 过马路 → 刷卡进站」；</li>
+<li><strong>底层（细粒度、毫秒级）</strong>：到了过马路那一刻，底层世界模型才接管身体，实时躲避水坑、避让迎面而来的电动车、控制脚踝发力。</li>
+</ul>
+<p><strong>H-JEPA 干的就是把这种多尺度抽象搬进神经网络</strong>：底层 JEPA 盯住短时间、高细节的局部变化；上层 JEPA 把底层特征进一步压缩，抹掉细枝末节，只在更宏观的时间跨度和更抽象的语义层级上做长程预测。</p>
+<p>这直接击中了当前自回归大语言模型（包括带长思维链 CoT 的推理模型）的一个根本痛点：<strong>纯自回归模型只能在单一的「词元（Token）层级」上逐字往后滚雪球。</strong> 只要链条拉得很长，前面哪怕偏了一毫米，后面就会沿着错误前提越说越顺、越偏越远，产生不可逆的「指数级发散（Exponential Divergence）」。而分层世界模型把「宏观规划」和「微观执行」解耦开来，上层定大方向、下层遇阻就局部微调重规划，这才是生物智能能稳健应对复杂现实世界的终极秘诀。</p>
+<h2 id="六、冷静泼盆水：JEPA-是来「杀死-LLM」的吗？它有什么短板？"><a href="#六、冷静泼盆水：JEPA-是来「杀死-LLM」的吗？它有什么短板？" class="headerlink" title="六、冷静泼盆水：JEPA 是来「杀死 LLM」的吗？它有什么短板？"></a>六、冷静泼盆水：JEPA 是来「杀死 LLM」的吗？它有什么短板？</h2><p>每当推特上冒出一个新架构，流量密码永远是喊「XXX 已死」「新王登基」。但作为一个理性的技术人，把情绪滤干之后，有两件事必须说透。</p>
+<h3 id="第一，JEPA-不是来取代-LLM-的，两者更像「左脑和右脑」"><a href="#第一，JEPA-不是来取代-LLM-的，两者更像「左脑和右脑」" class="headerlink" title="第一，JEPA 不是来取代 LLM 的，两者更像「左脑和右脑」"></a>第一，JEPA 不是来取代 LLM 的，两者更像「左脑和右脑」</h3><p>即便 Yann LeCun 本人嘴上再怎么嫌弃自回归 LLM，他也在多次公开访谈里明确说过：<strong>JEPA 并不是用来写诗、写公文或取代对话界面的。</strong></p>
+<p>试想一下未来的具身智能或通用 AI 系统，最合理的形态大概率是<strong>合体架构</strong>：</p>
+<ul>
+<li><strong>底层（类似人类的 System 1 &#x2F; 小脑与视觉皮层）交给 JEPA 类世界模型</strong>：负责毫秒级看懂连续的物理环境、预判物理因果、规划肢体动作、省电又抗噪；</li>
+<li><strong>上层（类似人类的 System 2 &#x2F; 语言中枢与符号逻辑）交给 LLM 或混合推理引擎</strong>：负责听懂人类复杂的社会意图、调用外部软件工具、写代码、做严密的多步符号推导、并用流利的自然语言向人类汇报。</li>
+</ul>
+<p>一个是「脚踩大地的物理直觉」，一个是「纵横书海的符号智慧」，它们压根不是你死我活的零和博弈。</p>
+<h3 id="第二，JEPA-目前还有三道实打实的短板"><a href="#第二，JEPA-目前还有三道实打实的短板" class="headerlink" title="第二，JEPA 目前还有三道实打实的短板"></a>第二，JEPA 目前还有三道实打实的短板</h3><ol>
+<li><strong>「黑盒感」更强，人类肉眼没法直接验收中间结果</strong>：<br>生成式模型如果预测错了，你可以直接看它生成的图片或文字，一眼看出「哦，它把杯子画穿模了」。但 JEPA 的预测全发生在几千维的抽象向量空间里，你没法直接用肉眼「看见」它脑子里想的对不对，必须通过下游任务（分类、问答、机械臂实际抓取成功率）或者额外训练解码器才能间接评估，调试和排障的直观性不如生成式模型。</li>
+<li><strong>训练配方依然娇气</strong>：<br>自回归 LLM 的训练目标简单到极致——交叉熵损失一路猛冲，Scaling Law 极其稳定。而 JEPA 因为天然存在「坍缩风险」，对 EMA 衰减系数、掩码比例、正则项权重、学习率调度都很敏感。虽然 2026 年的 LeWorldModel 等工作已经在大幅简化端到端训练配方，但它的工程成熟度距离 LLM 那套「闭着眼睛也能训稳」的工业级生态还有距离。</li>
+<li><strong>在离散符号世界里，尚未证明能碾压自回归</strong>：<br>自然语言、编程语言、数学公式本身就已经是人类高度抽象过的「离散符号系统」，里面几乎没有「微风吹树叶」那种像素噪音——恰恰相反，代码里错一个分号、数学里错一个负号，意思就天差地别。在这种对每个符号都要求 100% 精确的领域，Next-Token Prediction 天然非常契合，JEPA 在纯文本与代码推理上还有很长的路要证明自己。</li>
+<li><strong>「分层抽象（H-JEPA）」目前仍更多停留在愿景，尚未跑出端到端爆款</strong>：<br>平心而论，虽然 I-JEPA、V-JEPA 2 和 VL-JEPA 已经在单层或双层结构上证明了自己很能打，但要让多层级时间尺度的 H-JEPA 在开放世界里自动学会「什么时候该在顶层换路线、什么时候该在底层微调动作」，在 2026 年依然是全行业尚未彻底攻克的硬骨头。</li>
+</ol>
+<h2 id="七、站在-2026-年的十字路口：对工程师与技术决策者的四点现实启示"><a href="#七、站在-2026-年的十字路口：对工程师与技术决策者的四点现实启示" class="headerlink" title="七、站在 2026 年的十字路口：对工程师与技术决策者的四点现实启示"></a>七、站在 2026 年的十字路口：对工程师与技术决策者的四点现实启示</h2><p>聊完原理、宏大蓝图和短板，最后落回最现实的问题：<strong>如果我不是高校里发论文的科学家，而是一线的软件工程师、算法工程师、产品经理或者技术管理者，JEPA 这波浪潮跟我有什么关系？</strong></p>
+<ol>
+<li><strong>做传统软件&#x2F;文本 Agent 的人，不用恐慌「LLM 马上要过时了」</strong>：<br>在未来相当长一段时间内，写代码、查资料、做数据分析、处理企业审批流和客服对话，依然是自回归大语言模型和 Agent 编排的绝对主场。JEPA 的主战场在物理世界与多模态流式感知，两者并不是互相替代的竞品，不要被推特上的标题党带偏节奏。</li>
+<li><strong>做视频理解、工业质检、安防监控、边缘端多模态的人，现在就可以重点试水</strong>：<br>V-JEPA 2 的开源权重和 VL-JEPA 的「选择性解码」思路，在 2026 年已经具备极强的工程实用价值。如果你的业务需要 7×24 小时盯着成百上千路监控摄像头、产线视觉或者车载画面，传统做法是每秒抽帧送进多模态大模型逐字描述，GPU 账单能把人吓晕；改用 JEPA 类模型在后台低成本持续提取时空语义特征，只有检测到异常状态向量漂移时才唤醒大模型做深度研判与告警，算力成本可以直接砍掉一个数量级。</li>
+<li><strong>做具身智能、机器人与自动驾驶的人，JEPA 已经是绕不开的必修课</strong>：<br>纯靠仿真环境里跑几亿次强化学习（Sim-to-Real），永远跨不过真实世界千奇百怪的材质、光线和摩擦系数鸿沟；而「百万小时无标注人类视频预训练 + 少量真实真机轨迹微调动作条件世界模型」，正在成为具身智能打破数据瓶颈的最强范式之一。</li>
+<li><strong>养成一种更高级的 AI 架构直觉——「永远在正确的抽象层级上做预测」</strong>：<br>哪怕你明天一行 JEPA 代码都不写，JEPA 背后蕴含的第一性原理也值得刻进每个工程师的骨子里：<strong>不要逼着系统去预测那些高熵、不可控、对最终目标毫无价值的表层噪音；先提炼出真正决定因果演化的低维核心状态，再在这个干净的抽象层里做推演和规划。</strong> 这条原则，既适用于神经网络架构设计，也同样适用于软件架构和人生决策。</li>
+</ol>
+<h3 id="如果你想继续深挖：给不同角色的一分钟路线图"><a href="#如果你想继续深挖：给不同角色的一分钟路线图" class="headerlink" title="如果你想继续深挖：给不同角色的一分钟路线图"></a>如果你想继续深挖：给不同角色的一分钟路线图</h3><table>
+<thead>
+<tr>
+<th>你的角色</th>
+<th>最值得立刻看的下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>产品经理 &#x2F; 技术管理者</strong></td>
+<td>重点关注「V-JEPA 2 + 选择性解码」在视频监控、内容审核、端侧交互上的降本潜力，重新评估自家业务里哪些高频视觉场景其实不需要每秒钟硬调重型 VLM</td>
+</tr>
+<tr>
+<td><strong>视觉 &#x2F; 多模态算法工程师</strong></td>
+<td>直接去 GitHub 拉下 <code>facebookresearch/jepa</code> 仓库，跑通 I-JEPA 或 V-JEPA 2 的特征提取与 Linear Probing，亲手对比它和 CLIP &#x2F; MAE 特征在动作与空间任务上的差距</td>
+</tr>
+<tr>
+<td><strong>具身智能 &#x2F; 机器人开发者</strong></td>
+<td>精读 V-JEPA 2 论文中关于「Action-Conditioned World Model + CEM&#x2F;MPC 规划」的章节，重点理解如何用少量真机轨迹把预训练视频模型对齐到具体机械臂控制上</td>
+</tr>
+<tr>
+<td><strong>想啃底层理论的研究者</strong></td>
+<td>回头精读 Yann LeCun 2022 年的 62 页立场论文《A Path Towards Autonomous Machine Intelligence》，把能量模型（EBM）、隐变量和 H-JEPA 的数学脉络一次性打通</td>
+</tr>
+</tbody></table>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>把今天聊的浓缩成三句话，下次在推特、技术群或者团队评审会上再碰到有人提 JEPA，你十秒钟就能讲得清清楚楚：</p>
+<ol>
+<li><strong>JEPA 解决的核心痛点</strong>：放弃在原始像素里死磕不可预测的随机噪音（比如每一片随风晃动的树叶），把算力全部集中在<strong>抽象语义空间</strong>里预测事物的核心演化规律。</li>
+<li><strong>JEPA 的工作原理</strong>：用「上下文编码器 + 慢半拍的目标编码器（EMA）+ 预测器」三个零件，在向量空间里对齐未来，再靠防坍缩机制堵死模型输出全 0 摆烂的漏洞。</li>
+<li><strong>JEPA 的真正位置</strong>：它不是来淘汰 LLM 的，而是补上了今天 AI 最缺的那块拼图——<strong>低能耗、高泛化、真正懂物理常识的「世界模型」大脑</strong>，也是通往通用机器人和具身智能最值得紧盯的技术路线之一。</li>
+</ol>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://openreview.net/forum?id=BZ5a1r-kVsf">A Path Towards Autonomous Machine Intelligence</a> — Yann LeCun (OpenReview, 2022)</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2301.08243">Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (I-JEPA)</a> — Assran et al., Meta AI (2023)</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.09985">V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</a> — Meta FAIR (2025)</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2512.10942">VL-JEPA: Joint Embedding Predictive Architecture for Vision-Language</a> — Meta FAIR (2025)</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/facebookresearch/jepa">V-JEPA Official Repository</a> — Meta Research (GitHub)</li>
+</ul>
+
+      
+    </div>
+    
+    
+    
+
+    
+
+    
+      <div>
+        <div style="padding: 10px 0; margin: 20px auto; width: 90%; text-align: center;">
+  <div></div>
+  <button id="rewardButton" disable="enable" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display='block';} else {qr.style.display='none'}">
+    <span>Donate</span>
+  </button>
+  <div id="QR" style="display: none;">
+
+    
+      <div id="wechat" style="display: inline-block">
+        <img id="wechat_qr" src="/images/wechatpay.jpg" alt=" WeChat Pay"/>
+        <p>WeChat Pay</p>
+      </div>
+    
+
+    
+      <div id="alipay" style="display: inline-block">
+        <img id="alipay_qr" src="/images/alipay.jpg" alt=" Alipay"/>
+        <p>Alipay</p>
+      </div>
+    
+
+    
+
+  </div>
+</div>
+
+      </div>
+    
+
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/AI/" rel="tag"><i class="fa fa-tag"></i> AI</a>
+          
+            <a href="/tags/JEPA/" rel="tag"><i class="fa fa-tag"></i> JEPA</a>
+          
+            <a href="/tags/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/" rel="tag"><i class="fa fa-tag"></i> 世界模型</a>
+          
+            <a href="/tags/Yann-LeCun/" rel="tag"><i class="fa fa-tag"></i> Yann LeCun</a>
+          
+        </div>
+      
+
+      
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2026/12/14/%E5%88%B0%E5%BA%95%E4%BB%80%E4%B9%88%E6%98%AF-AI-Native/" rel="next" title="到底什么是 AI Native?">
+                <i class="fa fa-chevron-left"></i> 到底什么是 AI Native?
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+              <a href="/2026/12/15/%E3%80%8A%E8%A7%84%E8%AE%AD%E4%B8%8E%E6%83%A9%E7%BD%9A%E3%80%8B/" rel="prev" title="《规训与惩罚》">
+                《规训与惩罚》 <i class="fa fa-chevron-right"></i>
+              </a>
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+
+    <div class="post-spread">
+      
+    </div>
+  </div>
+
+
+          </div>
+          
+
+
+          
+  <div class="comments" id="comments">
+    
+  </div>
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap" >
+            文章目录
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview">
+            站点概览
+          </li>
+        </ul>
+      
+
+      <section class="site-overview sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+          <img class="site-author-image" itemprop="image"
+               src="https://q1.qlogo.cn/g?b=qq&s=100&nk=232836108"
+               alt="" />
+          <p class="site-author-name" itemprop="name"></p>
+           
+              <p class="site-description motion-element" itemprop="description"></p>
+          
+        </div>
+        <nav class="site-state motion-element">
+
+          
+            <div class="site-state-item site-state-posts">
+              <a href="/archives/">
+                <span class="site-state-item-count">149</span>
+                <span class="site-state-item-name">日志</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-categories">
+              <a href="/categories/index.html">
+                <span class="site-state-item-count">8</span>
+                <span class="site-state-item-name">分类</span>
+              </a>
+            </div>
+          
+
+          
+            
+            
+            <div class="site-state-item site-state-tags">
+              <a href="/tags/index.html">
+                <span class="site-state-item-count">81</span>
+                <span class="site-state-item-name">标签</span>
+              </a>
+            </div>
+          
+
+        </nav>
+
+        
+          <div class="feed-link motion-element">
+            <a href="/atom.xml" rel="alternate">
+              <i class="fa fa-rss"></i>
+              RSS
+            </a>
+          </div>
+        
+
+        <div class="links-of-author motion-element">
+          
+            
+              <span class="links-of-author-item">
+                <a href="https://github.com/idonkeyliu" target="_blank" title="github">
+                  
+                    <i class="fa fa-fw fa-globe"></i>
+                  
+                    
+                      github
+                    
+                </a>
+              </span>
+            
+              <span class="links-of-author-item">
+                <a href="https://twitter.com/idonkeyliu" target="_blank" title="twitter">
+                  
+                    <i class="fa fa-fw fa-globe"></i>
+                  
+                    
+                      twitter
+                    
+                </a>
+              </span>
+            
+          
+        </div>
+
+        
+        
+
+        
+        
+
+        
+
+
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E8%AF%B4%E8%83%8C%E6%99%AF%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8E%A8%E7%89%B9%E4%B8%8A%E6%9C%80%E8%BF%91%E7%AA%81%E7%84%B6%E5%85%A8%E5%9C%A8%E8%81%8A-JEPA%EF%BC%9F"><span class="nav-number">1.</span> <span class="nav-text">一、先说背景：为什么推特上最近突然全在聊 JEPA？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA%E8%BD%AC%E6%8A%98%EF%BC%9A%E7%BA%AF%E9%9D%A0%E5%A0%86%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%EF%BC%88LLM%EF%BC%89%EF%BC%8C%E5%A4%A7%E5%AE%B6%E9%9A%90%E7%BA%A6%E6%91%B8%E5%88%B0%E4%BA%86%E5%A4%A9%E8%8A%B1%E6%9D%BF"><span class="nav-number">1.1.</span> <span class="nav-text">第一个转折：纯靠堆大语言模型（LLM），大家隐约摸到了天花板</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E4%B8%AA%E8%BD%AC%E6%8A%98%EF%BC%9A%E5%83%8F%E7%B4%A0%E7%BA%A7%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E5%A4%AA%E3%80%8C%E8%B4%B9%E5%8A%B2%E3%80%8D%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%85%A8%E7%83%A7%E5%9C%A8%E4%BA%86%E5%99%AA%E9%9F%B3%E4%B8%8A"><span class="nav-number">1.2.</span> <span class="nav-text">第二个转折：像素级视频生成太「费劲」，算力全烧在了噪音上</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E4%B8%AA%E8%BD%AC%E6%8A%98%EF%BC%9A2025%E2%80%932026-%E5%B9%B4%EF%BC%8CJEPA-%E4%BB%8E%E3%80%8C%E7%94%BB%E5%A4%A7%E9%A5%BC%E3%80%8D%E5%8F%98%E6%88%90%E4%BA%86%E3%80%8C%E7%9C%9F%E8%83%BD%E6%89%93%E3%80%8D"><span class="nav-number">1.3.</span> <span class="nav-text">第三个转折：2025–2026 年，JEPA 从「画大饼」变成了「真能打」</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%8A%8A-JEPA-%E6%8B%86%E6%88%90%E4%B8%89%E4%B8%AA%E5%A4%A7%E7%99%BD%E8%AF%9D%E9%9B%B6%E4%BB%B6%EF%BC%8C%E4%B8%89%E5%88%86%E9%92%9F%E7%9C%8B%E6%87%82%E5%8E%9F%E7%90%86"><span class="nav-number">2.</span> <span class="nav-text">二、把 JEPA 拆成三个大白话零件，三分钟看懂原理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%B6%E4%BB%B6%E4%B8%80%EF%BC%9A%E4%B8%8A%E4%B8%8B%E6%96%87%E7%BC%96%E7%A0%81%E5%99%A8%EF%BC%88Context-Encoder%EF%BC%89%E2%80%94%E2%80%94%E3%80%8C%E7%9C%8B%E5%B7%B2%E7%9F%A5%EF%BC%8C%E5%81%9A%E7%AC%94%E8%AE%B0%E3%80%8D"><span class="nav-number">2.1.</span> <span class="nav-text">零件一：上下文编码器（Context Encoder）——「看已知，做笔记」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%B6%E4%BB%B6%E4%BA%8C%EF%BC%9A%E7%9B%AE%E6%A0%87%E7%BC%96%E7%A0%81%E5%99%A8%EF%BC%88Target-Encoder%EF%BC%89%E2%80%94%E2%80%94%E3%80%8C%E7%9C%8B%E7%AD%94%E6%A1%88%EF%BC%8C%E5%86%99%E6%A0%87%E5%87%86%E7%AC%94%E8%AE%B0%E3%80%8D"><span class="nav-number">2.2.</span> <span class="nav-text">零件二：目标编码器（Target Encoder）——「看答案，写标准笔记」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%B6%E4%BB%B6%E4%B8%89%EF%BC%9A%E9%A2%84%E6%B5%8B%E5%99%A8%EF%BC%88Predictor%EF%BC%89%E2%80%94%E2%80%94%E3%80%8C%E5%9C%A8%E8%84%91%E5%AD%90%E9%87%8C%E6%8E%A8%E6%BC%94%E6%9C%AA%E6%9D%A5%E3%80%8D"><span class="nav-number">2.3.</span> <span class="nav-text">零件三：预测器（Predictor）——「在脑子里推演未来」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E6%9E%81%E5%85%B6%E8%81%AA%E6%98%8E%E7%9A%84%E5%9D%91%EF%BC%9A%E6%80%8E%E4%B9%88%E9%98%B2%E6%AD%A2%E6%A8%A1%E5%9E%8B%E3%80%8C%E6%91%86%E7%83%82%E4%BD%9C%E5%BC%8A%E3%80%8D%EF%BC%9F%EF%BC%88%E5%9D%8D%E7%BC%A9%E9%97%AE%E9%A2%98%EF%BC%89"><span class="nav-number">2.4.</span> <span class="nav-text">一个极其聪明的坑：怎么防止模型「摆烂作弊」？（坍缩问题）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%8D%E5%BE%80%E6%B7%B1%E5%A4%84%E6%8C%96%E4%B8%80%E5%B1%82%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%BF%85%E9%A1%BB%E6%94%BE%E5%BC%83%E3%80%8C%E7%AE%97%E6%A6%82%E7%8E%87%E3%80%8D%EF%BC%8C%E6%94%B9%E7%94%A8%E3%80%8C%E8%83%BD%E9%87%8F%E6%A8%A1%E5%9E%8B%EF%BC%88EBM%EF%BC%89%E3%80%8D%EF%BC%9F"><span class="nav-number">2.5.</span> <span class="nav-text">再往深处挖一层：为什么必须放弃「算概率」，改用「能量模型（EBM）」？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81JEPA-vs-LLM-vs-%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B%EF%BC%9A%E4%B8%89%E6%9D%A1%E8%B7%AF%E7%BA%BF%E5%88%B0%E5%BA%95%E5%B7%AE%E5%9C%A8%E5%93%AA%EF%BC%9F"><span class="nav-number">3.</span> <span class="nav-text">三、JEPA vs LLM vs 视频生成模型：三条路线到底差在哪？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%B3%E5%87%BA%E7%83%AD%E7%82%B9%E7%9C%8B%E5%8E%86%E5%8F%B2%EF%BC%9A%E6%8A%8A-JEPA-%E6%94%BE%E8%BF%9B%E3%80%8C%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%E5%8D%81%E5%B9%B4%E6%BC%94%E8%BF%9B%E5%8F%B2%E3%80%8D%E9%87%8C"><span class="nav-number">3.1.</span> <span class="nav-text">跳出热点看历史：把 JEPA 放进「自监督学习十年演进史」里</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%BB%8E-I-JEPA-%E5%88%B0-V-JEPA-2-%E5%86%8D%E5%88%B0-VL-JEPA%EF%BC%9A%E8%BF%99%E4%B8%89%E5%B9%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-number">4.</span> <span class="nav-text">四、从 I-JEPA 到 V-JEPA 2 再到 VL-JEPA：这三年发生了什么？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E4%BB%A3%EF%BC%9AI-JEPA%EF%BC%882023%EF%BC%89%E2%80%94%E2%80%94%E5%9C%A8%E9%9D%99%E6%80%81%E5%9B%BE%E7%89%87%E4%B8%8A%E8%AF%81%E6%98%8E%E3%80%8C%E4%B8%8D%E7%94%A8%E5%83%8F%E7%B4%A0%E9%87%8D%E6%9E%84%E4%B9%9F%E8%A1%8C%E3%80%8D"><span class="nav-number">4.1.</span> <span class="nav-text">第一代：I-JEPA（2023）——在静态图片上证明「不用像素重构也行」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E4%BB%A3%EF%BC%9AV-JEPA%EF%BC%882024%EF%BC%89%E2%80%94%E2%80%94%E4%BB%8E%E5%9B%BE%E7%89%87%E8%B7%A8%E8%BF%9B%E8%A7%86%E9%A2%91%EF%BC%8C%E5%AD%A6%E5%87%BA%E3%80%8C%E6%97%B6%E9%97%B4%E4%B8%8E%E8%BF%90%E5%8A%A8%E7%9B%B4%E8%A7%89%E3%80%8D"><span class="nav-number">4.2.</span> <span class="nav-text">第二代：V-JEPA（2024）——从图片跨进视频，学出「时间与运动直觉」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E4%BB%A3%EF%BC%9AV-JEPA-2-%E4%B8%8E-V-JEPA-2-1%EF%BC%882025%E2%80%932026%EF%BC%89%E2%80%94%E2%80%94%E4%BB%8E%E3%80%8C%E7%9C%8B%E6%87%82%E4%B8%96%E7%95%8C%E3%80%8D%E8%B7%A8%E8%BF%9B%E3%80%8C%E5%8A%A8%E6%89%8B%E5%81%9A%E4%BA%8B%E3%80%8D"><span class="nav-number">4.3.</span> <span class="nav-text">第三代：V-JEPA 2 与 V-JEPA 2.1（2025–2026）——从「看懂世界」跨进「动手做事」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E4%BB%A3%EF%BC%9AVL-JEPA-%E4%B8%8E-LLM-JEPA%EF%BC%882025-%E5%BA%95%E2%80%932026%EF%BC%89%E2%80%94%E2%80%94%E5%8F%8D%E6%94%BB%E5%A4%9A%E6%A8%A1%E6%80%81%E4%B8%8E%E8%AF%AD%E8%A8%80%E9%A2%86%E5%9C%B0"><span class="nav-number">4.4.</span> <span class="nav-text">第四代：VL-JEPA 与 LLM-JEPA（2025 底–2026）——反攻多模态与语言领地</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%8A%8A%E9%95%9C%E5%A4%B4%E6%8B%89%E8%BF%9C%EF%BC%9AJEPA-%E5%9C%A8%E6%95%B4%E4%B8%AA%E3%80%8C%E8%87%AA%E4%B8%BB%E6%99%BA%E8%83%BD%E4%BD%93%EF%BC%88AMI%EF%BC%89%E3%80%8D%E8%93%9D%E5%9B%BE%E9%87%8C%E6%89%AE%E6%BC%94%E4%BB%80%E4%B9%88%E8%A7%92%E8%89%B2%EF%BC%9F"><span class="nav-number">5.</span> <span class="nav-text">五、把镜头拉远：JEPA 在整个「自主智能体（AMI）」蓝图里扮演什么角色？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E3%80%8C%E5%88%86%E5%B1%82-JEPA%EF%BC%88H-JEPA%EF%BC%89%E3%80%8D%EF%BC%9F%E2%80%94%E2%80%94%E7%A0%B4%E8%A7%A3%E9%95%BF%E7%A8%8B%E8%A7%84%E5%88%92%E7%9A%84%E6%8C%87%E6%95%B0%E9%9B%AA%E5%B4%A9"><span class="nav-number">5.1.</span> <span class="nav-text">为什么需要「分层 JEPA（H-JEPA）」？——破解长程规划的指数雪崩</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%86%B7%E9%9D%99%E6%B3%BC%E7%9B%86%E6%B0%B4%EF%BC%9AJEPA-%E6%98%AF%E6%9D%A5%E3%80%8C%E6%9D%80%E6%AD%BB-LLM%E3%80%8D%E7%9A%84%E5%90%97%EF%BC%9F%E5%AE%83%E6%9C%89%E4%BB%80%E4%B9%88%E7%9F%AD%E6%9D%BF%EF%BC%9F"><span class="nav-number">6.</span> <span class="nav-text">六、冷静泼盆水：JEPA 是来「杀死 LLM」的吗？它有什么短板？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%EF%BC%8CJEPA-%E4%B8%8D%E6%98%AF%E6%9D%A5%E5%8F%96%E4%BB%A3-LLM-%E7%9A%84%EF%BC%8C%E4%B8%A4%E8%80%85%E6%9B%B4%E5%83%8F%E3%80%8C%E5%B7%A6%E8%84%91%E5%92%8C%E5%8F%B3%E8%84%91%E3%80%8D"><span class="nav-number">6.1.</span> <span class="nav-text">第一，JEPA 不是来取代 LLM 的，两者更像「左脑和右脑」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%EF%BC%8CJEPA-%E7%9B%AE%E5%89%8D%E8%BF%98%E6%9C%89%E4%B8%89%E9%81%93%E5%AE%9E%E6%89%93%E5%AE%9E%E7%9A%84%E7%9F%AD%E6%9D%BF"><span class="nav-number">6.2.</span> <span class="nav-text">第二，JEPA 目前还有三道实打实的短板</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E7%AB%99%E5%9C%A8-2026-%E5%B9%B4%E7%9A%84%E5%8D%81%E5%AD%97%E8%B7%AF%E5%8F%A3%EF%BC%9A%E5%AF%B9%E5%B7%A5%E7%A8%8B%E5%B8%88%E4%B8%8E%E6%8A%80%E6%9C%AF%E5%86%B3%E7%AD%96%E8%80%85%E7%9A%84%E5%9B%9B%E7%82%B9%E7%8E%B0%E5%AE%9E%E5%90%AF%E7%A4%BA"><span class="nav-number">7.</span> <span class="nav-text">七、站在 2026 年的十字路口：对工程师与技术决策者的四点现实启示</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E6%9E%9C%E4%BD%A0%E6%83%B3%E7%BB%A7%E7%BB%AD%E6%B7%B1%E6%8C%96%EF%BC%9A%E7%BB%99%E4%B8%8D%E5%90%8C%E8%A7%92%E8%89%B2%E7%9A%84%E4%B8%80%E5%88%86%E9%92%9F%E8%B7%AF%E7%BA%BF%E5%9B%BE"><span class="nav-number">7.1.</span> <span class="nav-text">如果你想继续深挖：给不同角色的一分钟路线图</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-number">8.</span> <span class="nav-text">小结</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="nav-number">9.</span> <span class="nav-text">参考资料</span></a></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        
+<script async src="https://dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+<div class="copyright" >
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">idonkeyliu</span>
+</div>
+
+
+
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  
+    <span class="site-uv">
+      <i class="fa fa-user"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_uv"></span>
+      
+    </span>
+  
+
+  
+    <span class="site-pv">
+      <i class="fa fa-eye"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_pv"></span>
+      
+    </span>
+  
+</div>
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+      </div>
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+
+  
+  <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+
+  
+  <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+
+  
+  <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=5.1.2"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=5.1.2"></script>
+
+
+
+  
+  
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.2"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.2"></script>
+
+
+
+  
+
+
+  
+
+
+
+
+	
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+  
+  
+  
+  <link rel="stylesheet" href="/lib/algolia-instant-search/instantsearch.min.css">
+
+  
+  
+  <script src="/lib/algolia-instant-search/instantsearch.min.js"></script>
+  
+
+  <script src="/js/src/algolia-search.js?v=5.1.2"></script>
+
+
+
+  
+
+  
+
+  
+
+  
+  
+
+
+  
+
+  
+
+</body>
+</html>
