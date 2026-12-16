@@ -8,7 +8,7 @@
 (function () {
   if (typeof window === 'undefined' || !document.body) return;
 
-  var STORAGE_KEY = 'blog_home_season_pref_v2';
+  var STORAGE_KEY = 'blog_home_season_pref_v3';
   var SEASONS = ['winter', 'spring', 'summer', 'autumn'];
 
   function getAutoSeason() {
@@ -24,10 +24,7 @@
       var saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === 'off' || SEASONS.indexOf(saved) !== -1) return saved;
     } catch (e) {}
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return 'off';
-    }
-    return getAutoSeason();
+    return 'off';
   }
 
   var mode = loadMode();
@@ -575,7 +572,7 @@
       e.stopPropagation();
       mode = key;
       try {
-        if (mode === getAutoSeason()) window.localStorage.removeItem(STORAGE_KEY);
+        if (mode === 'off') window.localStorage.removeItem(STORAGE_KEY);
         else window.localStorage.setItem(STORAGE_KEY, mode);
       } catch (err) {}
       syncUI();
